@@ -1,72 +1,69 @@
-# 🌐 Portafolio de Andrés Bohórquez
+<div align="center">
 
-¡Bienvenido/a a mi repositorio personal!  
-Soy estudiante de **Ingeniería en Computación** apasionado por el desarrollo de software y la **ciberseguridad**.  
-Aquí encontrarás una colección de mis proyectos, herramientas que utilizo, y temas en los que estoy enfocado actualmente.
+# Andrés Bohórquez
 
----
+**Computer Engineering · ESPOL, Guayaquil**  
+Cybersecurity & Full Stack Development
 
-## 📋 Índice
+[![Web](https://img.shields.io/badge/web-andrsbv.github.io-informational?style=flat-square)](https://andrsbv.github.io/andrsbv/)
+[![LinkedIn](https://img.shields.io/badge/linkedin-andr3sbv-blue?style=flat-square)](https://www.linkedin.com/in/andr3sbv/)
+[![Mail](https://img.shields.io/badge/mail-andbvill@espol.edu.ec-lightgrey?style=flat-square)](mailto:andbvill@espol.edu.ec)
 
-- [👤 Sobre mí](#-sobre-mí)
-- [💻 Proyectos](#-proyectos)
-- [🛠️ Tecnologías que uso](#-tecnologías-que-uso)
-- [🔐 Intereses en ciberseguridad](#-intereses-en-ciberseguridad)
-- [📬 Contacto](#-contacto)
+</div>
 
 ---
 
-## 👤 Sobre mí
+## About
 
-- **Nombre:** Andrés Bohórquez  
-- **Carrera:** Ingeniería en Computación  
-- **Residencia:** Guayaquil, Ecuador  
-- **Sitio web:** [https://andrsbv.github.io](https://andrsbv.github.io/andrsbv/) 
-- **Correo institucional:** andbvill@espol.edu.ec
+Computer Engineering student at ESPOL with hands-on experience in cybersecurity risk analysis and full stack development.  
+Currently an Operational Risk Intern at Banco Guayaquil, focusing on cyber threats — smishing, phishing, RATs, and digital fraud.
 
----
-
-## 💻 Proyectos
-
-| Proyecto | Descripción | Tecnologías | Estado | Enlace |
-|---------|-------------|-------------|--------|--------|
-| 🎮 **Juego tipo Akinator** | Sistema de toma de decisiones estilo Akinator. | Java, Árboles binarios, FXML | ✅ Terminado | [Ver repo](https://github.com/AndresSalazar19/ED_P1_Sistema-de-Toma-de-Decisiones_Grupo09.git) |
-| 📦 **Algoritmo de Huffman** | Compresor de texto con codificación Huffman. | Java, FXML | ✅ Terminado | [Ver repo](https://github.com/andrsbv/MD_P5_Grupo05.git) |
-| 🚗 **App de concesionaria** | Simulación de gestión de vehículos. | Java, FXML | ✅ Terminado | [Ver repo](https://github.com/AndresSalazar19/ED_P1_Grupo09.git) |
-| 🎪 **App para feria tecnológica** | Módulo de interacción para feria académica. | Java, FXML | ✅ Terminado | [Ver repo](https://github.com/miguelmml12/POO-P3-G06.git) |
-| 🛒 **Sistema de bases de datos** | CRUD de productos y clientes para tienda. | MySQL, Java | ✅ Terminado | [Ver repo](https://github.com/andrsbv/Sistema-de-bases-de-datos.git) |
+- TOEFL iBT 100/120 · CEFR C1
+- CCNA: Introduction to Networks · Cisco
 
 ---
 
-## 🛠️ Tecnologías que uso
+## Experience
 
-- Lenguajes: **Java**, **Python**, **SQL**, **HTML/CSS**, **C#**, **C**
-- Frameworks: **Swing**, **.NET**
-- Herramientas: **Git**, **GitHub**, **MySQL Workbench**, **VS Code**, **NetBeans**, **Visual Studio**
+**Operational Risk Intern · Banco Guayaquil** *(Mar 2026 – present)*  
+Analyzing and mitigating cyber-origin operational risks. Built automated web scraping pipelines for early threat detection. Delivered executive KRI dashboards in Power BI reported directly to management.
 
----
+**Full Stack Developer · Suplier** *(May 2025 – Jan 2026)*  
+Led full stack development of a B2B platform using React.js, React Native, Node.js, and MySQL. Standardized codebase with TypeScript. Set up CI/CD pipelines for continuous delivery.
 
-## 🔐 Intereses en ciberseguridad
-
-Me encuentro en constante formación en los siguientes temas:
-
-- 🛡️ **Pentesting**: pruebas de penetración, análisis de vulnerabilidades, Kali Linux.
-- 🌐 **Redes seguras**: configuración de firewalls, VPNs, seguridad en redes LAN/WAN.
-- 🧠 **Ingeniería social**: estudio del factor humano en ciberataques.
-- 🧰 **Herramientas**: Wireshark, Nmap, Burp Suite, Metasploit, John the Ripper.
-- 🔍 **Análisis forense**: recuperación y análisis de datos tras incidentes.
+**Full Stack Intern · Solinal** *(Feb 2026 – present)*  
+Building web and mobile apps with React. Implemented a rich-text template editor with BlockNote. Designed app routing architecture and auth guards.
 
 ---
 
-## 📬 Contacto
+## Cybersecurity Projects
 
-Si deseas contactarme por oportunidades, colaboración o simplemente conversar sobre tecnología:
+> These are my current build priorities — each one designed to be demo-able and story-driven.
 
-- 📧 **Correo institucional:** andbvill@espol.edu.ec
-- 🌍 **Sitio web personal:** [https://andrsbv.github.io](https://andrsbv.github.io/andrsbv/) 
-- 💼 **LinkedIn:** [https://www.linkedin.com/in/andr3sbv/](https://www.linkedin.com/in/andr3sbv/)
+| Project | What it does | Stack |
+|---------|-------------|-------|
+| [Phishing detection engine](#) | ML classifier for phishing URLs and email headers — outputs risk score + IOC extraction | Python · scikit-learn · NLP |
+| [Network traffic analyzer](#) | CLI tool that parses .pcap files and flags anomalies: port scans, beaconing, unusual protocols | Python · Scapy · Wireshark |
+| [CTF writeups](https://github.com/andrsbv) | Documented writeups for HackTheBox / TryHackMe — web, crypto, binary exploitation | HTB · THM · Burp Suite |
+| [Threat intel dashboard](#) | Aggregates CVE feeds and VirusTotal results into a live threat dashboard | React · Node.js · CVE APIs |
 
+---
 
+## Stack
 
+**Languages:** `Python` `Java` `JavaScript / TypeScript` `C` `C#` `SQL`  
+**Frontend/Backend:** `React` `React Native` `Node.js` `.NET`  
+**Security tools:** `Kali Linux` `Metasploit` `Burp Suite` `Nmap` `Wireshark` `John the Ripper`  
+**Other:** `MySQL` `Power BI` `Git` `CI/CD`
 
+---
 
+## Education
+
+**ESPOL** — Ingeniería en Ciencias Computacionales *(2023 – 2027)*
+
+---
+
+<div align="center">
+<sub>Guayaquil, Ecuador · Open to cybersecurity internships & collaborations</sub>
+</div>
