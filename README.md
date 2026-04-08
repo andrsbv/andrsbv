@@ -2,7 +2,7 @@
 
 # Andrés Bohórquez
 
-**Computer Engineering · ESPOL, Guayaquil**  
+**Computer Science · ESPOL, Guayaquil**  
 Cybersecurity & Full Stack Development
 
 [![Web](https://img.shields.io/badge/web-andrsbv.github.io-informational?style=flat-square)](https://andrsbv.github.io/andrsbv/)
