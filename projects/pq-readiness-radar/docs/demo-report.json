@@ -1,0 +1,194 @@
+{
+  "schema_version": 1,
+  "tool": "PQ Readiness Radar",
+  "tool_version": "0.1.0",
+  "scope": "Supported source API candidates only; no runtime, dependency, certificate or network inventory.",
+  "coverage": {
+    "scanned_files": 3,
+    "bytes_read": 1261,
+    "skipped": {},
+    "incomplete": false,
+    "notices": []
+  },
+  "summary": {
+    "total": 10,
+    "migration_candidate": 5,
+    "context_review": 3,
+    "pqc_candidate": 2
+  },
+  "findings": [
+    {
+      "rule_id": "PQR009",
+      "file": "pq_candidate.py",
+      "line": 8,
+      "column": 12,
+      "algorithm": "ML-KEM",
+      "purpose": "key_establishment",
+      "category": "pqc_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "pqcrypto.kem.ml_kem_768.generate_keypair",
+      "explanation": "An ML-KEM API name is a candidate use of the FIPS 203 mechanism, not evidence of a validated implementation or secure integration.",
+      "recommendation": "Verify the provider version, parameter set, protocol, error handling and interoperability. Check official errata and the implementation's security review.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/203/final"
+      ]
+    },
+    {
+      "rule_id": "PQR010",
+      "file": "pq_candidate.py",
+      "line": 8,
+      "column": 32,
+      "algorithm": "ML-DSA",
+      "purpose": "signature",
+      "category": "pqc_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "pqcrypto.sign.ml_dsa_65.generate_keypair",
+      "explanation": "An ML-DSA API name is a candidate use of the FIPS 204 signature scheme; it is not a certification.",
+      "recommendation": "Verify implementation provenance, parameter set, randomness, key storage, verifier compatibility and official errata.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/204/final"
+      ]
+    },
+    {
+      "rule_id": "PQR001",
+      "file": "service.py",
+      "line": 9,
+      "column": 19,
+      "algorithm": "RSA",
+      "purpose": "purpose_unknown",
+      "category": "migration_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "cryptography.hazmat.primitives.asymmetric.rsa.generate_private_key",
+      "explanation": "RSA relies on integer factorization, which is vulnerable to a sufficiently capable quantum computer.",
+      "recommendation": "Identify whether this key is used for signatures or key establishment. Evaluate ML-DSA/SLH-DSA for signatures or ML-KEM for key establishment through supported protocols and libraries; these are not drop-in replacements.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://csrc.nist.gov/pubs/fips/205/final"
+      ]
+    },
+    {
+      "rule_id": "PQR006",
+      "file": "service.py",
+      "line": 10,
+      "column": 13,
+      "algorithm": "secp256k1",
+      "purpose": "curve_configuration",
+      "category": "migration_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "cryptography.hazmat.primitives.asymmetric.ec.SECP256K1",
+      "explanation": "secp256k1 is a classical elliptic curve, also used by Bitcoin. A source-code match does not establish wallet or UTXO exposure.",
+      "recommendation": "Identify the actual protocol and signing flow. Bitcoin changes require protocol consensus and wallet support; this scanner does not migrate coins or assess a wallet.",
+      "references": [
+        "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki",
+        "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"
+      ]
+    },
+    {
+      "rule_id": "PQR005",
+      "file": "service.py",
+      "line": 11,
+      "column": 20,
+      "algorithm": "DH / ECDH / X25519 / X448",
+      "purpose": "key_agreement",
+      "category": "migration_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "cryptography.hazmat.primitives.asymmetric.x25519.X25519PrivateKey.generate",
+      "explanation": "Classical discrete-log key agreement can expose captured sessions to future quantum decryption; forward secrecy alone does not solve this threat.",
+      "recommendation": "Prioritize long-lived confidential data. Evaluate standardized, supported ML-KEM or hybrid protocol deployments and test negotiation and fallback behavior.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/203/final"
+      ]
+    },
+    {
+      "rule_id": "PQR004",
+      "file": "service.py",
+      "line": 12,
+      "column": 20,
+      "algorithm": "Ed25519 / Ed448",
+      "purpose": "signature",
+      "category": "migration_candidate",
+      "detector": "python_ast_candidate",
+      "matched_api": "cryptography.hazmat.primitives.asymmetric.ed25519.Ed25519PrivateKey.generate",
+      "explanation": "EdDSA is elliptic-curve cryptography; the modern curve does not make it post-quantum.",
+      "recommendation": "Plan signer/verifier compatibility, key storage and signature-size tests for ML-DSA or SLH-DSA in supported implementations.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://csrc.nist.gov/pubs/fips/205/final"
+      ]
+    },
+    {
+      "rule_id": "PQR007",
+      "file": "service.py",
+      "line": 13,
+      "column": 22,
+      "algorithm": "AES",
+      "purpose": "symmetric_encryption",
+      "category": "context_review",
+      "detector": "python_ast_candidate",
+      "matched_api": "cryptography.hazmat.primitives.ciphers.aead.AESGCM",
+      "explanation": "Symmetric encryption has a different quantum threat model from RSA/ECC. Detecting AES is not evidence it is broken.",
+      "recommendation": "Review key size, mode, nonce handling and key establishment separately. ML-KEM establishes secrets; it does not replace bulk AES encryption.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"
+      ]
+    },
+    {
+      "rule_id": "PQR008",
+      "file": "service.py",
+      "line": 14,
+      "column": 19,
+      "algorithm": "SHA-256 / SHA-384 / SHA-512",
+      "purpose": "hash",
+      "category": "context_review",
+      "detector": "python_ast_candidate",
+      "matched_api": "hashlib.sha256",
+      "explanation": "Hash functions have different preimage and collision security considerations; Shor's RSA/ECC key-recovery attack does not directly apply.",
+      "recommendation": "Document whether the hash is used for integrity, signatures, commitments or another purpose. Do not label SHA-256 as broken based on a code match.",
+      "references": [
+        "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"
+      ]
+    },
+    {
+      "rule_id": "PQR001",
+      "file": "session.ts",
+      "line": 5,
+      "column": 23,
+      "algorithm": "RSA",
+      "purpose": "purpose_unknown",
+      "category": "migration_candidate",
+      "detector": "javascript_literal_candidate",
+      "matched_api": "generateKeyPairSync('rsa')",
+      "explanation": "RSA relies on integer factorization, which is vulnerable to a sufficiently capable quantum computer.",
+      "recommendation": "Identify whether this key is used for signatures or key establishment. Evaluate ML-DSA/SLH-DSA for signatures or ML-KEM for key establishment through supported protocols and libraries; these are not drop-in replacements.",
+      "references": [
+        "https://csrc.nist.gov/pubs/fips/203/final",
+        "https://csrc.nist.gov/pubs/fips/204/final",
+        "https://csrc.nist.gov/pubs/fips/205/final"
+      ]
+    },
+    {
+      "rule_id": "PQR008",
+      "file": "session.ts",
+      "line": 6,
+      "column": 25,
+      "algorithm": "SHA-256 / SHA-384 / SHA-512",
+      "purpose": "hash",
+      "category": "context_review",
+      "detector": "javascript_literal_candidate",
+      "matched_api": "createHash('sha256')",
+      "explanation": "Hash functions have different preimage and collision security considerations; Shor's RSA/ECC key-recovery attack does not directly apply.",
+      "recommendation": "Document whether the hash is used for integrity, signatures, commitments or another purpose. Do not label SHA-256 as broken based on a code match.",
+      "references": [
+        "https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc"
+      ]
+    }
+  ],
+  "limitations": [
+    "Zero findings is not evidence of post-quantum security.",
+    "Candidates require manual verification; imports, aliases and calls may be rebound or unreachable.",
+    "A PQ algorithm name does not certify an implementation or an entire system.",
+    "No quantum-arrival date, compliance verdict or Bitcoin wallet exposure is inferred."
+  ]
+}

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "url-triage"
+version = "0.1.0"
+description = "Explainable, offline URL triage for defenders. No requests, no API keys."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [{name = "andrsbv"}]
+keywords = ["cybersecurity", "blue-team", "url", "triage", "offline"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Security",
+]
+
+[project.urls]
+Repository = "https://github.com/andrsbv/andrsbv/tree/main/projects/url-triage"
+Issues = "https://github.com/andrsbv/andrsbv/issues"
+
+[project.scripts]
+url-triage = "urltriage.cli:main"
+
+[tool.setuptools]
+packages = ["urltriage"]
+

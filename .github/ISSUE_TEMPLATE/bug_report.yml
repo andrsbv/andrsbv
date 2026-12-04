@@ -1,0 +1,31 @@
+name: Bug or false positive
+description: Report a reproducible issue using synthetic data.
+title: '[Bug] '
+body:
+  - type: dropdown
+    id: project
+    attributes:
+      label: Project
+      options: [PQ Readiness Radar, URL Triage]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Tool revision and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Synthetic data only. No real keys, credentials, wallet seeds or employer code.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true
+

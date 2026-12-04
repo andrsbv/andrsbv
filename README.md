@@ -2,68 +2,82 @@
 
 # Andrés Bohórquez
 
-**Computer Science · ESPOL, Guayaquil**  
-Cybersecurity & Full Stack Development
+**Security engineering · Post-quantum readiness · Open-source tools**
 
-[![Web](https://img.shields.io/badge/web-andrsbv.github.io-informational?style=flat-square)](https://andrsbv.github.io/andrsbv/)
-[![LinkedIn](https://img.shields.io/badge/linkedin-andr3sbv-blue?style=flat-square)](https://www.linkedin.com/in/andr3sbv/)
-[![Mail](https://img.shields.io/badge/mail-andbvill@espol.edu.ec-lightgrey?style=flat-square)](mailto:andbvill@espol.edu.ec)
+Building practical tools that turn security questions into explainable, reviewable evidence.
+
+[Projects](#working-security-tools) · [LinkedIn](https://www.linkedin.com/in/andr3sbv/) · [Contact](mailto:andbvill@espol.edu.ec)
 
 </div>
 
 ---
 
-## About
+## Working security tools
 
-Computer Engineering student at ESPOL with hands-on experience in cybersecurity risk analysis and full stack development.  
-Currently an Operational Risk Intern at Banco Guayaquil, focusing on cyber threats — smishing, phishing, RATs, and digital fraud.
+### [PQ Readiness Radar](projects/pq-readiness-radar) · Post-quantum migration discovery
 
-- TOEFL iBT 100/120 · CEFR C1
-- CCNA: Introduction to Networks · Cisco
+**Where does a codebase use cryptography, and what should be reviewed before a PQC transition?**
+
+An offline source scanner for Python and JavaScript/TypeScript. It identifies cryptographic API-call candidates, explains their purpose and produces a searchable HTML report, JSON inventory or SARIF output.
+
+- Differentiates RSA/ECC/DH migration candidates from AES/hash context review.
+- Maps review guidance to ML-KEM, ML-DSA and SLH-DSA using primary references.
+- Includes file/line evidence, explicit coverage limits, synthetic examples and 43 automated tests.
+- Documents the Bitcoin/secp256k1 context without making wallet-exposure or “quantum-proof” claims.
+
+**Status:** working 0.1.0; early community release.  
+[Code & quick start](projects/pq-readiness-radar) · [Demo report](projects/pq-readiness-radar/docs/demo-report.html) · [Detection scope](projects/pq-readiness-radar/docs/detection.md) · [Español](projects/pq-readiness-radar/docs/README.es.md)
+
+### [URL Triage](projects/url-triage) · Explainable, offline link analysis
+
+**What makes a suspicious link worth investigating, without visiting it?**
+
+A CLI and Python library that explains URL structure, handles defanged indicators and exports text, JSON or CSV. It never opens the submitted links.
+
+- Flags embedded credentials, IP literals, mixed-script hostnames and other documented signals.
+- Redacts credentials, paths, queries and fragments in reports.
+- Includes 40 automated tests, malformed-input cases and 500 seeded adversarial inputs.
+- Uses transparent indicator weights; does not present scores as phishing probabilities.
+
+**Status:** working 0.1.0; early community release.  
+[Code & quick start](projects/url-triage) · [Contribution guide](projects/url-triage/CONTRIBUTING.md) · [Español](projects/url-triage/docs/README.es.md)
+
+## Try the projects
+
+Both tools are maintained as separate Python packages in this repository. They need Python 3.11+ and have no runtime dependencies.
+
+```bash
+git clone https://github.com/andrsbv/andrsbv.git
+cd andrsbv/projects/pq-readiness-radar
+python -m pqradar scan examples/demo-project --format html --output report.html
+```
+
+For URL analysis, run `python -m urltriage --file examples/urls.txt --format json` from `projects/url-triage`. Each project includes its own MIT license, tests, security policy and setup instructions.
+
+## More work
+
+| Project | Focus | Technology |
+| --- | --- | --- |
+| [EDO Lab](https://github.com/andrsbv/edo-primer-orden-lab) | Interactive, Spanish-language exponential growth and decay laboratory | React · TypeScript |
+| [Django Data Monitor](https://github.com/andrsbv/django_data_monitor) | Data dashboard backend prototype | Python · Django |
+| [Lost 2 Find](https://github.com/andrsbv/lost-2-find) | Lost-and-found application prototype | React · TypeScript · Supabase |
+
+## How I approach security work
+
+- Start with a concrete user problem and a reproducible example.
+- Keep evidence, assumptions and detection limits visible.
+- Test failure modes and make tools easy to run locally.
+- Welcome small, documented community contributions.
+
+**Tools I work with:** Python · TypeScript / JavaScript · React · Node.js · SQL · Linux · Git.
+
+## Contribute
+
+Useful starting points: synthetic false-positive examples, parser edge cases, accessible report layouts and Spanish documentation. See the [PQC roadmap](projects/pq-readiness-radar/ROADMAP.md) for proposed work, clearly separated from shipped features.
+
+Open an [issue](https://github.com/andrsbv/andrsbv/issues) or a focused pull request. Please use synthetic examples and keep credentials, wallet seeds and employer data out of public reports.
 
 ---
 
-## Experience
+<div align="center"><sub>Guayaquil, Ecuador · Security tools built to be inspected, tested and improved.</sub></div>
 
-**Operational Risk Intern · Banco Guayaquil** *(Mar 2026 – present)*  
-Analyzing and mitigating cyber-origin operational risks. Built automated web scraping pipelines for early threat detection. Delivered executive KRI dashboards in Power BI reported directly to management.
-
-**Full Stack Developer · Suplier** *(May 2025 – Jan 2026)*  
-Led full stack development of a B2B platform using React.js, React Native, Node.js, and MySQL. Standardized codebase with TypeScript. Set up CI/CD pipelines for continuous delivery.
-
-**Full Stack Intern · Solinal** *(Feb 2026 – present)*  
-Building web and mobile apps with React. Implemented a rich-text template editor with BlockNote. Designed app routing architecture and auth guards.
-
----
-
-## Cybersecurity Projects
-
-> These are my current build priorities — each one designed to be demo-able and story-driven.
-
-| Project | What it does | Stack |
-|---------|-------------|-------|
-| [Phishing detection engine](#) | ML classifier for phishing URLs and email headers — outputs risk score + IOC extraction | Python · scikit-learn · NLP |
-| [Network traffic analyzer](#) | CLI tool that parses .pcap files and flags anomalies: port scans, beaconing, unusual protocols | Python · Scapy · Wireshark |
-| [CTF writeups](https://github.com/andrsbv) | Documented writeups for HackTheBox / TryHackMe — web, crypto, binary exploitation | HTB · THM · Burp Suite |
-| [Threat intel dashboard](#) | Aggregates CVE feeds and VirusTotal results into a live threat dashboard | React · Node.js · CVE APIs |
-
----
-
-## Stack
-
-**Languages:** `Python` `Java` `JavaScript / TypeScript` `C` `C#` `SQL`  
-**Frontend/Backend:** `React` `React Native` `Node.js` `.NET`  
-**Security tools:** `Kali Linux` `Metasploit` `Burp Suite` `Nmap` `Wireshark` `John the Ripper`  
-**Other:** `MySQL` `Power BI` `Git` `CI/CD`
-
----
-
-## Education
-
-**ESPOL** — Ingeniería en Ciencias Computacionales *(2023 – 2027)*
-
----
-
-<div align="center">
-<sub>Guayaquil, Ecuador · Open to cybersecurity internships & collaborations</sub>
-</div>

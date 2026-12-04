@@ -1,0 +1,5 @@
+https://example.com/
+hxxp://trusted.example@192.0.2.1:8080/update.exe
+https://xn--bcher-kva.example/
+https://example.com/?next=https%3A%2F%2Fexample.org
+
