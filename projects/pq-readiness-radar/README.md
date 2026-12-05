@@ -8,7 +8,7 @@ Python 3.11+ · Zero runtime dependencies · MIT · Early release: 0.1.0
 
 [Español](docs/README.es.md) · [Detection scope](docs/detection.md) · [Bitcoin & PQC](docs/bitcoin-and-pqc.md) · [Contributing](CONTRIBUTING.md)
 
-**Visual demo:** [self-contained HTML report](docs/demo-report.html) · [matching JSON inventory](docs/demo-report.json). Download the HTML using GitHub’s Raw/Download control and open it locally.
+**Visual demo:** [open the live report](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [self-contained HTML file](docs/demo-report.html) · [matching JSON inventory](docs/demo-report.json). The hosted demo uses synthetic fixtures. Download the HTML to review it offline.
 
 ## Try it in a minute
 
