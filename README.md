@@ -46,13 +46,17 @@ An offline scanner that finds cryptographic API-call candidates in Python and Ja
 
 Early community release, v0.1.0. Findings require human review; this is a discovery tool, not a security certification.
 
-## Selected public projects
+## Selected projects
 
-| Project | Focus | Stack |
+| Project | Engineering focus | Evidence |
 | :--- | :--- | :--- |
-| [EDO Lab](https://github.com/andrsbv/edo-primer-orden-lab) | Interactive exponential growth and decay laboratory | React · TypeScript |
-| [Lost 2 Find](https://github.com/andrsbv/lost-2-find) | Lost-and-found application prototype | React · TypeScript · Supabase |
-| [Django Data Monitor](https://github.com/andrsbv/django_data_monitor) | Data dashboard backend prototype | Python · Django |
+| [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | C++20/Linux server: epoll, bounded workers, strict framing and descriptor-relative file access | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
+| [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across GitHub Actions workflows | 54 tests, paired fixtures and SARIF evidence paths |
+| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Inventory cryptographic API calls for post-quantum migration review | 43 tests, file-and-line evidence and an interactive report |
+
+**Boundary HTTP** develops the C++ server direction of my systems portfolio. It makes overload, deadlines, socket ownership and shutdown behavior observable. Its scope is deliberately narrow: an experimental Linux server for learning and reproducible engineering work.
+
+[Server architecture](https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md) · [Verification record](https://github.com/andrsbv/boundary-http/blob/main/docs/verification.md) · [Protocol boundaries](https://github.com/andrsbv/boundary-http/blob/main/docs/scope.md)
 
 <details>
 <summary>Small utilities</summary>
@@ -77,6 +81,6 @@ At Banco Guayaquil, I worked on risk analysis, reporting automation and dashboar
 
 I welcome reproducible bug reports, synthetic security fixtures, parser improvements and documentation contributions. Each security tool includes setup instructions, tests, an MIT license and a contribution guide.
 
-[Workflow auditor roadmap](https://github.com/andrsbv/workflow-trust-auditor/blob/main/ROADMAP.md) · [PQC roadmap](https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/ROADMAP.md) · [Open an issue](https://github.com/andrsbv/andrsbv/issues)
+[HTTP server roadmap](https://github.com/andrsbv/boundary-http/blob/main/ROADMAP.md) · [Workflow auditor roadmap](https://github.com/andrsbv/workflow-trust-auditor/blob/main/ROADMAP.md) · [PQC roadmap](https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/ROADMAP.md) · [Open an issue](https://github.com/andrsbv/andrsbv/issues)
 
 <sub>Useful software. Explicit trade-offs. Evidence over claims.</sub>
