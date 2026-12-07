@@ -1,38 +1,44 @@
 # PQ Readiness Radar · Español
 
-**Un inventario para empezar a planificar tu transición poscuántica.**
+**Evidencia criptográfica revisable, desde código fuente hasta salidas de Bitcoin.**
 
-La herramienta revisa código Python y JavaScript/TypeScript, localiza llamadas a APIs criptográficas conocidas y genera un informe visual. Sirve para que desarrolladores y equipos de seguridad tengan una lista concreta que revisar con los responsables de cada sistema.
+La versión experimental **0.2.0** tiene dos modos. `scan` localiza candidatos de llamadas a APIs criptográficas en Python y JavaScript/TypeScript. `bitcoin` inspecciona un archivo local compatible con `listunspent` de Bitcoin Core. Ambos funcionan sin conexión y producen informes que explican la evidencia y sus límites.
 
-## Probar
+[**Demo de Bitcoin →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Demo de código fuente](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html)
 
-Desde la carpeta del repositorio, con Python 3.11 o posterior:
+## Probar con datos sintéticos
 
-```bash
-python -m pqradar scan examples/demo-project --format html --output report.html
-```
-
-Abre `report.html`. Puedes buscar por archivo o algoritmo, filtrar por categoría y consultar evidencia, recomendaciones y fuentes. Los archivos de ejemplo son ficticios y no se ejecutan.
-
-Para revisar tu proyecto:
+Desde esta carpeta, con Python 3.11 o posterior:
 
 ```bash
-python -m pqradar scan ../mi-proyecto --format json --output inventario.json
+python -m pqradar scan examples/demo-project --format html --output codigo-report.html
+python -m pqradar bitcoin examples/bitcoin/demo-utxos.json --format html --output bitcoin-report.html
 ```
 
-No requiere cuentas, claves API ni instalar las dependencias del proyecto analizado. Los resultados JSON y SARIF facilitan su integración en otras herramientas.
+Abre los HTML en tu navegador. La demo de Bitcoin contiene una plantilla sin soporte a propósito: genera el informe y termina con código `2` para señalar cobertura incompleta. Los [resultados esperados](../examples/bitcoin/README.md) permiten reproducir la revisión.
 
-## Cómo interpretar los resultados
+No requiere cuentas, claves API ni instalar las dependencias del código analizado. No ejecuta ese código ni se conecta a un nodo.
 
-| Categoría | Significado |
+## Qué distingue el análisis de Bitcoin
+
+| Evidencia | Interpretación |
 | --- | --- |
-| Planificar transición | Se encontró un candidato de uso de RSA, curvas elípticas o DH. Confirma el protocolo y el uso de la clave. |
-| Revisar contexto | AES y hashes requieren un análisis diferente. Su presencia no equivale a una vulnerabilidad cuántica. |
-| Verificar integración PQC | Aparece el nombre de una API poscuántica. Eso no certifica su implementación ni el sistema completo. |
+| Clave visible | Una plantilla reconocida contiene una clave pública válida como punto de curva. No demuestra un ataque práctico. |
+| Clave enlazada | El hash de una salida coincide exactamente con una clave SEC visible en otra salida del archivo. El informe enlaza ambos registros. |
+| Solo hash en este inventario | No hubo coincidencia en el índice compatible. El historial podría haber revelado la clave. |
+| Política de script pendiente | P2SH/P2WSH requiere más contexto. Un script local puede verificarse contra su hash sin demostrar que fue publicado. |
+| Sin soporte o inválido | La cobertura tiene un límite visible; no se interpreta como seguridad. |
 
-El programa distingue firmas de intercambio de claves cuando la API lo permite. Si no puede inferir la finalidad, lo indica. Una migración requiere verificar bibliotecas, protocolos, compatibilidad, almacenamiento de claves y rendimiento.
+El informe omite direcciones, identificadores de transacción, montos, scripts y claves. Conserva índices y relaciones: **no garantiza anonimato**. Mantén privado el archivo original y nunca entregues semillas, claves privadas ni respaldos de billeteras. El campo `safe` de Bitcoin Core no es un veredicto de seguridad cuántica; `reused` se muestra como un dato del archivo, no como historial verificado.
 
-**No es un certificado “quantum-proof”.** No ejecuta ataques, no cambia claves, no accede a billeteras y no mueve bitcoin. Tampoco promete la fecha de llegada de una computadora cuántica capaz de romper criptografía real.
+## Mejoras del análisis de código
 
-Su cobertura actual es limitada: código fuente compatible, APIs incluidas en el registro, sin análisis de dependencias transitivas, certificados, tráfico ni infraestructura. Revisa [los límites](detection.md), [el contexto de Bitcoin](bitcoin-and-pqc.md) y [cómo contribuir](../CONTRIBUTING.md).
+Python ahora distingue ámbitos léxicos y descarta candidatos con parámetros que ocultan imports, reasignaciones, imports condicionales u otros enlaces ambiguos. Es una decisión conservadora: reduce falsos positivos conocidos, pero también puede omitir llamadas reales. JavaScript/TypeScript sigue usando un tokenizador limitado.
 
+Las once reglas separan candidatos de migración RSA/ECC/DH, revisión de contexto AES/hashes e integración de APIs poscuánticas. No basta con encontrar un nombre como ML-KEM para certificar un sistema. El modo de código permite JSON, HTML, texto y SARIF; el de Bitcoin permite JSON, HTML y texto.
+
+## Límites y colaboración
+
+**No es un certificado “quantum-proof”.** No consulta historial, valida propiedad, calcula fondos en riesgo ni recomienda transferencias. Ninguna categoría demuestra seguridad o compromiso de una billetera. El análisis de código tampoco cubre dependencias transitivas, certificados, tráfico o infraestructura.
+
+La suite tiene 113 pruebas y una configuración CI para Python 3.11–3.14; el [registro de verificación](verification.md) distingue las comprobaciones realizadas de las garantías que no ofrece. Consulta el [modelo de Bitcoin](bitcoin-exposure.md), los [límites del detector](detection.md), el [contexto poscuántico](bitcoin-and-pqc.md) y [cómo contribuir](../CONTRIBUTING.md). Los ejemplos sintéticos que reproduzcan errores son especialmente útiles.

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-CE0ZNbDNSlbxzA1m2UWmPr3Jv3MW8s6GfvRdskqAgE8='; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><title>Bitcoin Exposure Lens — Evidence report</title>
+<style>
+:root{--ink:#192d2b;--muted:#536460;--paper:#f6f6ef;--line:#d7dfd6;--accent:#934c13}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:40px 28px}a{color:#0b5b48;text-underline-offset:4px}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{padding:20px 0 28px;border-bottom:1px solid var(--line)}.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}h1{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.045em;margin:22px 0}h2{font-size:25px;letter-spacing:-.025em}h3{font-size:20px;margin:0}h4{margin-bottom:6px}.lede{max-width:780px;font-size:18px;color:var(--muted)}.scope{padding:18px 22px;background:#e9eee6;border-left:4px solid #547461;margin:28px 0}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}.metrics div{border:1px solid var(--line);background:white;border-radius:8px;padding:20px}.metrics strong{display:block;font-size:34px;line-height:1.3}.metrics span{display:block;font-size:13px;color:var(--muted)}.toolbar{display:flex;align-items:end;gap:15px;flex-wrap:wrap;margin:24px 0}.field{flex:1;min-width:200px}label{display:block;font-size:13px;font-weight:650;margin-bottom:6px}input,select,button{font:inherit;padding:10px 12px;border:1px solid #9eafa5;border-radius:5px;background:white;color:var(--ink)}input,select{width:100%}button{cursor:pointer}article{background:white;border:1px solid var(--line);border-radius:9px;padding:24px;margin:16px 0;scroll-margin-top:20px}.recordhead{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.badge{font-size:12px;background:#edf0e9;padding:5px 9px;border-radius:4px}.mono,code{font:13px/1.6 ui-monospace,monospace}.mono,.muted,small{color:var(--muted)}.trace{border-left:3px solid var(--accent);background:#faf1e6;padding:12px 16px;margin:18px 0}.trace span{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}small{display:block;margin-top:6px}summary{cursor:pointer;font-weight:650}details{border-top:1px solid var(--line);padding-top:16px}.input-error{color:#7e351e}footer{margin-top:36px;font-size:13px;color:var(--muted)}[hidden]{display:none!important}@media(max-width:700px){.metrics{grid-template-columns:repeat(2,1fr)}main{padding:22px 16px}article{padding:20px}}@media print{.toolbar{display:none}body{background:white}article{break-inside:avoid}}
+</style></head><body><main>
+<header><div class="eyebrow">PQ Readiness Radar 0.2.0 / Bitcoin</div><h1>Inspect the evidence.<br>Keep the unknowns visible.</h1><p class="lede">An offline view of public-key visibility and exact key-hash links in a supplied Bitcoin output inventory.</p></header>
+<div class="scope"><strong>No quantum-safety score.</strong> No category means safe, compromised or recommended to move funds. Supplied output scripts only. No node connection, chain-history verification, balance analysis, signing or fund movement.</div>
+<div class="metrics"><div><strong>2</strong><span>Key visible in output</span></div><div><strong>1</strong><span>Key linked across outputs</span></div><div><strong>1</strong><span>Key hash only in this inventory</span></div><div><strong>2</strong><span>Script policy needs review</span></div></div><p>Needs review: unsupported or invalid records are present. Total: 8 · Unsupported: 1 · Invalid: 0 · Reuse reported: 1.</p>
+<h2>Output evidence</h2><div class="toolbar"><div class="field"><label for="search">Search records</label><input id="search" type="search" placeholder="Record ID, template or evidence"></div><div class="field"><label for="category">Evidence category</label><select id="category"><option value="">All categories</option><option value="key_visible">Key visible in output</option><option value="key_linked">Key linked across outputs</option><option value="commitment_only">Key hash only in this inventory</option><option value="script_policy_unknown">Script policy needs review</option><option value="unspendable_template">OP_RETURN template</option><option value="unsupported">Unsupported template</option><option value="invalid">Invalid input</option></select></div><button id="reset" type="button">Reset filters</button></div>
+<p id="shown" role="status" aria-live="polite"></p><p id="empty" hidden>No records match these filters.</p>
+<article id="output-0001" data-state="key_visible">
+<div class="recordhead"><h3>output-0001</h3><span class="badge">Key visible in output</span></div>
+<p class="mono">p2pk · input array index 0</p>
+<p>Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation.</p></details></article><article id="output-0002" data-state="key_linked">
+<div class="recordhead"><h3>output-0002</h3><span class="badge">Key linked across outputs</span></div>
+<p class="mono">p2wpkh · input array index 1</p>
+<p>The key hash matches HASH160 of exact SEC public-key bytes visible in another supplied output. Matching source records are listed; no transaction history was queried.</p><div class="trace"><span>HASH160 match from</span> <a data-record href="#output-0001">output-0001</a><small>1 matching source record(s); at most 8 shown.</small></div>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Reported by the export; review prior spends locally.</p>
+<h4>Next review</h4><p>Review the linked output records and key reuse. The link does not prove ownership, spendability or successful signature forgery.</p></details></article><article id="output-0003" data-state="key_visible">
+<div class="recordhead"><h3>output-0003</h3><span class="badge">Key visible in output</span></div>
+<p class="mono">p2tr · input array index 2</p>
+<p>Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation.</p></details></article><article id="output-0004" data-state="commitment_only">
+<div class="recordhead"><h3>output-0004</h3><span class="badge">Key hash only in this inventory</span></div>
+<p class="mono">p2pkh · input array index 3</p>
+<p>This output contains a key hash. No matching serialized key was found in the supported visible-key index. A prior spend, another export or public information may still reveal it.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Not flagged by the export; this does not prove no prior key disclosure.</p>
+<h4>Next review</h4><p>Review address/key reuse and historical spends locally. A hash commitment is not a post-quantum signature scheme.</p></details></article><article id="output-0005" data-state="script_policy_unknown">
+<div class="recordhead"><h3>output-0005</h3><span class="badge">Script policy needs review</span></div>
+<p class="mono">p2sh · input array index 4</p>
+<p>This output commits to a script. Verified local preimages, when supplied, are reported separately and do not prove that the script was revealed on-chain.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><ul><li><code>redeemScript</code>: commitment verified · p2wpkh</li></ul><p class="muted">These preimages were supplied locally. Their presence does not prove prior on-chain disclosure.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Obtain the relevant non-secret script policy locally and review prior disclosures. Verify commitments before interpreting a supplied script.</p></details></article><article id="output-0006" data-state="script_policy_unknown">
+<div class="recordhead"><h3>output-0006</h3><span class="badge">Script policy needs review</span></div>
+<p class="mono">p2wsh · input array index 5</p>
+<p>This output commits to a script. Verified local preimages, when supplied, are reported separately and do not prove that the script was revealed on-chain.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><ul><li><code>witnessScript</code>: commitment verified · bare_multisig</li></ul><p class="muted">These preimages were supplied locally. Their presence does not prove prior on-chain disclosure.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Obtain the relevant non-secret script policy locally and review prior disclosures. Verify commitments before interpreting a supplied script.</p></details></article><article id="output-0007" data-state="unsupported">
+<div class="recordhead"><h3>output-0007</h3><span class="badge">Unsupported template</span></div>
+<p class="mono">unknown · input array index 6</p>
+<p>The output does not match a supported canonical template. Its spending policy and key exposure are unresolved.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Add a minimal synthetic fixture and request template support. Do not treat unsupported as safe.</p></details></article><article id="output-0008" data-state="unspendable_template">
+<div class="recordhead"><h3>output-0008</h3><span class="badge">OP_RETURN template</span></div>
+<p class="mono">op_return · input array index 7</p>
+<p>The supplied script begins with OP_RETURN. This output is outside the signing-key exposure inventory.</p>
+<details><summary>Evidence boundaries &amp; next review</summary>
+<h4>Local script commitments</h4><p class="muted">No local preimage was verified for this record.</p><h4>Bitcoin Core reuse metadata</h4><p>Not reported. Historical reuse remains unknown.</p>
+<h4>Next review</h4><p>Check why this record appears in the export; no funds or signing keys are inferred.</p></details></article>
+<section><h2>Privacy &amp; interpretation</h2><p>Reports omit addresses, transaction IDs, amounts, labels, descriptors, scripts, key bytes and input paths. Record indexes refer to the local input array; the report is not guaranteed anonymous.</p><ul><li>No category means quantum-safe, compromised or recommended to move funds.</li><li>The export is not authenticated against a blockchain or a wallet; counts describe supplied records, not verified holdings.</li><li>Cross-output links cover exact SEC key encodings in P2PK and canonical bare multisig, not alternate encodings, Taproot-derived encodings or historical spends.</li><li>Locally supplied redeem/witness scripts are commitment-checked but do not feed the public-key index. No complete Script interpreter is included.</li><li>Bitcoin Core safe is a spending-policy flag, not a post-quantum verdict. reused is reported metadata, not independently verified history.</li><li>Only the first eight matching source records are listed per output; matching_output_count retains the full count.</li></ul><p><strong>Review references:</strong> <a href="https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/listunspent/">core</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki">segwit</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki">taproot</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki">p2sh</a> · <a href="https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki">schnorr</a></p></section>
+<footer>Independent community software by Andrés Bohórquez. Synthetic demo data must not be interpreted as real holdings. No telemetry, remote scripts or external assets.</footer>
+</main><script>const search=document.getElementById('search');
+const category=document.getElementById('category');
+const rows=[...document.querySelectorAll('article[data-state]')];
+function filter(){let shown=0;const q=search.value.toLowerCase();
+for(const row of rows){row.hidden=!( (!category.value||row.dataset.state===category.value)&&row.textContent.toLowerCase().includes(q));if(!row.hidden)shown++;}
+document.getElementById('shown').textContent=shown+' / '+rows.length+' records';
+document.getElementById('empty').hidden=shown!==0;}
+search.addEventListener('input',filter);category.addEventListener('change',filter);
+document.getElementById('reset').addEventListener('click',()=>{search.value='';category.value='';filter();});
+for(const link of document.querySelectorAll('a[data-record]'))link.addEventListener('click',()=>{search.value='';category.value='';filter();});
+filter();</script></body></html>

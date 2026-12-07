@@ -12,6 +12,23 @@ Computer Science student at **ESPOL**, based in Guayaquil, Ecuador. I work acros
 
 ## Featured work
 
+### PQ Readiness Radar
+
+**Inspect cryptographic evidence, from source code to Bitcoin outputs.**
+
+Two offline views for security review: a cryptographic API inventory and **Bitcoin Exposure Lens**. The Bitcoin view links a key-hash output to exact public-key bytes visible in another supplied output, while keeping locally known scripts separate from evidence of public disclosure.
+
+| What it delivers | Why it matters |
+| :--- | :--- |
+| Cross-output key-hash links | Follow a concrete relationship between supplied Bitcoin records |
+| Verified local script commitments | Check the preimage without assuming it was revealed on-chain |
+| Conservative Python scope resolution | Suppress known shadowing and reassignment false positives |
+| 113 tests and two interactive demos | Reproduce findings, unknowns and privacy boundaries |
+
+[**Explore Bitcoin Exposure Lens →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Source & quick start](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) · [Español](https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/README.es.md)
+
+Experimental community release, v0.2.0. No node access, fund movement or quantum-safety score. Findings describe supplied evidence and require human review.
+
 ### Workflow Trust Auditor
 
 **Follow untrusted data across GitHub Actions workflows, all the way to the script that uses it.**
@@ -29,30 +46,13 @@ An offline security analyzer for maintainers reviewing CI/CD changes. It traces 
 
 Early community release, v0.1.0. Static review candidates with explicit coverage limits; runtime exploitability is not established.
 
-### PQ Readiness Radar
-
-**Make the first step of a post-quantum migration concrete: find the cryptography.**
-
-An offline scanner that finds cryptographic API-call candidates in Python and JavaScript/TypeScript, connects them to file-and-line evidence, and produces an inventory for engineering review.
-
-| What it delivers | Why it matters |
-| :--- | :--- |
-| RSA, ECC and DH discovery | Locate migration candidates and identify their purpose |
-| Separate AES, hash and PQC review categories | Keep distinct security questions separate |
-| Searchable HTML, JSON and SARIF | Share findings with people and development tools |
-| 43 tests and documented detection limits | Make results reproducible and open to scrutiny |
-
-[**Explore the live demo →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Source & quick start](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) · [Español](https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/README.es.md)
-
-Early community release, v0.1.0. Findings require human review; this is a discovery tool, not a security certification.
-
 ## Selected projects
 
 | Project | Engineering focus | Evidence |
 | :--- | :--- | :--- |
 | [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | C++20/Linux server: epoll, bounded workers, strict framing and descriptor-relative file access | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
 | [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across GitHub Actions workflows | 54 tests, paired fixtures and SARIF evidence paths |
-| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Inventory cryptographic API calls for post-quantum migration review | 43 tests, file-and-line evidence and an interactive report |
+| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Source cryptography inventory and offline Bitcoin output evidence | 113 tests, exact key-hash links and two interactive reports |
 
 **Boundary HTTP** develops the C++ server direction of my systems portfolio. It makes overload, deadlines, socket ownership and shutdown behavior observable. Its scope is deliberately narrow: an experimental Linux server for learning and reproducible engineering work.
 

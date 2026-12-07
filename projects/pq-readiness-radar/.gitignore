@@ -8,3 +8,10 @@ dist/
 reports/
 .coverage
 
+
+# Local wallet inputs and generated personal reports
+utxos*.json
+*-report.html
+*-report.json
+!docs/demo-report.html
+!docs/demo-report.json

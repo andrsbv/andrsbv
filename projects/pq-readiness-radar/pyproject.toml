@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pq-readiness-radar"
-version = "0.1.0"
-description = "Offline cryptographic inventory and post-quantum migration reports for source code."
+version = "0.2.0"
+description = "Offline source cryptography inventory and Bitcoin output evidence for post-quantum review."
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}

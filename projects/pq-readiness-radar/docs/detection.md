@@ -1,4 +1,6 @@
-# Detection scope and threat model
+# Source detection scope and threat model
+
+This document covers `scan`. The separate `bitcoin` command has its own [evidence model and input bounds](bitcoin-exposure.md).
 
 ## What is being counted
 
@@ -22,7 +24,9 @@ The complete Python registry and rule text are in [`pqradar/rules.py`](../pqrada
 
 ## Known false positives and omissions
 
-- Python aliases are collected across a file. Rebinding, shadowed parameters, conditional imports and similarly named local packages can produce false positives. Unreachable code and test fixtures also count.
+- Python imports are resolved per lexical scope. Parameters, assignments/deletions, loops, exception aliases, pattern bindings, lambdas, classes and comprehensions can block resolution. Only one unconditional import with no competing binding is trusted in a scope. A later reassignment suppresses earlier calls too; this deliberately trades recall for fewer known false positives.
+- Conditional imports and wildcard scopes are not trusted. Attribute writes, assignment expressions and global/nonlocal declarations conservatively suppress the affected root name across the file. Calls in separate sibling functions do not share local imports.
+- Dynamic mutation (`setattr`, `exec`, writes through another alias), package origin and runtime reachability remain unproven. Same-named local packages, monkey patches and unreachable code can still produce false positives. Deferred function calls may resolve a module import appearing after the function definition; invocation timing is not analyzed.
 - Python wildcard imports, dynamic imports, wrappers, object dataflow, serialized/imported keys and aliases assigned at runtime are not followed. A library may hide cryptography internally.
 - JS/TS calls are token candidates, not semantically resolved Node.js imports. Same-named application functions and some regular-expression literals can produce false positives. Aliased functions, computed calls, dynamic algorithm arguments, template interpolation and Web Crypto objects can be missed.
 - No certificate parsing, binary scanning, TLS negotiation, dependency inventory, network probes, cloud/KMS inspection, key-size validation or cryptographic execution occurs.
@@ -41,5 +45,5 @@ Reports contain relative filenames, line numbers and matched API names, **not fu
 
 Recommendations are review guidance, not automated cryptographic replacements or compliance determinations. RSA and general EC key generation do not disclose key purpose, so the guidance explicitly asks the reviewer to determine it. PQC names identify candidates, not FIPS validation. SHA-256/AES are not classified as equivalent to RSA/ECC quantum-key-recovery exposure.
 
-No custom cryptography is implemented. No quantum-arrival deadline is assigned. Production migration requires domain expertise, appropriate implementations and protocol-level interoperability testing.
+The source scanner does not execute cryptographic operations. No quantum-arrival deadline is assigned. Production migration requires domain expertise, appropriate implementations and protocol-level interoperability testing.
 

@@ -11,6 +11,7 @@ import stat
 
 from . import __version__
 from .rules import PYTHON_APIS, RULES
+from .python_resolver import resolved_calls
 
 MAX_FILE_BYTES = 1_000_000
 MAX_TOTAL_BYTES = 20_000_000
@@ -42,36 +43,11 @@ def _finding(rule_key: str, filename: str, line: int, column: int, detector: str
                    rule.category, detector, api, rule.explanation, rule.recommendation, rule.references)
 
 
-def _name(node) -> str:
-    if isinstance(node, ast.Name):
-        return node.id
-    if isinstance(node, ast.Attribute):
-        prefix = _name(node.value)
-        return f"{prefix}.{node.attr}" if prefix else ""
-    return ""
-
-
 def _python_findings(source: str, filename: str) -> list[Finding]:
     tree = ast.parse(source)
     source_lines = source.split("\n")
-    aliases = {}
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            for item in node.names:
-                aliases[item.asname or item.name.split(".")[0]] = item.name if item.asname else item.name.split(".")[0]
-        elif isinstance(node, ast.ImportFrom) and node.module and node.level == 0:
-            for item in node.names:
-                if item.name != "*":
-                    aliases[item.asname or item.name] = f"{node.module}.{item.name}"
     findings = []
-    for node in ast.walk(tree):
-        if not isinstance(node, ast.Call):
-            continue
-        name = _name(node.func)
-        root, separator, rest = name.partition(".")
-        if root not in aliases:
-            continue
-        resolved = aliases[root] + (separator + rest if separator else "")
+    for node, resolved in resolved_calls(tree):
         rule = PYTHON_APIS.get(resolved)
         if rule:
             # AST columns are UTF-8 byte offsets; normalize to Unicode characters.
@@ -130,8 +106,9 @@ def _javascript_findings(source: str, filename: str) -> list[Finding]:
 def scan_source(source: str, filename: str) -> list[Finding]:
     """Discover API-call candidates, not runtime reachability or secure use.
 
-    Python import aliases are file-wide approximations: rebinding and scopes
-    require manual verification. JS/TS literal calls are not symbol-resolved.
+    Python imports use conservative lexical scopes and suppress ambiguous
+    bindings. JS/TS literal calls are not symbol-resolved. Neither proves
+    runtime reachability or library identity.
     """
     if len(source.encode("utf-8")) > MAX_FILE_BYTES:
         raise ValueError("Source exceeds file-size limit")
@@ -235,7 +212,7 @@ def scan_directory(root: str | Path) -> dict:
         "summary": {"total": len(findings), **{key: counts[key] for key in ("migration_candidate", "context_review", "pqc_candidate")}},
         "findings": [asdict(finding) for finding in findings],
         "limitations": ["Zero findings is not evidence of post-quantum security.",
-                        "Candidates require manual verification; imports, aliases and calls may be rebound or unreachable.",
+                        "Python import resolution suppresses ambiguous bindings; dynamic mutation, package origin and reachability remain unproven. JS/TS calls are token candidates.",
                         "A PQ algorithm name does not certify an implementation or an entire system.",
                         "No quantum-arrival date, compliance verdict or Bitcoin wallet exposure is inferred."],
     }

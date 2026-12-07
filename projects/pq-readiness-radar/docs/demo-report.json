@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tool": "PQ Readiness Radar",
-  "tool_version": "0.1.0",
+  "tool_version": "0.2.0",
   "scope": "Supported source API candidates only; no runtime, dependency, certificate or network inventory.",
   "coverage": {
     "scanned_files": 3,
@@ -187,7 +187,7 @@
   ],
   "limitations": [
     "Zero findings is not evidence of post-quantum security.",
-    "Candidates require manual verification; imports, aliases and calls may be rebound or unreachable.",
+    "Python import resolution suppresses ambiguous bindings; dynamic mutation, package origin and reachability remain unproven. JS/TS calls are token candidates.",
     "A PQ algorithm name does not certify an implementation or an entire system.",
     "No quantum-arrival date, compliance verdict or Bitcoin wallet exposure is inferred."
   ]

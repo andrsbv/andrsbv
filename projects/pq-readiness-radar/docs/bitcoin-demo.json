@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "report_type": "bitcoin_exposure",
+  "tool": "PQ Readiness Radar / Bitcoin Exposure Lens",
+  "tool_version": "0.2.0",
+  "scope": "Supplied output scripts only. No node connection, chain-history verification, balance analysis, signing or fund movement.",
+  "coverage": {
+    "input_records": 8,
+    "analyzed_records": 8,
+    "incomplete": true
+  },
+  "summary": {
+    "total": 8,
+    "key_visible": 2,
+    "key_linked": 1,
+    "commitment_only": 1,
+    "script_policy_unknown": 2,
+    "unspendable_template": 1,
+    "unsupported": 1,
+    "invalid": 0,
+    "reuse_reported": 1
+  },
+  "records": [
+    {
+      "record_id": "output-0001",
+      "input_index": 0,
+      "script_type": "p2pk",
+      "assessment": "key_visible",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.",
+      "follow_up": "Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation."
+    },
+    {
+      "record_id": "output-0002",
+      "input_index": 1,
+      "script_type": "p2wpkh",
+      "assessment": "key_linked",
+      "reused_reported": true,
+      "local_commitments": [],
+      "linked_records": [
+        "output-0001"
+      ],
+      "matching_output_count": 1,
+      "evidence": "The key hash matches HASH160 of exact SEC public-key bytes visible in another supplied output. Matching source records are listed; no transaction history was queried.",
+      "follow_up": "Review the linked output records and key reuse. The link does not prove ownership, spendability or successful signature forgery."
+    },
+    {
+      "record_id": "output-0003",
+      "input_index": 2,
+      "script_type": "p2tr",
+      "assessment": "key_visible",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.",
+      "follow_up": "Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation."
+    },
+    {
+      "record_id": "output-0004",
+      "input_index": 3,
+      "script_type": "p2pkh",
+      "assessment": "commitment_only",
+      "reused_reported": false,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output contains a key hash. No matching serialized key was found in the supported visible-key index. A prior spend, another export or public information may still reveal it.",
+      "follow_up": "Review address/key reuse and historical spends locally. A hash commitment is not a post-quantum signature scheme."
+    },
+    {
+      "record_id": "output-0005",
+      "input_index": 4,
+      "script_type": "p2sh",
+      "assessment": "script_policy_unknown",
+      "reused_reported": null,
+      "local_commitments": [
+        {
+          "field": "redeemScript",
+          "verified": true,
+          "template": "p2wpkh"
+        }
+      ],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output commits to a script. Verified local preimages, when supplied, are reported separately and do not prove that the script was revealed on-chain.",
+      "follow_up": "Obtain the relevant non-secret script policy locally and review prior disclosures. Verify commitments before interpreting a supplied script."
+    },
+    {
+      "record_id": "output-0006",
+      "input_index": 5,
+      "script_type": "p2wsh",
+      "assessment": "script_policy_unknown",
+      "reused_reported": null,
+      "local_commitments": [
+        {
+          "field": "witnessScript",
+          "verified": true,
+          "template": "bare_multisig"
+        }
+      ],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output commits to a script. Verified local preimages, when supplied, are reported separately and do not prove that the script was revealed on-chain.",
+      "follow_up": "Obtain the relevant non-secret script policy locally and review prior disclosures. Verify commitments before interpreting a supplied script."
+    },
+    {
+      "record_id": "output-0007",
+      "input_index": 6,
+      "script_type": "unknown",
+      "assessment": "unsupported",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "The output does not match a supported canonical template. Its spending policy and key exposure are unresolved.",
+      "follow_up": "Add a minimal synthetic fixture and request template support. Do not treat unsupported as safe."
+    },
+    {
+      "record_id": "output-0008",
+      "input_index": 7,
+      "script_type": "op_return",
+      "assessment": "unspendable_template",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "The supplied script begins with OP_RETURN. This output is outside the signing-key exposure inventory.",
+      "follow_up": "Check why this record appears in the export; no funds or signing keys are inferred."
+    }
+  ],
+  "privacy": "Reports omit addresses, transaction IDs, amounts, labels, descriptors, scripts, key bytes and input paths. Record indexes refer to the local input array; the report is not guaranteed anonymous.",
+  "limitations": [
+    "No category means quantum-safe, compromised or recommended to move funds.",
+    "The export is not authenticated against a blockchain or a wallet; counts describe supplied records, not verified holdings.",
+    "Cross-output links cover exact SEC key encodings in P2PK and canonical bare multisig, not alternate encodings, Taproot-derived encodings or historical spends.",
+    "Locally supplied redeem/witness scripts are commitment-checked but do not feed the public-key index. No complete Script interpreter is included.",
+    "Bitcoin Core safe is a spending-policy flag, not a post-quantum verdict. reused is reported metadata, not independently verified history.",
+    "Only the first eight matching source records are listed per output; matching_output_count retains the full count."
+  ],
+  "references": {
+    "core": "https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/listunspent/",
+    "segwit": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+    "taproot": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+    "p2sh": "https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki",
+    "schnorr": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki"
+  }
+}

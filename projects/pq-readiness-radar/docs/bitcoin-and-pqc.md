@@ -1,6 +1,6 @@
 # Bitcoin, seguridad cuántica y el alcance del proyecto
 
-Revisión de fuentes: **3 de diciembre de 2026**. Este documento es contexto técnico, no una recomendación de inversión ni una guía para mover fondos.
+Revisión de fuentes: **6 de diciembre de 2026**. Este documento es contexto técnico, no una recomendación de inversión ni una guía para mover fondos.
 
 ## Firmas, hashes y acuerdos de claves son problemas distintos
 
@@ -20,7 +20,9 @@ Esos estándares no cambian automáticamente las reglas de Bitcoin. ML-KEM tampo
 
 ## Por qué construir un inventario
 
-El [proyecto de migración de NCCoE](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc) incluye el descubrimiento de activos criptográficos como una línea de trabajo. PQ Readiness Radar contribuye a una parte pequeña y concreta: hacer visibles candidatos de uso en código fuente y documentar las preguntas para una revisión.
+El [proyecto de migración de NCCoE](https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc) incluye el descubrimiento de activos criptográficos como una línea de trabajo. PQ Readiness Radar aporta dos vistas limitadas y comprobables: candidatos de uso en código fuente y evidencia de claves públicas en un archivo local de salidas de Bitcoin.
 
-No lee semillas, claves privadas, saldos ni UTXO; no consulta la blockchain; no calcula una fecha para un ataque; no cifra, firma ni migra fondos. Su regla secp256k1 sirve para iniciar una conversación sobre el protocolo que usa esa curva.
+Desde la versión 0.2.0, **Bitcoin Exposure Lens** acepta un JSON local compatible con `listunspent`. Reconoce plantillas de salida, verifica compromisos de scripts proporcionados localmente y enlaza hashes con claves públicas visibles en otras salidas del mismo archivo. Un script conocido por la billetera no se presenta como prueba de divulgación pública.
+
+El archivo puede contener saldos e identificadores, pero el análisis los ignora y el informe los omite. No necesita semillas ni claves privadas, no consulta la blockchain, no verifica propiedad ni historial y no cifra, firma ni migra fondos. Ninguna categoría significa que una billetera sea segura frente a ataques cuánticos. Consulta el [modelo de evidencia](bitcoin-exposure.md) y la [demo sintética](bitcoin-demo.html).
 
