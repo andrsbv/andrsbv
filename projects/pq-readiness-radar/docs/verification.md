@@ -12,7 +12,12 @@ Date: **2026-12-06**. These are observed checks, not a security guarantee or a m
 - A wheel was built without runtime dependencies, installed with `--no-index --no-deps` into a fresh virtual environment, and invoked **outside the source directory**. Version, source scan and Bitcoin JSON commands returned the expected outputs/statuses.
 - Both checked-in HTML/JSON demo pairs were regenerated from their documented synthetic fixtures.
 
-The repository CI matrix targets Python 3.11–3.14 on Ubuntu. A configuration is not a result: remote CI and browser observations for this revision are recorded separately below once completed.
+## Published verification
+
+- Commit [`9268601`](https://github.com/andrsbv/andrsbv/commit/9268601042b2fb33955c130f31dfd0b4688c3b80): all eight package/version jobs passed in [Security tools CI](https://github.com/andrsbv/andrsbv/actions/runs/47737583712). PQ Readiness Radar passed its suite, compilation and installed-command check on Python **3.11, 3.12, 3.13 and 3.14**; the existing URL Triage matrix also passed.
+- [GitHub Pages deployment](https://github.com/andrsbv/andrsbv/actions/runs/47737583011) succeeded for that commit.
+- The published Bitcoin demo was exercised in Chromium: eight initial records; category filtering to one linked-key record; following its source link restored hidden records; searching for `output-0006` showed its verified local witness commitment; combined filters produced an explicit empty state; reset restored all eight records.
+- The deployed portfolio was visually inspected with the new PQ Readiness Radar feature first, version 0.2.0, 113-test count and links to both demos. The Bitcoin report's desktop layout was also visually checked. These are specific browser observations, not cross-browser or mobile accessibility certification.
 
 ## Earlier observed checks
 
