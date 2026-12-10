@@ -10,6 +10,8 @@ Computer Science student at **ESPOL**, based in Guayaquil, Ecuador. I work acros
 
 ---
 
+**Start with a reproducible case:** [one input, four files, one targeted correction](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/index.html). Compare the generated security evidence before and after the change.
+
 ## Featured work
 
 ### PQ Readiness Radar
@@ -33,25 +35,25 @@ Experimental community release, v0.2.0. No node access, fund movement or quantum
 
 **Follow untrusted data across GitHub Actions workflows, all the way to the script that uses it.**
 
-An offline security analyzer for maintainers reviewing CI/CD changes. It traces selected event inputs through local reusable workflows and environment bindings, with an evidence path for each finding.
+An offline security analyzer for maintainers reviewing CI/CD changes. It traces selected event inputs through local reusable workflows, nested composite actions and environment bindings, preserving a separate evidence path for each call context.
 
 | What it delivers | Why it matters |
 | :--- | :--- |
-| Multi-file input provenance | Review the source, call chain and downstream script together |
+| Workflow and composite-action provenance | Keep the original input visible across nested local calls |
 | Permission ceilings and step ordering | Connect findings to the surrounding workflow configuration |
 | JSON baselines and SARIF code flows | Review new findings and integrate evidence into development tools |
-| 54 tests and paired examples | Check risky patterns against their corrected counterparts |
+| 102 tests and a generated before/after casebook | Reproduce a targeted correction and verify the reports in CI |
 
-[**Explore the live report →**](https://andrsbv.github.io/andrsbv/demos/workflow-trust-auditor.html) · [Source & quick start](https://github.com/andrsbv/workflow-trust-auditor) · [Analysis model](https://github.com/andrsbv/workflow-trust-auditor/blob/main/docs/analysis.md)
+[**Explore the before/after casebook →**](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/index.html) · [Full rule report](https://andrsbv.github.io/andrsbv/demos/workflow-trust-auditor.html) · [Source & quick start](https://github.com/andrsbv/workflow-trust-auditor) · [Analysis model](https://github.com/andrsbv/workflow-trust-auditor/blob/main/docs/analysis.md)
 
-Early community release, v0.1.0. Static review candidates with explicit coverage limits; runtime exploitability is not established.
+Experimental community release, v0.2.0. Static review candidates with explicit coverage limits; runtime exploitability is not established.
 
 ## Selected projects
 
 | Project | Engineering focus | Evidence |
 | :--- | :--- | :--- |
 | [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | C++20/Linux server: epoll, bounded workers, strict framing and descriptor-relative file access | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
-| [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across GitHub Actions workflows | 54 tests, paired fixtures and SARIF evidence paths |
+| [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across workflows and nested local actions | 102 tests, a CI-verified before/after casebook and SARIF evidence paths |
 | [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Source cryptography inventory and offline Bitcoin output evidence | 113 tests, exact key-hash links and two interactive reports |
 
 **Boundary HTTP** develops the C++ server direction of my systems portfolio. It makes overload, deadlines, socket ownership and shutdown behavior observable. Its scope is deliberately narrow: an experimental Linux server for learning and reproducible engineering work.
