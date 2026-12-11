@@ -192,12 +192,12 @@
     "Matches do not validate signatures or relay policy. In particular, uncompressed SegWit keys have policy restrictions.",
     "Candidate IDs and record indexes are positional within these inputs, not stable cross-export identities. Duplicate encodings are grouped; both encodings of a point remain separate candidates if both are supplied.",
     "At most eight candidate links are shown per record; matching_candidate_count and candidate totals retain full counts.",
-    "No category means quantum-safe, compromised or recommended to move funds.",
-    "The export is not authenticated against a blockchain or a wallet; counts describe supplied records, not verified holdings.",
-    "Cross-output links cover exact SEC key encodings in P2PK and canonical bare multisig, not alternate encodings, Taproot-derived encodings or historical spends.",
-    "Locally supplied redeem/witness scripts are commitment-checked but do not feed the public-key index. No complete Script interpreter is included.",
-    "Bitcoin Core safe is a spending-policy flag, not a post-quantum verdict. reused is reported metadata, not independently verified history.",
-    "Only the first eight matching source records are listed per output; matching_output_count retains the full count."
+    "Inventory baseline: No category means quantum-safe, compromised or recommended to move funds.",
+    "Inventory baseline: The export is not authenticated against a blockchain or a wallet; counts describe supplied records, not verified holdings.",
+    "Inventory baseline: Cross-output links cover exact SEC key encodings in P2PK and canonical bare multisig, not alternate encodings, Taproot-derived encodings or historical spends.",
+    "Inventory baseline: Locally supplied redeem/witness scripts are commitment-checked but do not feed the public-key index. No complete Script interpreter is included.",
+    "Inventory baseline: Bitcoin Core safe is a spending-policy flag, not a post-quantum verdict. reused is reported metadata, not independently verified history.",
+    "Inventory baseline: Only the first eight matching source records are listed per output; matching_output_count retains the full count."
   ],
   "references": {
     "core": "https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/listunspent/",

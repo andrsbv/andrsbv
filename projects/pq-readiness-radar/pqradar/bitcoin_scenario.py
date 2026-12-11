@@ -105,7 +105,7 @@ def analyze_scenario(rows, public_keys, *, include_equivalent_encodings=False):
             "Matches do not validate signatures or relay policy. In particular, uncompressed SegWit keys have policy restrictions.",
             "Candidate IDs and record indexes are positional within these inputs, not stable cross-export identities. Duplicate encodings are grouped; both encodings of a point remain separate candidates if both are supplied.",
             "At most eight candidate links are shown per record; matching_candidate_count and candidate totals retain full counts.",
-        ] + baseline["limitations"],
+        ] + ["Inventory baseline: " + item for item in baseline["limitations"]],
         "references": baseline["references"],
     }
 
