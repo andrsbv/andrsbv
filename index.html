@@ -24,6 +24,7 @@ header{padding:20px 0;border-bottom:1px solid var(--rule);font-size:14px}
 .links{gap:26px}
 .links a{text-decoration:none}
 .links a:hover{text-decoration:underline}
+.links a[href^="https"]::after,.actions a[href^="https"]::after,footer a[href^="https"]::after{content:"";display:inline-block;vertical-align:.08em;width:.48em;height:.48em;margin-left:.35em;border-top:1.4px solid;border-right:1.4px solid;background:linear-gradient(135deg,transparent 41%,currentColor 42% 56%,transparent 57%)}
 h1,h2,h3,p,dl,dd{margin:0}
 .intro{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:4%;padding:49px 0 47px}
 h1{font:400 clamp(50px,6.15vw,78px)/1.03 var(--book);letter-spacing:-.057em}
@@ -92,7 +93,7 @@ footer{font-size:14px;border-top:1px solid var(--ink);padding:24px 0 36px}
 <a class="skip" href="#main">Skip to content</a>
 <header class="wrap">
   <a href="https://github.com/andrsbv" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 25V7h5v18H3zm10 0V7h5v18h-5zm10 0V7h5v18h-5z" transform="skewX(-14) translate(4)" fill="currentColor"/></svg>andrsbv</a>
-  <nav class="links" aria-label="Main"><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub ↗</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn ↗</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
+  <nav class="links" aria-label="Main"><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
 </header>
 <main id="main" class="wrap">
   <div class="intro">
@@ -108,7 +109,7 @@ footer{font-size:14px;border-top:1px solid var(--ink);padding:24px 0 36px}
         <p>The same public key can be written two ways. Switch encodings to see why a third output matches, or check your own public test data locally.</p>
         <div class="tools">PQ Readiness Radar · Python / JavaScript</div>
       </div>
-      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Check a key →</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source code ↗</a></div>
+      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Check a key →</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source code</a></div>
     </article>
     <article id="actions">
       <a class="preview" href="demos/workflow-trust-casebook/index.html" aria-label="Open the GitHub Actions example"><img src="assets/workflow.svg" alt="The PR title travels from entry through review and relay to render." width="360" height="180"></a>
@@ -117,16 +118,16 @@ footer{font-size:14px;border-top:1px solid var(--ink);padding:24px 0 36px}
         <p>A pull request title reaches a shell script three calls later. Follow it across four files, download the patch, then <a href="demos/workflow-trust-auditor.html">try the offline review queue</a>.</p>
         <div class="tools">GitHub Actions · Python / SARIF</div>
       </div>
-      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html">Trace the title →</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source code ↗</a></div>
+      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html">Trace the title →</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source code</a></div>
     </article>
     <article id="boundary">
       <a class="preview" href="demos/boundary-latency.html" aria-label="Explore measured HTTP latency"><img src="assets/latency.svg" alt="Share of requests completed at each time budget for 4 and 24 clients." width="360" height="180"></a>
       <div>
         <h3><a href="demos/boundary-latency.html">Boundary HTTP</a></h3>
-        <p>How many requests take longer than 10 ms? Explore 2,000 measurements from two loopback runs of my C++ server, or load your own benchmark files.</p>
+        <p>What time budget covers 99% of requests? Check two local runs of my C++ server with 2,000 measurements, or compare your own benchmark files.</p>
         <div class="tools">Linux · C++20 / epoll</div>
       </div>
-      <div class="actions"><a class="try" href="demos/boundary-latency.html">Set a time limit →</a><a href="https://github.com/andrsbv/boundary-http">Source code ↗</a></div>
+      <div class="actions"><a class="try" href="demos/boundary-latency.html">Set a time limit →</a><a href="https://github.com/andrsbv/boundary-http">Source code</a></div>
     </article>
   </section>
   <section id="about" aria-labelledby="experience">
@@ -141,6 +142,6 @@ footer{font-size:14px;border-top:1px solid var(--ink);padding:24px 0 36px}
     </dl>
   </section>
 </main>
-<footer class="wrap"><a href="mailto:andres.bohorquez.villao23@gmail.com">andres.bohorquez.villao23@gmail.com</a><span class="place">Guayaquil, Ecuador</span><a href="https://github.com/andrsbv/andrsbv/issues">Report a demo issue ↗</a></footer>
+<footer class="wrap"><a href="mailto:andres.bohorquez.villao23@gmail.com">andres.bohorquez.villao23@gmail.com</a><span class="place">Guayaquil, Ecuador</span><a href="https://github.com/andrsbv/andrsbv/issues">Report a demo issue</a></footer>
 </body>
 </html>

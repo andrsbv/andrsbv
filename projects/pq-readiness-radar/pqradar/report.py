@@ -71,7 +71,7 @@ def html_report(report: dict) -> str:
     cards = []
     for finding in report["findings"]:
         cat = finding["category"]
-        links = " ".join(f'<a href="{esc(url)}" rel="noreferrer">Referencia {i + 1} ↗</a>' for i, url in enumerate(finding["references"]))
+        links = " ".join(f'<a href="{esc(url)}" rel="noreferrer">Referencia {i + 1}</a>' for i, url in enumerate(finding["references"]))
         cards.append(f'''<article class="finding {esc(cat)}" data-category="{esc(cat)}">
 <div class="finding-meta"><span class="pill">{esc(CATEGORY_LABELS.get(cat, cat))}</span><strong>{esc(finding["algorithm"])}</strong><span class="small">{esc(finding["rule_id"])}</span></div>
 <div class="finding-body"><div class="path">{esc(finding["file"])} · línea {esc(finding["line"])} · columna {esc(finding["column"])}</div>
@@ -86,7 +86,7 @@ def html_report(report: dict) -> str:
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{script_hash}'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>PQ Readiness Radar · Inventario criptográfico</title><style>{STYLE}</style></head>
-<body><main class="shell"><div class="nav"><span class="brand">PQ Readiness Radar</span><span class="small">v{esc(__version__)}</span><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">GitHub ↗</a></div>
+<body><main class="shell"><div class="nav"><span class="brand">PQ Readiness Radar</span><span class="small">v{esc(__version__)}</span><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">GitHub</a></div>
 <h1>Inventario criptográfico</h1><p class="lead">Busca una llamada por su archivo, algoritmo o regla y revisa cómo se identificó.</p>
 <section class="metrics" aria-label="Resumen del inventario"><div><strong>{summary['migration_candidate']}</strong><span>Migración</span></div><div><strong>{summary['context_review']}</strong><span>Revisión de uso</span></div><div><strong>{summary['pqc_candidate']}</strong><span>Integración PQC</span></div><div><strong>{coverage['scanned_files']}</strong><span>Archivos analizados</span></div></section>
 <p class="notice">{esc(status)} Revisa el contexto de cada llamada antes de decidir una migración.</p>

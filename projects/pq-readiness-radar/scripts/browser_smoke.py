@@ -26,7 +26,10 @@ def lab(browser,width):
     page.wait_for_selector('#records tr')
     assert page.locator('#count').inner_text().startswith('3 new')
     capture()
+    assert page.locator('#diagram path.existing').count()==1
+    assert page.locator('#diagram path:not(.existing)').count()==3
     page.click('button[data-mode=none]')
+    assert page.locator('#diagram path').count()==1
     assert page.locator('#count').inner_text().startswith('0 new')
     page.click('button[data-mode=exact]')
     assert page.locator('#count').inner_text().startswith('2 new')
@@ -64,6 +67,16 @@ def lab(browser,width):
     page.click('#run')
     page.wait_for_selector('#workspace')
     assert page.locator('#count').inner_text().startswith('0 new')
+    assert page.locator('#count').inner_text().endswith('1 output')
+    page.click('#edit')
+    page.fill('#scripts','\n'.join([scripts[5],scripts[5],scripts[6]]))
+    page.click('#run')
+    page.wait_for_selector('#workspace')
+    page.locator('#diagram [data-row="3"]').click()
+    assert page.locator('#diagram path.existing').count()==2
+    assert page.locator('#diagnosis button').count()==2
+    page.get_by_role('button',name='Inspect source #02').click()
+    assert page.locator('#rowNumber').inner_text().startswith('02')
     page.click('#edit')
     page.click('#clear')
     assert page.locator('#key').input_value()==''

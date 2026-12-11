@@ -30,7 +30,7 @@ The offline analyzer follows local workflow and composite action calls. It expor
 
 ### [Boundary HTTP](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html)
 
-I wrote a Linux HTTP server in C++20 to study slow clients, bounded queues and late worker completions. In two local runs, **3 of 1,000** requests exceeded 10 ms with four client threads and **453 of 1,000** with 24. Change the time budget or load your own recordings to inspect the tail.
+I wrote a Linux HTTP server in C++20 to study slow clients, bounded queues and late worker completions. In two local runs, **3 of 1,000** requests exceeded 10 ms with four client threads and **453 of 1,000** with 24. Choose **99%** to find the smallest time budget that covers that share of requests in both runs, or load your own recordings.
 
 [Source and benchmarks](https://github.com/andrsbv/boundary-http) · [Reactor design](https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md) · [Measurement notes](https://github.com/andrsbv/boundary-http/blob/main/docs/verification.md#latency-explorer)
 
@@ -41,4 +41,4 @@ CompTIA Security+ · Cisco CCNA: Introduction to Networks · Spanish and English
 
 I welcome small reproducible examples that break an assumption in these tools. [Open an issue](https://github.com/andrsbv/andrsbv/issues) with synthetic data and the result you expected.
 
-[Other work](projects/url-triage) · [Security tools CI](https://github.com/andrsbv/andrsbv/actions/workflows/security-projects.yml)
+[URL Triage](projects/url-triage) · [Security tools CI](https://github.com/andrsbv/andrsbv/actions/workflows/security-projects.yml)

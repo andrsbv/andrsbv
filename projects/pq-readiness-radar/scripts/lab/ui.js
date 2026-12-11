@@ -63,9 +63,20 @@
       if (isNew(row)) {
         const alt = row.match === 'equivalent_sec', source = alt ? 214 : 88;
         const path = document.createElementNS(svg.namespaceURI,'path');
-        path.setAttribute('d','M 260 '+source+' C 500 '+source+' 500 '+y+' 770 '+y);
+        path.setAttribute('d','M 225 '+source+' C 500 '+source+' 500 '+y+' 770 '+y);
         path.setAttribute('class','wire' + (alt ? ' alt' : '') + (row.id !== selected ? ' dim' : ''));
         svg.append(path);
+      }
+      // Only draw a baseline link when both endpoints are on the current page.
+      // Cross-page sources remain accessible in the inspector.
+      for (const id of row.sources) {
+        const idx = rows.findIndex(r => r.id === id);
+        if (idx === -1) continue;
+        const sourceY = (idx+.5)*300 / rows.length;
+        const arc = document.createElementNS(svg.namespaceURI,'path');
+        arc.setAttribute('d','M 700 '+sourceY+' C 500 '+sourceY+' 500 '+y+' 700 '+y);
+        arc.setAttribute('class','wire existing' + ([row.id,id].includes(selected) ? '' : ' dim'));
+        svg.append(arc);
       }
       const node = button('',() => selectRow(row.id,'#diagram'));
       node.className = accent(row);
@@ -124,7 +135,9 @@
     panel.append(fields);
     if (row.sources.length) {
       panel.append(elem('p','Previously linked to '+row.sources.map(id => '#'+number(id)).join(', '),'hint'));
-      panel.append(button('Inspect source #'+number(row.sources[0]),()=>selectRow(row.sources[0],'#diagnosis')));
+      for (const source of row.sources) {
+        panel.append(button('Inspect source #'+number(source),()=>selectRow(source,'#diagnosis')));
+      }
     }
     if (row.base==='commitment_only' && row.target === data.equivalent && mode==='exact') {
       panel.append(button('Test the other encoding',()=>switchMode('equivalent')));
@@ -155,7 +168,7 @@
   }
   function paint() {
     modeButtons.forEach(b => b.setAttribute('aria-pressed',String(mode === b.dataset.mode)));
-    $('count').textContent = result.added+' new '+(result.added===1?'link':'links')+' / '+result.rows.length+' outputs';
+    $('count').textContent = result.added+' new '+(result.added===1?'link':'links')+' / '+result.rows.length+(result.rows.length===1?' output':' outputs');
     $('source').textContent = input.sample ? 'Synthetic example' : 'Local inputs';
     $('warning').hidden = !result.incomplete;
     $('warning').textContent = result.incomplete ? 'Partial coverage. Some scripts are invalid or unsupported. See the ledger.' : '';
