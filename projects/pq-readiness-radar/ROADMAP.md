@@ -2,6 +2,13 @@
 
 Shipped capabilities and proposed work are separate. No delivery dates are promised.
 
+## Shipped in 0.3.0
+
+- Key-Reveal Lab: explicit public-key disclosure scenarios with preserved baselines.
+- Exact and optional equivalent-SEC matching, per-candidate counts and an opt-in new-link gate.
+- A reproducible interactive lab and CI checks for all generated demos.
+- 144 tests, including 31 scenario, privacy, filesystem, rendering and gate regressions.
+
 ## Shipped in 0.2.0
 
 - Conservative lexical Python import resolution, with paired scope/shadowing regression tests.

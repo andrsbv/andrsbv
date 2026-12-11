@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "report_type": "bitcoin_key_reveal_scenario",
+  "tool": "PQ Readiness Radar / Key-Reveal Lab",
+  "tool_version": "0.3.0",
+  "scope": "Counterfactual disclosure of supplied public SEC keys against one local output inventory. No chain history, signing, network access or fund movement.",
+  "assumption": {
+    "public_keys_supplied": 1,
+    "unique_encodings": 1,
+    "include_equivalent_encodings": false,
+    "provenance": "User-supplied scenario assumptions; not verified public disclosures."
+  },
+  "coverage": {
+    "input_records": 7,
+    "analyzed_records": 7,
+    "incomplete": false
+  },
+  "baseline_summary": {
+    "total": 7,
+    "key_visible": 2,
+    "key_linked": 1,
+    "commitment_only": 3,
+    "script_policy_unknown": 1,
+    "unspendable_template": 0,
+    "unsupported": 0,
+    "invalid": 0,
+    "reuse_reported": 0
+  },
+  "summary": {
+    "total": 7,
+    "newly_linkable": 2,
+    "already_visible": 2,
+    "already_linked": 1,
+    "unchanged": 4,
+    "unresolved": 1
+  },
+  "candidates": [
+    {
+      "candidate_id": "key-0001",
+      "input_indexes": [
+        0
+      ],
+      "matching_records": 2,
+      "newly_linkable_records": 2
+    }
+  ],
+  "records": [
+    {
+      "record_id": "output-0001",
+      "input_index": 0,
+      "script_type": "p2wpkh",
+      "assessment": "commitment_only",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output contains a key hash. No matching serialized key was found in the supported visible-key index. A prior spend, another export or public information may still reveal it.",
+      "follow_up": "Review address/key reuse and historical spends locally. A hash commitment is not a post-quantum signature scheme.",
+      "baseline_assessment": "commitment_only",
+      "change": "new_key_link",
+      "scenario_assessment": "scenario_key_linked",
+      "scenario_matches": [
+        {
+          "candidate_id": "key-0001",
+          "match_kind": "exact_sec"
+        }
+      ],
+      "matching_candidate_count": 1
+    },
+    {
+      "record_id": "output-0002",
+      "input_index": 1,
+      "script_type": "p2pkh",
+      "assessment": "commitment_only",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output contains a key hash. No matching serialized key was found in the supported visible-key index. A prior spend, another export or public information may still reveal it.",
+      "follow_up": "Review address/key reuse and historical spends locally. A hash commitment is not a post-quantum signature scheme.",
+      "baseline_assessment": "commitment_only",
+      "change": "new_key_link",
+      "scenario_assessment": "scenario_key_linked",
+      "scenario_matches": [
+        {
+          "candidate_id": "key-0001",
+          "match_kind": "exact_sec"
+        }
+      ],
+      "matching_candidate_count": 1
+    },
+    {
+      "record_id": "output-0003",
+      "input_index": 2,
+      "script_type": "p2pkh",
+      "assessment": "commitment_only",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output contains a key hash. No matching serialized key was found in the supported visible-key index. A prior spend, another export or public information may still reveal it.",
+      "follow_up": "Review address/key reuse and historical spends locally. A hash commitment is not a post-quantum signature scheme.",
+      "baseline_assessment": "commitment_only",
+      "change": "no_new_link",
+      "scenario_assessment": "commitment_only",
+      "scenario_matches": [],
+      "matching_candidate_count": 0
+    },
+    {
+      "record_id": "output-0004",
+      "input_index": 3,
+      "script_type": "p2tr",
+      "assessment": "key_visible",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.",
+      "follow_up": "Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation.",
+      "baseline_assessment": "key_visible",
+      "change": "no_new_link",
+      "scenario_assessment": "key_visible",
+      "scenario_matches": [],
+      "matching_candidate_count": 0
+    },
+    {
+      "record_id": "output-0005",
+      "input_index": 4,
+      "script_type": "p2wsh",
+      "assessment": "script_policy_unknown",
+      "reused_reported": null,
+      "local_commitments": [
+        {
+          "field": "witnessScript",
+          "verified": true,
+          "template": "bare_multisig"
+        }
+      ],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "This output commits to a script. Verified local preimages, when supplied, are reported separately and do not prove that the script was revealed on-chain.",
+      "follow_up": "Obtain the relevant non-secret script policy locally and review prior disclosures. Verify commitments before interpreting a supplied script.",
+      "baseline_assessment": "script_policy_unknown",
+      "change": "unresolved",
+      "scenario_assessment": "script_policy_unknown",
+      "scenario_matches": [],
+      "matching_candidate_count": 0
+    },
+    {
+      "record_id": "output-0006",
+      "input_index": 5,
+      "script_type": "p2pk",
+      "assessment": "key_visible",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [],
+      "matching_output_count": 0,
+      "evidence": "Public-key material is visible in this supplied output script. This is an observation about the export, not proof of a practical attack.",
+      "follow_up": "Document the signing scheme and ownership with the wallet maintainer; track protocol migration proposals without inferring activation.",
+      "baseline_assessment": "key_visible",
+      "change": "no_new_link",
+      "scenario_assessment": "key_visible",
+      "scenario_matches": [],
+      "matching_candidate_count": 0
+    },
+    {
+      "record_id": "output-0007",
+      "input_index": 6,
+      "script_type": "p2wpkh",
+      "assessment": "key_linked",
+      "reused_reported": null,
+      "local_commitments": [],
+      "linked_records": [
+        "output-0006"
+      ],
+      "matching_output_count": 1,
+      "evidence": "The key hash matches HASH160 of exact SEC public-key bytes visible in another supplied output. Matching source records are listed; no transaction history was queried.",
+      "follow_up": "Review the linked output records and key reuse. The link does not prove ownership, spendability or successful signature forgery.",
+      "baseline_assessment": "key_linked",
+      "change": "no_new_link",
+      "scenario_assessment": "key_linked",
+      "scenario_matches": [],
+      "matching_candidate_count": 0
+    }
+  ],
+  "privacy": "Reports omit addresses, transaction IDs, amounts, labels, descriptors, scripts, key bytes and input paths. Record indexes refer to the local input array; the report is not guaranteed anonymous.",
+  "limitations": [
+    "A new link is a conditional HASH160 match, not proof of key disclosure, ownership, spendability or a practical quantum attack.",
+    "The baseline remains unchanged. No match means no new link in this model, never quantum-safe.",
+    "Only direct P2PKH/P2WPKH key hashes are queried. Wrapped scripts, historical spends and Taproot key derivation are outside this scenario.",
+    "Equivalent encodings, when enabled, represent the same validated curve point. Exact and derived matches remain distinct; the negative point is not inferred.",
+    "Matches do not validate signatures or relay policy. In particular, uncompressed SegWit keys have policy restrictions.",
+    "Candidate IDs and record indexes are positional within these inputs, not stable cross-export identities. Duplicate encodings are grouped; both encodings of a point remain separate candidates if both are supplied.",
+    "At most eight candidate links are shown per record; matching_candidate_count and candidate totals retain full counts.",
+    "No category means quantum-safe, compromised or recommended to move funds.",
+    "The export is not authenticated against a blockchain or a wallet; counts describe supplied records, not verified holdings.",
+    "Cross-output links cover exact SEC key encodings in P2PK and canonical bare multisig, not alternate encodings, Taproot-derived encodings or historical spends.",
+    "Locally supplied redeem/witness scripts are commitment-checked but do not feed the public-key index. No complete Script interpreter is included.",
+    "Bitcoin Core safe is a spending-policy flag, not a post-quantum verdict. reused is reported metadata, not independently verified history.",
+    "Only the first eight matching source records are listed per output; matching_output_count retains the full count."
+  ],
+  "references": {
+    "core": "https://bitcoincore.org/en/doc/30.0.0/rpc/wallet/listunspent/",
+    "segwit": "https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki",
+    "taproot": "https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki",
+    "p2sh": "https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki",
+    "schnorr": "https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki"
+  }
+}

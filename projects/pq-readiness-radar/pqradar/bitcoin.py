@@ -241,7 +241,8 @@ def _invalid_constant(_):
     raise ValueError("Non-finite JSON constants are not accepted")
 
 
-def load_outputs(path):
+def load_json(path, max_bytes=MAX_EXPORT_BYTES):
+    """Read bounded regular-file JSON without echoing input values in errors."""
     path = Path(path)
     info = path.lstat()
     if not stat.S_ISREG(info.st_mode):
@@ -249,13 +250,17 @@ def load_outputs(path):
     fd = os.open(path, os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0))
     with os.fdopen(fd, "rb") as stream:
         info = os.fstat(stream.fileno())
-        if not stat.S_ISREG(info.st_mode) or info.st_size > MAX_EXPORT_BYTES:
+        if not stat.S_ISREG(info.st_mode) or info.st_size > max_bytes:
             raise ValueError("Input is not a bounded regular file")
-        data = stream.read(MAX_EXPORT_BYTES + 1)
-    if len(data) > MAX_EXPORT_BYTES:
-        raise ValueError("Input exceeds 2 MB")
+        data = stream.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ValueError("Input exceeds byte limit")
     try:
         rows = json.loads(data.decode("utf-8-sig"), object_pairs_hook=_unique_object, parse_constant=_invalid_constant)
     except (UnicodeError, RecursionError) as exc:
         raise ValueError("Invalid or excessively nested JSON") from exc
-    return analyze_outputs(rows)
+    return rows
+
+
+def load_outputs(path):
+    return analyze_outputs(load_json(path))

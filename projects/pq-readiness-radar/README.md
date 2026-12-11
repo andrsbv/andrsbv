@@ -1,16 +1,33 @@
 # PQ Readiness Radar
 
-**Inspect cryptographic evidence, from source code to Bitcoin outputs.**
+**Reveal one public key. See which Bitcoin records become linkable.**
 
-Two offline tools for maintainers and security engineers: a source-code cryptography inventory, and **Bitcoin Exposure Lens**, which distinguishes visible public keys, exact key-hash links and unresolved script policies in a local output export. Every result has evidence and an explicit boundary. No quantum-safety score, node access or fund movement.
+PQ Readiness Radar turns cryptographic review into an experiment you can inspect. Its **Bitcoin Key-Reveal Lab** compares an output inventory with a disclosure assumption, traces exact and equivalent-encoding matches, and keeps the original evidence intact. Its source scanner maps supported cryptographic API calls to concrete migration-review questions.
 
-Python 3.11+ · Zero runtime dependencies · MIT · Experimental release: **0.2.0**
+Built for security engineers, wallet researchers and open-source maintainers who need a reproducible explanation behind a result.
 
-[**Bitcoin demo →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Español](docs/README.es.md) · [Contributing](CONTRIBUTING.md)
+Python 3.11+ · Zero runtime dependencies · MIT · Experimental release: **0.3.0**
 
-Both demos use synthetic fixtures. Download their self-contained HTML reports to review them offline.
+[**Try the Key-Reveal Lab →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Exposure inventory](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Español](docs/README.es.md)
 
-## Try both views
+## The experiment: one key, three conditional links
+
+Seven synthetic output records. One assumed public key. **Zero → two → three new links** as you move from the baseline to exact bytes to both encodings of the same curve point.
+
+- **Explain the connection:** every conditional match identifies the candidate and whether the bytes were supplied or derived.
+- **Keep the baseline intact:** already-visible keys and preexisting links do not inflate the new-link count. Unknown script policies stay visible.
+- **Take it into your workflow:** local CLI, text/JSON/HTML reports and an opt-in gate for new conditional links.
+- **Reproduce the public demo:** CI checks all 11 generated artifacts against the actual analyzer and synthetic fixtures.
+
+```bash
+python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json \
+  --public-keys examples/key-reveal/public-keys.json \
+  --include-equivalent-encodings --format html --output scenario.html
+```
+
+Run from this project directory. The generated report has three newly linkable records in this fixture. [Read the scenario model](docs/key-reveal.md) for the exact assumptions and input format. The hosted lab displays precomputed synthetic results; the CLI processes your local inputs. No node connection, wallet access, fund movement or quantum-safety score.
+
+## Get started
 
 ```bash
 git clone https://github.com/andrsbv/andrsbv.git
@@ -19,7 +36,7 @@ python -m pqradar scan examples/demo-project --format html --output source-repor
 python -m pqradar bitcoin examples/bitcoin/demo-utxos.json --format html --output bitcoin-report.html
 ```
 
-Open either report in your browser. Search, filter, expand evidence, and follow links between Bitcoin output records. The Bitcoin demo intentionally includes one unsupported template: **it writes the report and exits `2`**, demonstrating incomplete coverage. Expected results are documented beside the [fixture](examples/bitcoin/README.md).
+Open a report in your browser. Search, filter, expand evidence, and follow links between Bitcoin output records. The Bitcoin demo intentionally includes one unsupported template: **it writes the report and exits `2`**, demonstrating incomplete coverage. Expected results are documented beside the [fixture](examples/bitcoin/README.md).
 
 No server, account, API key or target-project dependencies are needed. The program never executes source fixtures or connects to Bitcoin Core. For an installed command, run `python -m pip install .` in a virtual environment, then use `pq-radar`. Installation may contact a package index for build tooling; analysis itself is offline.
 
@@ -70,19 +87,21 @@ Eleven stable rules identify API-call candidates and distinguish migration quest
 | --- | --- | --- |
 | `scan` | Text, JSON, HTML, SARIF 2.1.0 | `--fail-on-migration` |
 | `bitcoin` | Text, JSON, HTML | `--fail-on-public-key` for visible **or** linked keys |
+| `bitcoin-scenario` | Text, JSON, HTML | `--fail-on-new-link` for new conditional key-hash links |
 
-Exit codes: `0` = processing completed within supported scope; `1` = explicitly enabled review gate triggered; `2` = input/output error or incomplete coverage. Incomplete coverage takes precedence over either gate. Source scans with no eligible files also exit `2`; an empty Bitcoin array exits `0` and reports zero records. **None of these codes certifies security.**
+Exit codes: `0` = processing completed within supported scope; `1` = explicitly enabled review gate triggered; `2` = input/output error or incomplete coverage. Incomplete coverage takes precedence over all gates. Source scans with no eligible files also exit `2`; an empty Bitcoin array exits `0` and reports zero records. **None of these codes certifies security.**
 
-Reports refuse overwrite unless `--force` is supplied and reject symbolic-link outputs. Newly created report files request owner-only permissions (`0600` on POSIX); existing permissions are preserved on explicit overwrite. Bitcoin input cannot be replaced by its own report. Use a stable checkout and private working directory; filesystem checks are not a sandbox against hostile concurrent changes.
+Reports refuse overwrite unless `--force` is supplied and reject symbolic-link outputs. Newly created report files request owner-only permissions (`0600` on POSIX); existing permissions are preserved on explicit overwrite. Bitcoin input and scenario key files cannot be replaced by their own report. Use a stable checkout and private working directory; filesystem checks are not a sandbox against hostile concurrent changes.
 
 ## Develop and verify
 
 ```bash
 python -m unittest discover -s tests -v
 python -m compileall -q pqradar
+python scripts/build_demos.py --check
 ```
 
-**113 tests** cover paired source examples, scope resolution, known key-hash vectors, script commitments, public-versus-local evidence, duplicate records, malformed inputs, privacy, HTML escaping, deterministic output and CLI behavior. CI is configured for Python 3.11–3.14. See the [verification record](docs/verification.md) for observed checks and their limits; test counts are not a precision benchmark or an independent audit.
+**144 tests** cover source scope resolution, key-hash vectors, exact/equivalent-encoding scenarios, point parity, baseline preservation, commitment boundaries, input protection, privacy, reports and CLI gates. CI is configured for Python 3.11–3.14. See the [verification record](docs/verification.md) for observed checks and their limits; test counts are not a precision benchmark or an independent audit.
 
 ```python
 from pqradar import scan_directory

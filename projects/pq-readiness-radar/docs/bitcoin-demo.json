@@ -2,7 +2,7 @@
   "schema_version": 1,
   "report_type": "bitcoin_exposure",
   "tool": "PQ Readiness Radar / Bitcoin Exposure Lens",
-  "tool_version": "0.2.0",
+  "tool_version": "0.3.0",
   "scope": "Supplied output scripts only. No node connection, chain-history verification, balance analysis, signing or fund movement.",
   "coverage": {
     "input_records": 8,

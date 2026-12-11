@@ -1,6 +1,17 @@
 # Verification record
 
-Date: **2026-12-06**. These are observed checks, not a security guarantee or a measured precision/recall benchmark.
+These are observed checks, not a security guarantee or a measured precision/recall benchmark.
+
+## Version 0.3.0 — 2026-12-11
+
+- Python 3.12.16 on Linux: **144 tests passed**, including 31 new scenario, encoding, baseline, privacy, filesystem, report and CLI checks. Package and demo-generator compilation passed.
+- Known compressed/uncompressed generator encodings and independent HASH160 values check exact versus derived matches. Odd-point parity and negative-point exclusion have regression coverage.
+- The synthetic lab has seven records: zero new links without additional keys, two for exact bytes and three when the other SEC encoding is enabled. The baseline is preserved; two visible-key records, one preexisting link and one unresolved script policy are not counted as new links.
+- `python scripts/build_demos.py --check` verified all 11 generated artifacts against the current fixtures and analyzer. All four Key-Reveal HTML scripts passed Node syntax checks and exact inline-script CSP-hash checks.
+- A wheel was built without runtime dependencies and installed using `--no-index --no-deps` into a fresh virtual environment. Invoked outside the source directory, the installed 0.3.0 CLI returned two/three new links and exit `1` for both explicitly enabled scenario gates.
+- CI now checks the generated artifacts and both the baseline-only and equivalent-encoding scenario gates on Python 3.11–3.14. Consult the Actions run for the selected commit for remote results.
+
+No real wallet exports, chain access, signing operations or fund movements were used.
 
 ## Version 0.2.0
 

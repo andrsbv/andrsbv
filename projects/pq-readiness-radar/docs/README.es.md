@@ -1,8 +1,12 @@
 # PQ Readiness Radar · Español
 
-**Evidencia criptográfica revisable, desde código fuente hasta salidas de Bitcoin.**
+**Revela una clave pública. Descubre qué registros de Bitcoin quedarían vinculados.**
 
-La versión experimental **0.2.0** tiene dos modos. `scan` localiza candidatos de llamadas a APIs criptográficas en Python y JavaScript/TypeScript. `bitcoin` inspecciona un archivo local compatible con `listunspent` de Bitcoin Core. Ambos funcionan sin conexión y producen informes que explican la evidencia y sus límites.
+La versión experimental **0.3.0** añade **Bitcoin Key-Reveal Lab**. Compara el inventario con una suposición de revelación, sin convertir esa suposición en un hecho. El ejemplo pasa de cero a dos vínculos nuevos con los bytes exactos y a tres al incluir la otra codificación del mismo punto. Cada coincidencia explica su origen.
+
+[**Abrir el laboratorio →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Modelo y reproducción](key-reveal.md)
+
+Conserva los otros dos modos. `scan` localiza candidatos de llamadas a APIs criptográficas en Python y JavaScript/TypeScript. `bitcoin` inspecciona un archivo local compatible con `listunspent` de Bitcoin Core. Ambos funcionan sin conexión y producen informes que explican la evidencia y sus límites.
 
 [**Demo de Bitcoin →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Demo de código fuente](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html)
 
@@ -11,6 +15,7 @@ La versión experimental **0.2.0** tiene dos modos. `scan` localiza candidatos d
 Desde esta carpeta, con Python 3.11 o posterior:
 
 ```bash
+python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json --public-keys examples/key-reveal/public-keys.json --include-equivalent-encodings --format html --output escenario.html
 python -m pqradar scan examples/demo-project --format html --output codigo-report.html
 python -m pqradar bitcoin examples/bitcoin/demo-utxos.json --format html --output bitcoin-report.html
 ```
@@ -37,8 +42,10 @@ Python ahora distingue ámbitos léxicos y descarta candidatos con parámetros q
 
 Las once reglas separan candidatos de migración RSA/ECC/DH, revisión de contexto AES/hashes e integración de APIs poscuánticas. No basta con encontrar un nombre como ML-KEM para certificar un sistema. El modo de código permite JSON, HTML, texto y SARIF; el de Bitcoin permite JSON, HTML y texto.
 
+El nuevo comando `bitcoin-scenario` tiene un gate opcional `--fail-on-new-link`: devuelve `1` si encuentra vínculos condicionales nuevos. La cobertura incompleta conserva prioridad y devuelve `2`. Los informes omiten las claves originales y los identificadores de billetera. La demo web muestra resultados sintéticos precalculados; tus archivos se procesan con la CLI local.
+
 ## Límites y colaboración
 
 **No es un certificado “quantum-proof”.** No consulta historial, valida propiedad, calcula fondos en riesgo ni recomienda transferencias. Ninguna categoría demuestra seguridad o compromiso de una billetera. El análisis de código tampoco cubre dependencias transitivas, certificados, tráfico o infraestructura.
 
-La suite tiene 113 pruebas y una configuración CI para Python 3.11–3.14; el [registro de verificación](verification.md) distingue las comprobaciones realizadas de las garantías que no ofrece. Consulta el [modelo de Bitcoin](bitcoin-exposure.md), los [límites del detector](detection.md), el [contexto poscuántico](bitcoin-and-pqc.md) y [cómo contribuir](../CONTRIBUTING.md). Los ejemplos sintéticos que reproduzcan errores son especialmente útiles.
+La suite tiene 144 pruebas y una configuración CI para Python 3.11–3.14; el [registro de verificación](verification.md) distingue las comprobaciones realizadas de las garantías que no ofrece. Consulta el [modelo de Bitcoin](bitcoin-exposure.md), los [límites del detector](detection.md), el [contexto poscuántico](bitcoin-and-pqc.md) y [cómo contribuir](../CONTRIBUTING.md). Los ejemplos sintéticos que reproduzcan errores son especialmente útiles.

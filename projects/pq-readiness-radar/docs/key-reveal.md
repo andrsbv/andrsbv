@@ -1,0 +1,70 @@
+# Bitcoin Key-Reveal Lab
+
+**One public key can connect several apparently separate key-hash records. Explore that dependency before making claims about a wallet.**
+
+The `bitcoin-scenario` command adds a counterfactual view to the existing exposure inventory. It answers: *if these public SEC keys were disclosed, which supported records would gain a key-hash link under the selected matching model?* It does not assert that disclosure actually occurred.
+
+[Open the interactive lab](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Synthetic input](../examples/key-reveal) · [Existing inventory model](bitcoin-exposure.md)
+
+## Reproduce the lab
+
+From the project directory, with Python 3.11+:
+
+```bash
+python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json \
+  --public-keys examples/key-reveal/public-keys.json \
+  --format html --output exact-scenario.html
+
+python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json \
+  --public-keys examples/key-reveal/public-keys.json \
+  --include-equivalent-encodings \
+  --format html --output equivalent-scenario.html
+```
+
+The first report has **two newly linkable records**. The second has **three**, with the additional match explicitly labeled `equivalent_sec`. The baseline in both remains identical: two visible-key records, one already-linked record, three key-hash-only records and one unresolved script-policy record. None of these numbers represents a balance.
+
+Generate the complete public lab and all demo reports with `python scripts/build_demos.py`. CI runs the same generator with `--check` and fails if committed output drifts from the analyzer or fixtures. The browser switches between precomputed reports; arbitrary local inputs are processed by the Python CLI, not the hosted page.
+
+## Two inputs, two kinds of evidence
+
+| Input | Meaning |
+| --- | --- |
+| Inventory JSON | The same bounded, `listunspent`-shaped array accepted by `bitcoin`; supplied output evidence, not authenticated blockchain data |
+| Public-key JSON | An array of at most 64 hex-encoded SEC public keys, explicitly treated as disclosure assumptions |
+
+Keys must be valid compressed (33-byte) or uncompressed (65-byte) secp256k1 public-point encodings. X-only keys, addresses, extended keys, private keys and objects are rejected. An invalid candidate rejects the whole scenario; it is not silently skipped. Empty arrays are allowed for a baseline-only run. Duplicate byte encodings are grouped, preserving the contributing local input indexes.
+
+Only regular input files are accepted. The inventory limit is 2,000,000 bytes / 2,000 records; the key-file limit is 16,384 bytes / 64 entries. The existing UTF-8, JSON, symlink, special-file and duplicate-outpoint checks apply. Both input files are protected from report overwrite, including hardlink aliases.
+
+## Matching and provenance
+
+1. Run the existing inventory analyzer without injecting scenario keys. Preserve its assessments, source links and coverage status.
+2. Build a separate index of `HASH160` values for the assumed public keys.
+3. With `--include-equivalent-encodings`, derive the other SEC encoding of **the same curve point** and index it with distinct provenance. This is public-point serialization, not private-key derivation. The negative point is not inferred.
+4. Match only the direct P2PKH/P2WPKH key hashes of validated inventory records.
+5. Mark a record `new_key_link` only when its baseline was `commitment_only` and a candidate matches. A preexisting `key_linked` record can match a candidate without being counted as new. Invalid, unsupported and script-policy-unknown records stay `unresolved`.
+
+Each match names its local candidate ID and either `exact_sec` or `equivalent_sec`. At most eight candidate links are displayed per record; full candidate counts and per-candidate totals remain available. If both encodings of the same point are explicitly supplied, they remain separate candidates; a matched output is still counted once. Candidate IDs and record IDs are positional within this analysis, not stable identities for comparing different exports.
+
+The ordinary `bitcoin` baseline still uses exact visible SEC bytes from supported P2PK/bare-multisig outputs. Enabling equivalent encodings changes only the explicit scenario, not the baseline algorithm or historical evidence. A baseline link can be missing because of the narrower model; "new" means newly found relative to that model, not newly exposed in time.
+
+Wrapped policies, historical transaction witnesses and Taproot key derivation are not analyzed. Local redeem/witness scripts do not become public just because they are present. A hash match is not a signature check, consensus validation or proof of relay acceptance; uncompressed SegWit keys have policy restrictions described in [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki#new-script-semantics). [BIP 16](https://github.com/bitcoin/bips/blob/master/bip-0016.mediawiki) explains why a script hash is a different commitment from a direct public-key hash.
+
+## Output and automation
+
+Text, JSON and self-contained HTML are supported. JSON uses `report_type: "bitcoin_key_reveal_scenario"` and `schema_version: 1`. It includes the unchanged baseline summary, assumptions, per-record transitions, candidate counts and explicit coverage gaps. HTML supports filtering by change and searching record/candidate IDs.
+
+```bash
+python -m pqradar bitcoin-scenario local-inventory.json \
+  --public-keys local-public-keys.json --fail-on-new-link
+```
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | Completed within supported scope; the optional new-link gate did not trigger |
+| `1` | `--fail-on-new-link` was requested and at least one record gained a conditional link |
+| `2` | Invalid file/output operation or incomplete inventory coverage; takes precedence over the gate |
+
+Reports omit key bytes, scripts, addresses, transaction IDs, amounts, labels, descriptors and input paths. Relationships and local array positions remain visible; reports are not guaranteed anonymous. Output creation uses the existing owner-only permissions and explicit overwrite rules.
+
+This is a tool for review, research and education. It does not predict a quantum-computer arrival date, certify post-quantum security, recommend moving funds, or establish that any supplied output exists or remains unspent.

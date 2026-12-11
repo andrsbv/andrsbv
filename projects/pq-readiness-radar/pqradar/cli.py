@@ -8,6 +8,8 @@ from .report import html_report, sarif_report
 from .scanner import scan_directory
 from .bitcoin import load_outputs
 from .bitcoin_report import html_report as bitcoin_html, text_report as bitcoin_text
+from .bitcoin_scenario import load_scenario
+from .scenario_report import html_report as scenario_html, text_report as scenario_text
 from .report_io import write_report
 
 
@@ -27,16 +29,28 @@ def main(argv=None) -> int:
     bitcoin.add_argument("--output", type=Path, help="Create a report that omits wallet identifiers and amounts")
     bitcoin.add_argument("--force", action="store_true")
     bitcoin.add_argument("--fail-on-public-key", action="store_true", help="Exit 1 for visible or linked keys; a review gate, not a vulnerability verdict")
+    scenario = subparsers.add_parser("bitcoin-scenario", help="Explore conditional key-hash links if supplied public keys are disclosed")
+    scenario.add_argument("input", type=Path)
+    scenario.add_argument("--public-keys", type=Path, required=True, help="Local JSON array of public SEC keys; never private keys")
+    scenario.add_argument("--include-equivalent-encodings", action="store_true", help="Also match the other SEC encoding of the same public point, labeled as derived")
+    scenario.add_argument("--format", choices=("text", "json", "html"), default="text")
+    scenario.add_argument("--output", type=Path)
+    scenario.add_argument("--force", action="store_true")
+    scenario.add_argument("--fail-on-new-link", action="store_true", help="Exit 1 for new conditional links; incomplete input takes precedence")
     args = parser.parse_args(argv)
     try:
-        report = load_outputs(args.input) if args.command == "bitcoin" else scan_directory(args.directory)
-        if args.command == "bitcoin":
+        if args.command == "bitcoin-scenario":
+            report = load_scenario(args.input, args.public_keys, include_equivalent_encodings=args.include_equivalent_encodings)
+        else:
+            report = load_outputs(args.input) if args.command == "bitcoin" else scan_directory(args.directory)
+        if args.command in ("bitcoin", "bitcoin-scenario"):
+            render_html, render_text = (scenario_html, scenario_text) if args.command == "bitcoin-scenario" else (bitcoin_html, bitcoin_text)
             if args.format == "html":
-                output = bitcoin_html(report)
+                output = render_html(report)
             elif args.format == "json":
                 output = json.dumps(report, indent=2, ensure_ascii=True) + "\n"
             else:
-                output = bitcoin_text(report)
+                output = render_text(report)
         elif args.format == "html":
             output = html_report(report)
         elif args.format in {"json", "sarif"}:
@@ -55,17 +69,21 @@ def main(argv=None) -> int:
             lines.append("Candidates need manual review. Zero findings does not establish post-quantum security.")
             output = "\n".join(lines) + "\n"
         if args.output:
-            if args.command == "bitcoin" and args.output.exists() and args.output.samefile(args.input):
-                raise ValueError("Report would replace its input")
+            if args.command in ("bitcoin", "bitcoin-scenario") and args.output.exists():
+                inputs = [args.input] + ([args.public_keys] if args.command == "bitcoin-scenario" else [])
+                if any(args.output.samefile(path) for path in inputs):
+                    raise ValueError("Report would replace its input")
             write_report(args.output, output, args.force)
             print("Report written.", file=sys.stderr)
         else:
             print(output, end="")
     except (OSError, ValueError):
         parser.error("Cannot analyze input or write report. Check input format, bounds, paths, permissions and whether the output already exists.")
-    if args.command == "bitcoin":
+    if args.command in ("bitcoin", "bitcoin-scenario"):
         if report["coverage"]["incomplete"]:
             return 2
+        if args.command == "bitcoin-scenario":
+            return int(args.fail_on_new_link and bool(report["summary"]["newly_linkable"]))
         if args.fail_on_public_key and (report["summary"]["key_visible"] or report["summary"]["key_linked"]):
             return 1
         return 0

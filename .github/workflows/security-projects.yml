@@ -43,4 +43,13 @@ jobs:
           else
             url-triage --version
           fi
+      - name: Verify generated labs and scenario gates
+        if: matrix.project == 'pq-readiness-radar'
+        shell: bash
+        run: |
+          python scripts/build_demos.py --check
+          pq-radar bitcoin-scenario examples/key-reveal/inventory.json --public-keys examples/key-reveal/no-additional-keys.json --fail-on-new-link
+          scenario_status=0
+          pq-radar bitcoin-scenario examples/key-reveal/inventory.json --public-keys examples/key-reveal/public-keys.json --include-equivalent-encodings --fail-on-new-link || scenario_status=$?
+          test "$scenario_status" = 1
 

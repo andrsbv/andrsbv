@@ -1,6 +1,6 @@
 """Cryptographic discovery without importing or executing scanned code."""
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 from .scanner import scan_directory, scan_source
 

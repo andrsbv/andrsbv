@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "tool": "PQ Readiness Radar",
-  "tool_version": "0.2.0",
+  "tool_version": "0.3.0",
   "scope": "Supported source API candidates only; no runtime, dependency, certificate or network inventory.",
   "coverage": {
     "scanned_files": 3,
