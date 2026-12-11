@@ -25,7 +25,7 @@ Which Bitcoin records become linkable if a public key is revealed? Change the as
 | Which records gain a link under this assumption? | Per-record transitions and per-candidate match counts |
 | Did those bytes appear in the input or get derived? | Exact SEC matches and optional same-point encoding provenance |
 | Can another maintainer reproduce the result? | Offline CLI, JSON/HTML reports and an opt-in new-link gate |
-| Does the demo agree with the code? | 144 tests and 11 generated artifacts checked in CI |
+| Does the demo agree with the code? | 146 tests and 11 generated artifacts checked in CI |
 
 [**Try the Key-Reveal Lab →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Exposure inventory](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Source & quick start](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar)
 
@@ -54,7 +54,7 @@ Experimental community release, v0.2.0. Static review candidates with explicit c
 | :--- | :--- | :--- |
 | [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | Make slow clients, full queues and late worker completions observable in a C++20/Linux server | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
 | [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across workflows and nested local actions | 102 tests, a CI-verified before/after casebook and SARIF evidence paths |
-| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Explore public-key disclosure assumptions alongside source cryptography and Bitcoin output evidence | 144 tests, a 0 → 2 → 3-link lab and exact/derived match provenance |
+| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Explore public-key disclosure assumptions alongside source cryptography and Bitcoin output evidence | 146 tests, a 0 → 2 → 3-link lab and exact/derived match provenance |
 
 **Boundary HTTP** asks what happens after the happy path: clients trickle headers, queues fill, sockets disconnect and descriptors get reused. Change a bound, run the socket experiments and inspect the counters. It is an experimental Linux server for reproducible systems work.
 

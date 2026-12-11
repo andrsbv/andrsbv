@@ -4,7 +4,7 @@ These are observed checks, not a security guarantee or a measured precision/reca
 
 ## Version 0.3.0 — 2026-12-11
 
-- Python 3.12.16 on Linux: **144 tests passed**, including 31 new scenario, encoding, baseline, privacy, filesystem, report and CLI checks. Package and demo-generator compilation passed.
+- Python 3.12.16 on Linux: **146 tests passed**, including 31 new scenario checks and two demo-reproducibility regressions. Package and demo-generator compilation passed.
 - Known compressed/uncompressed generator encodings and independent HASH160 values check exact versus derived matches. Odd-point parity and negative-point exclusion have regression coverage.
 - The synthetic lab has seven records: zero new links without additional keys, two for exact bytes and three when the other SEC encoding is enabled. The baseline is preserved; two visible-key records, one preexisting link and one unresolved script policy are not counted as new links.
 - `python scripts/build_demos.py --check` verified all 11 generated artifacts against the current fixtures and analyzer. All four Key-Reveal HTML scripts passed Node syntax checks and exact inline-script CSP-hash checks.

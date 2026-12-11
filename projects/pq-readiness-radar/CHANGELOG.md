@@ -6,7 +6,7 @@
 - Match exact SEC public-key hashes, optionally derive the other encoding of the same curve point, and label the two match types separately.
 - Add per-candidate impact counts, per-record transitions, private text/JSON/HTML reports and an opt-in new-link gate.
 - Bound public-key inputs and protect both source files from report overwrite.
-- Add 31 regression tests (144 total) and a generated interactive 0 → 2 → 3-link lab. CI verifies all 11 public demo artifacts and scenario gates.
+- Add 33 regression tests (146 total) and a generated interactive 0 → 2 → 3-link lab. CI verifies all 11 public demo artifacts and scenario gates.
 
 Existing source and Bitcoin inventory schemas remain unchanged; scenarios use a separate report type. These are conditional links within a supplied inventory, not verified public disclosures, funds at risk or wallet-safety verdicts.
 

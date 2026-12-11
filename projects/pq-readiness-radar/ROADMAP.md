@@ -7,7 +7,7 @@ Shipped capabilities and proposed work are separate. No delivery dates are promi
 - Key-Reveal Lab: explicit public-key disclosure scenarios with preserved baselines.
 - Exact and optional equivalent-SEC matching, per-candidate counts and an opt-in new-link gate.
 - A reproducible interactive lab and CI checks for all generated demos.
-- 144 tests, including 31 scenario, privacy, filesystem, rendering and gate regressions.
+- 146 tests, including 31 scenario regressions and two demo-reproducibility checks.
 
 ## Shipped in 0.2.0
 

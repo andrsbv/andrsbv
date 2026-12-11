@@ -101,7 +101,7 @@ python -m compileall -q pqradar
 python scripts/build_demos.py --check
 ```
 
-**144 tests** cover source scope resolution, key-hash vectors, exact/equivalent-encoding scenarios, point parity, baseline preservation, commitment boundaries, input protection, privacy, reports and CLI gates. CI is configured for Python 3.11–3.14. See the [verification record](docs/verification.md) for observed checks and their limits; test counts are not a precision benchmark or an independent audit.
+**146 tests** cover source scope resolution, key-hash vectors, exact/equivalent-encoding scenarios, point parity, baseline preservation, commitment boundaries, input protection, privacy, reports and CLI gates. CI is configured for Python 3.11–3.14. See the [verification record](docs/verification.md) for observed checks and their limits; test counts are not a precision benchmark or an independent audit.
 
 ```python
 from pqradar import scan_directory

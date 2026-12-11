@@ -5,6 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import sys
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -57,6 +58,17 @@ def casebook(reports):
 </main><script>{SCRIPT}</script></body></html>'''
 
 
+def source_demo(fixture):
+    # A demo is a declared fixture, not the working directory around it.
+    # CI compileall and local editors can add caches or other untracked files.
+    # Copy only the three declared sources; never execute/import them.
+    with tempfile.TemporaryDirectory(prefix='pq-source-demo-') as directory:
+        target=Path(directory)
+        for name in ('pq_candidate.py', 'service.py', 'session.ts'):
+            (target/name).write_bytes((fixture/name).read_bytes())
+        return scan_directory(target)
+
+
 def artifacts():
     fixture=ROOT/'examples/key-reveal'
     inventory=load_json(fixture/'inventory.json')
@@ -74,7 +86,7 @@ def artifacts():
         result[f'key-reveal-{name}.html']=scenario_html(report)
     for name,report,renderer in [
         ('bitcoin-demo',load_outputs(ROOT/'examples/bitcoin/demo-utxos.json'),bitcoin_html),
-        ('demo-report',scan_directory(ROOT/'examples/demo-project'),source_html),
+        ('demo-report',source_demo(ROOT/'examples/demo-project'),source_html),
     ]:
         result[name+'.json']=json.dumps(report,indent=2,ensure_ascii=True)+'\n'
         result[name+'.html']=renderer(report)
