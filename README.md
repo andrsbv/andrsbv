@@ -1,6 +1,6 @@
 # Andrés Bohórquez
 
-### Security-minded engineering. Systems you can inspect.
+### Security you can trace. Failure you can reproduce.
 
 Computer Science student at **ESPOL**, based in Guayaquil, Ecuador. I work across security, backend development and infrastructure, with experience in technology risk at **Banco Guayaquil**, software engineering at **Solinal**, and technical support at **ESPOL**.
 
@@ -10,32 +10,32 @@ Computer Science student at **ESPOL**, based in Guayaquil, Ecuador. I work acros
 
 ---
 
-**Start with a reproducible case:** [one input, four files, one targeted correction](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/index.html). Compare the generated security evidence before and after the change.
+**Pick an experiment:** [reveal one public key](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [follow a PR title into a shell](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/index.html) · [inspect a server under pressure](https://github.com/andrsbv/boundary-http#reproduce-behavior-before-discussing-speed).
 
 ## Featured work
 
-### PQ Readiness Radar
+### PQ Readiness Radar · Bitcoin Key-Reveal Lab
 
-**Inspect cryptographic evidence, from source code to Bitcoin outputs.**
+**One public key. Multiple hidden links. An experiment you can reproduce.**
 
-Two offline views for security review: a cryptographic API inventory and **Bitcoin Exposure Lens**. The Bitcoin view links a key-hash output to exact public-key bytes visible in another supplied output, while keeping locally known scripts separate from evidence of public disclosure.
+Which Bitcoin records become linkable if a public key is revealed? Change the assumption in a seven-record synthetic inventory and follow **0 → 2 → 3 new conditional links**. Exact bytes and derived encodings remain labeled; already-visible keys, preexisting links and unresolved script policies keep their original meaning.
 
-| What it delivers | Why it matters |
+| Built to answer | Working capability |
 | :--- | :--- |
-| Cross-output key-hash links | Follow a concrete relationship between supplied Bitcoin records |
-| Verified local script commitments | Check the preimage without assuming it was revealed on-chain |
-| Conservative Python scope resolution | Suppress known shadowing and reassignment false positives |
-| 113 tests and two interactive demos | Reproduce findings, unknowns and privacy boundaries |
+| Which records gain a link under this assumption? | Per-record transitions and per-candidate match counts |
+| Did those bytes appear in the input or get derived? | Exact SEC matches and optional same-point encoding provenance |
+| Can another maintainer reproduce the result? | Offline CLI, JSON/HTML reports and an opt-in new-link gate |
+| Does the demo agree with the code? | 144 tests and 11 generated artifacts checked in CI |
 
-[**Explore Bitcoin Exposure Lens →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Source & quick start](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) · [Español](https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/README.es.md)
+[**Try the Key-Reveal Lab →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Exposure inventory](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Source & quick start](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar)
 
-Experimental community release, v0.2.0. No node access, fund movement or quantum-safety score. Findings describe supplied evidence and require human review.
+Experimental community release, v0.3.0. Also includes conservative Python cryptography discovery and local script-commitment checks. No node access, fund movement or quantum-safety score; conditional links are not verified disclosures.
 
 ### Workflow Trust Auditor
 
-**Follow untrusted data across GitHub Actions workflows, all the way to the script that uses it.**
+**A pull-request title should stay data. Trace what happens when it becomes code.**
 
-An offline security analyzer for maintainers reviewing CI/CD changes. It traces selected event inputs through local reusable workflows, nested composite actions and environment bindings, preserving a separate evidence path for each call context.
+A value can cross four files before it reaches a shell. Workflow Trust Auditor follows that route through reusable workflows, nested local actions and environment bindings. Open the before/after case, inspect each hop, and see the targeted correction resolve its review candidate. Each call keeps its own inputs and evidence path.
 
 | What it delivers | Why it matters |
 | :--- | :--- |
@@ -52,11 +52,11 @@ Experimental community release, v0.2.0. Static review candidates with explicit c
 
 | Project | Engineering focus | Evidence |
 | :--- | :--- | :--- |
-| [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | C++20/Linux server: epoll, bounded workers, strict framing and descriptor-relative file access | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
+| [**Boundary HTTP**](https://github.com/andrsbv/boundary-http) | Make slow clients, full queues and late worker completions observable in a C++20/Linux server | 24 socket tests, 51 core checks and a reproducible loopback benchmark |
 | [**Workflow Trust Auditor**](https://github.com/andrsbv/workflow-trust-auditor) | Trace untrusted inputs across workflows and nested local actions | 102 tests, a CI-verified before/after casebook and SARIF evidence paths |
-| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Source cryptography inventory and offline Bitcoin output evidence | 113 tests, exact key-hash links and two interactive reports |
+| [**PQ Readiness Radar**](https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar) | Explore public-key disclosure assumptions alongside source cryptography and Bitcoin output evidence | 144 tests, a 0 → 2 → 3-link lab and exact/derived match provenance |
 
-**Boundary HTTP** develops the C++ server direction of my systems portfolio. It makes overload, deadlines, socket ownership and shutdown behavior observable. Its scope is deliberately narrow: an experimental Linux server for learning and reproducible engineering work.
+**Boundary HTTP** asks what happens after the happy path: clients trickle headers, queues fill, sockets disconnect and descriptors get reused. Change a bound, run the socket experiments and inspect the counters. It is an experimental Linux server for reproducible systems work.
 
 [Server architecture](https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md) · [Verification record](https://github.com/andrsbv/boundary-http/blob/main/docs/verification.md) · [Protocol boundaries](https://github.com/andrsbv/boundary-http/blob/main/docs/scope.md)
 
