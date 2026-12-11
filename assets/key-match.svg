@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-labelledby="title">
+<title id="title">Bitcoin example. Two outputs match the supplied 33-byte key, a third matches its 65-byte encoding.</title>
+<rect width="360" height="180" fill="#142b2c"/>
+<defs><pattern id="dots" width="16" height="16" x="3" y="2" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#44736a"/></pattern></defs>
+<rect width="360" height="180" fill="url(#dots)" opacity=".65"/>
+<g stroke="#8eebbf" stroke-width="2.6">
+  <path d="M103 60H128C185 60 168 40 227 40H298"/>
+  <path d="M103 60H128C185 60 168 90 227 90H298"/>
+  <path d="M103 123H128C185 123 168 140 227 140H298" stroke="#ffad70" stroke-dasharray="7 5"/>
+</g>
+<g fill="#142b2c" stroke-width="1.6" stroke="#8eebbf">
+  <rect x="21" y="42" width="84" height="36" rx="2"/><rect x="21" y="105" width="84" height="36" rx="2" stroke="#ffad70"/>
+  <circle cx="308" cy="40" r="20"/><circle cx="308" cy="90" r="20"/><circle cx="308" cy="140" r="20" stroke="#ffad70"/>
+</g>
+<g font-family="monospace" font-size="18" fill="#9ff8ce" text-anchor="middle">
+  <text x="63" y="66">33 B</text><text x="63" y="129" fill="#ffbc87">65 B</text>
+  <text x="308" y="46">01</text><text x="308" y="96">02</text><text x="308" y="146" fill="#ffbc87">03</text>
+</g>
+<circle cx="125" cy="60" r="4" fill="#8eebbf"/><circle cx="125" cy="123" r="4" fill="#ffad70"/>
+</svg>

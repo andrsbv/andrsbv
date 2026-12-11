@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-labelledby="title">
+<title id="title">An input crosses four GitHub Actions files. The renderer changes by one deletion and three additions.</title>
+<rect width="360" height="180" fill="#242339"/>
+<g stroke="#8379cc" stroke-width="2">
+  <path d="M30 31V50Q30 70 50 70H63V89Q63 109 83 109H96V128Q96 148 116 148H131"/>
+  <path d="M237 20V161" opacity=".4"/>
+</g>
+<g fill="#252338" stroke="#b6a8ff" stroke-width="2.5">
+  <circle cx="30" cy="31" r="6"/><circle cx="63" cy="70" r="6"/><circle cx="96" cy="109" r="6"/><circle cx="131" cy="148" r="6" fill="#c2b7ff"/>
+</g>
+<g font-family="monospace" font-size="18" fill="#e4e1ff">
+  <text x="49" y="37">entry</text><text x="82" y="76">review</text>
+  <text x="115" y="115">relay</text><text x="150" y="154">render</text>
+</g>
+<g stroke-width="4" stroke="#a4e3c9">
+  <path stroke="#ffaca9" d="M256 54h12m11 0h59"/>
+  <path d="M256 78h12m-6-6v12m17-6h46M256 102h12m-6-6v12m17-6h54M256 126h12m-6-6v12m17-6h62"/>
+</g>
+</svg>

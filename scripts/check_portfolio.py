@@ -1,0 +1,99 @@
+"""Open the portfolio as local files and verify the published entry points in Chrome."""
+import csv
+import json
+from pathlib import Path
+import shutil
+
+from playwright.sync_api import sync_playwright, expect
+
+HOME = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
+
+
+def exercise(browser, width):
+    page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True)
+    errors = []
+    page.on("pageerror", lambda e: errors.append(str(e)))
+    page.on("request", lambda r: errors.append(r.url) if r.url.startswith(("http:", "https:")) else None)
+    page.set_default_timeout(5000)
+
+    def fits():
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, page.url)
+        assert not errors, errors
+
+    def open_demo(name):
+        page.goto(HOME)
+        expect(page.locator("article img")).to_have_count(3)
+        assert page.evaluate("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)")
+        fits()
+        page.locator("#" + name + " .try").click()
+        page.wait_for_load_state()
+
+    open_demo("bitcoin")
+    expect(page.locator("#count")).to_contain_text("3 new")
+    fits()
+    open_demo("actions")
+    expect(page.locator(".add")).to_have_count(3)
+    page.click("#next")
+    expect(page.locator("#route [aria-current] small")).to_have_text("L8")
+    fits()
+    page.click('a[href="composite-risky.html"]')
+    expect(page.locator("article")).to_have_count(1)
+    fits()
+    page.goto(HOME)
+    page.click('a[href="demos/workflow-trust-auditor.html"]')
+    expect(page.locator("article")).to_have_count(7)
+    fits()
+
+    open_demo("boundary")
+    a, b = page.locator("#run0"), page.locator("#run1")
+    expect(a).to_contain_text("3 / 1,000")
+    expect(b).to_contain_text("453 / 1,000")
+    fits()
+    page.fill("#ms", "5")
+    page.press("#ms", "Tab")
+    expect(a).to_contain_text("10 / 1,000")
+    expect(b).to_contain_text("841 / 1,000")
+    page.check("#full")
+    page.press("#budget", "End")
+    expect(b).to_contain_text("0 / 1,000")
+    expect(a).to_contain_text("0 / 1,000")
+    page.click("#reset")
+    page.locator("#plot").click(position={"x": 10, "y": 20})
+    assert 0 < float(page.locator("#ms").input_value()) < 10
+    page.click("#reset")
+    with page.expect_download() as download:
+        page.click("#export")
+    with Path(download.value.path()).open() as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 2000
+    assert all((int(r["latency_us"]) > 10000) == bool(int(r["over_budget"])) for r in rows)
+    assert sum(int(r["over_budget"]) for r in rows) == 456
+
+    def load(recording):
+        with page.expect_file_chooser() as chooser:
+            page.click("#run0 button")
+        chooser.value.set_files({"name": "local.json", "mimeType": "application/json",
+                                 "buffer": json.dumps(recording).encode()})
+
+    load({"requests": 3, "concurrency": 1, "payload_bytes": 1024,
+          "samples": {"schema": "boundary-latency-v1", "unit": "us", "order": "submission",
+                      "values": [10000, 0, 10001]}})
+    expect(a).to_contain_text("1 / 3")
+    expect(page.locator("#warning")).to_contain_text("Payload sizes differ")
+    load({"samples": None})
+    expect(page.locator("#error")).to_contain_text("unchanged")
+    expect(a).to_contain_text("1 / 3")
+    page.click("#reset")
+    expect(a).to_contain_text("3 / 1,000")
+    page.locator("summary").first.click()
+    fits()
+    page.close()
+    print("Portfolio entry points and latency explorer OK", width)
+
+
+if __name__ == "__main__":
+    with sync_playwright() as p:
+        browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
+        for width in (1366, 768, 390, 320):
+            exercise(browser, width)
+        browser.close()
