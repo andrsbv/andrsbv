@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-@DIGEST@'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Key-Reveal Lab · Bitcoin output explorer</title>
+<style>@STYLE@</style>
+</head>
+<body>
+<header><div class="wrap top"><a class="brand" href="https://andrsbv.github.io/andrsbv/" aria-label="Portfolio home"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M3 25V7h5v18H3zm10 0V7h5v18h-5zm10 0V7h5v18h-5z" transform="skewX(-14) translate(4)" fill="currentColor"/></svg>Andrés Bohórquez</a>
+<nav><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/key-reveal.md">Method</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">GitHub ↗</a></nav></div></header>
+<main class="wrap">
+<div class="heading"><div><h1>Key-Reveal Lab</h1><p>Which Bitcoin outputs would match this public key?</p></div>
+<div class="actions"><button id="example">Restore example</button><button id="edit" class="solid" aria-expanded="false" aria-controls="editor">Edit inputs</button></div></div>
+<section id="editor" hidden aria-label="Public inputs">
+<div class="field"><label for="key">Public key <span>SEC hex · 33 or 65 bytes</span></label><textarea id="key" rows="3" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="02… or 04…"></textarea>
+<p>Use public test data. Keep seed phrases, private keys and wallet exports out of this editor.</p></div>
+<div class="field"><label for="scripts">Output scripts <span>One scriptPubKey hex per line · 64 max</span></label>
+<textarea id="scripts" rows="6" autocomplete="off" spellcheck="false" autocapitalize="off" wrap="off" placeholder="0014…"></textarea></div>
+<div class="editorFoot"><span id="error" role="alert"></span><div class="actions"><button id="clear">Clear all</button><button id="cancel">Cancel edits</button><button class="solid" id="run">Calculate links</button></div></div></section>
+<noscript>JavaScript is required for live calculations. <a href="key-reveal-equivalent.html">Open the offline example report.</a></noscript>
+<section id="workspace" aria-label="Disclosure comparison">
+<div class="strip"><div class="dataset"><i></i><span id="source">Synthetic example</span></div>
+<div class="modes" role="group" aria-label="Disclosure assumption"><button data-mode="none">Inventory only</button><button data-mode="exact">Exact bytes</button><button data-mode="equivalent" aria-pressed="true">Both encodings</button></div>
+<button id="download" disabled>Export JSON ↓</button></div>
+<p class="warning" id="warning" role="status" hidden></p>
+<div class="work">
+<div class="plot">
+<div class="plotHead"><h2>Key matches</h2><span class="count" id="count" role="status" aria-live="polite">Calculating…</span></div>
+<div id="diagram" aria-label="Links from the candidate encodings to output rows"></div>
+<div class="legend"><span><i class="direct"></i>Supplied bytes</span><span><i class="derived"></i>Other encoding</span><span><i class="old"></i>Existing link</span></div>
+</div>
+<aside id="inspector" aria-label="Selected output">
+<div class="plotHead"><h2>Inspect output</h2><span id="rowNumber"></span></div>
+<div id="diagnosis"></div>
+</aside></div>
+<div class="resultsTop"><strong>Output ledger</strong><label><input type="checkbox" id="only"> Only new links</label></div>
+<table><thead><tr><th>Row</th><th>Script</th><th>In the inventory</th><th>With this key</th></tr></thead><tbody id="records"></tbody></table>
+<p id="empty" hidden>No new links in this view. Clear the filter to inspect all records.</p>
+</section>
+<div class="foot"><details><summary>Scope and privacy</summary><p>The browser calculates locally. Inputs stay in this tab. The JSON export retains row numbers and relationships while omitting scripts, key bytes and hashes. These relationships can still be identifying.</p>
+<p>The browser checks raw output scripts and one public key. The Python CLI also accepts structured inventories, checks outpoints and local script commitments, and supports multiple candidate keys. A match alone cannot establish ownership, spendability, historical disclosure or quantum security.</p></details>
+<details><summary>Compare with Python</summary><p>Use the built-in example to compare the browser calculation with the generated CLI reports. The links always open the synthetic fixture.</p><nav><a href="key-reveal-none.html">Inventory</a><a href="key-reveal-exact.html">Exact</a><a href="key-reveal-equivalent.html">Both encodings</a></nav></details>
+<a href="bitcoin-demo.html">Exposure inventory ↗</a></div>
+<footer>PQ Readiness Radar @VERSION@ · MIT · <a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar/scripts/lab">Browser source</a></footer>
+</main>
+<script>@SCRIPT@</script>
+</body></html>

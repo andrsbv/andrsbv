@@ -1,6 +1,6 @@
 # PQ Readiness Radar
 
-**Reveal one public key. See which Bitcoin records become linkable.**
+**Check a Bitcoin output against a public key, directly in your browser.**
 
 PQ Readiness Radar turns cryptographic review into an experiment you can inspect. Its **Bitcoin Key-Reveal Lab** compares an output inventory with a disclosure assumption, traces exact and equivalent-encoding matches, and keeps the original evidence intact. Its source scanner maps supported cryptographic API calls to concrete migration-review questions.
 
@@ -10,9 +10,9 @@ Python 3.11+ · Zero runtime dependencies · MIT · Experimental release: **0.3.
 
 [**Try the Key-Reveal Lab →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Exposure inventory](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Español](docs/README.es.md)
 
-## The experiment: one key, three conditional links
+## Try the sample
 
-Seven synthetic output records. One assumed public key. **Zero → two → three new links** as you move from the baseline to exact bytes to both encodings of the same curve point.
+Open the lab and select **output 03**. Its hash misses the supplied bytes but matches the other encoding of the same point. Toggle the three modes to see **0 → 2 → 3 new links** in the seven-record example.
 
 - **Explain the connection:** every conditional match identifies the candidate and whether the bytes were supplied or derived.
 - **Keep the baseline intact:** already-visible keys and preexisting links do not inflate the new-link count. Unknown script policies stay visible.
@@ -25,7 +25,7 @@ python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json \
   --include-equivalent-encodings --format html --output scenario.html
 ```
 
-Run from this project directory. The generated report has three newly linkable records in this fixture. [Read the scenario model](docs/key-reveal.md) for the exact assumptions and input format. The hosted lab displays precomputed synthetic results; the CLI processes your local inputs. No node connection, wallet access, fund movement or quantum-safety score.
+Run from this project directory. The generated report has three newly linkable records in this fixture. [Read the scenario model](docs/key-reveal.md) for the exact assumptions and input format. The browser computes the comparison locally. Select **Edit inputs** to try one public SEC key and up to 64 public output scripts. Pick an output to inspect the matching hashes, then export a JSON review without raw scripts, keys or hashes. The Python command accepts larger, structured inventories. Neither mode connects to a wallet.
 
 ## Get started
 
@@ -100,6 +100,8 @@ python -m unittest discover -s tests -v
 python -m compileall -q pqradar
 python scripts/build_demos.py --check
 ```
+
+Run `python scripts/check_browser_lab.py` with Node 20+ to compare the browser engine with Python. The optional Chrome smoke tests use Playwright and run in CI.
 
 **146 tests** cover source scope resolution, key-hash vectors, exact/equivalent-encoding scenarios, point parity, baseline preservation, commitment boundaries, input protection, privacy, reports and CLI gates. CI is configured for Python 3.11–3.14. See the [verification record](docs/verification.md) for observed checks and their limits; test counts are not a precision benchmark or an independent audit.
 

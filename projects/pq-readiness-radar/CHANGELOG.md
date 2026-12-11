@@ -1,5 +1,11 @@
 # Changelog
 
+## Browser update — 2026-12-11
+
+- Add a local public-key and output-script calculator, an interactive match diagram, hash inspection and redacted JSON export.
+- Compare the browser engine with the Python model and check the calculator and standalone reports at three viewport widths.
+- Simplify the source, inventory and scenario reports for focused review.
+
 ## 0.3.0 — 2026-12-11
 
 - Add Bitcoin Key-Reveal Lab: an offline counterfactual disclosure command with explicit scenario provenance and an unchanged inventory baseline.

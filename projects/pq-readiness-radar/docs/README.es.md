@@ -42,7 +42,7 @@ Python ahora distingue ámbitos léxicos y descarta candidatos con parámetros q
 
 Las once reglas separan candidatos de migración RSA/ECC/DH, revisión de contexto AES/hashes e integración de APIs poscuánticas. No basta con encontrar un nombre como ML-KEM para certificar un sistema. El modo de código permite JSON, HTML, texto y SARIF; el de Bitcoin permite JSON, HTML y texto.
 
-El nuevo comando `bitcoin-scenario` tiene un gate opcional `--fail-on-new-link`: devuelve `1` si encuentra vínculos condicionales nuevos. La cobertura incompleta conserva prioridad y devuelve `2`. Los informes omiten las claves originales y los identificadores de billetera. La demo web muestra resultados sintéticos precalculados; tus archivos se procesan con la CLI local.
+El nuevo comando `bitcoin-scenario` tiene un gate opcional `--fail-on-new-link`: devuelve `1` si encuentra vínculos condicionales nuevos. La cobertura incompleta conserva prioridad y devuelve `2`. Los informes omiten las claves originales y los identificadores de billetera. El laboratorio calcula las coincidencias en el navegador. En **Edit inputs** puedes probar una clave SEC pública y hasta 64 scripts de salida públicos, uno por línea. **Calculate links** actualiza el gráfico. Selecciona una salida para comparar los hashes. La exportación JSON omite los scripts, las claves y los hashes. Usa la CLI para inventarios completos y varias claves.
 
 ## Límites y colaboración
 

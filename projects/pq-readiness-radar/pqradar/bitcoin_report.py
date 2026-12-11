@@ -1,6 +1,8 @@
 """Private-by-default, self-contained Bitcoin evidence views."""
 import base64
 import hashlib
+
+from .report_style import STYLE
 import html
 import json
 
@@ -71,15 +73,13 @@ def html_report(report):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{digest}'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer"><title>Bitcoin Exposure Lens — Evidence report</title>
-<style>
-:root{{--ink:#192d2b;--muted:#536460;--paper:#f6f6ef;--line:#d7dfd6;--accent:#934c13}}*{{box-sizing:border-box}}body{{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,sans-serif}}main{{max-width:1120px;margin:auto;padding:40px 28px}}a{{color:#0b5b48;text-underline-offset:4px}}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{{outline:3px solid var(--accent);outline-offset:3px}}header{{padding:20px 0 28px;border-bottom:1px solid var(--line)}}.eyebrow{{font:700 12px ui-monospace,monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}}h1{{font-size:clamp(32px,5vw,58px);line-height:1.1;letter-spacing:-.045em;margin:22px 0}}h2{{font-size:25px;letter-spacing:-.025em}}h3{{font-size:20px;margin:0}}h4{{margin-bottom:6px}}.lede{{max-width:780px;font-size:18px;color:var(--muted)}}.scope{{padding:18px 22px;background:#e9eee6;border-left:4px solid #547461;margin:28px 0}}.metrics{{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:28px 0}}.metrics div{{border:1px solid var(--line);background:white;border-radius:8px;padding:20px}}.metrics strong{{display:block;font-size:34px;line-height:1.3}}.metrics span{{display:block;font-size:13px;color:var(--muted)}}.toolbar{{display:flex;align-items:end;gap:15px;flex-wrap:wrap;margin:24px 0}}.field{{flex:1;min-width:200px}}label{{display:block;font-size:13px;font-weight:650;margin-bottom:6px}}input,select,button{{font:inherit;padding:10px 12px;border:1px solid #9eafa5;border-radius:5px;background:white;color:var(--ink)}}input,select{{width:100%}}button{{cursor:pointer}}article{{background:white;border:1px solid var(--line);border-radius:9px;padding:24px;margin:16px 0;scroll-margin-top:20px}}.recordhead{{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}}.badge{{font-size:12px;background:#edf0e9;padding:5px 9px;border-radius:4px}}.mono,code{{font:13px/1.6 ui-monospace,monospace}}.mono,.muted,small{{color:var(--muted)}}.trace{{border-left:3px solid var(--accent);background:#faf1e6;padding:12px 16px;margin:18px 0}}.trace span{{display:block;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em}}small{{display:block;margin-top:6px}}summary{{cursor:pointer;font-weight:650}}details{{border-top:1px solid var(--line);padding-top:16px}}.input-error{{color:#7e351e}}footer{{margin-top:36px;font-size:13px;color:var(--muted)}}[hidden]{{display:none!important}}@media(max-width:700px){{.metrics{{grid-template-columns:repeat(2,1fr)}}main{{padding:22px 16px}}article{{padding:20px}}}}@media print{{.toolbar{{display:none}}body{{background:white}}article{{break-inside:avoid}}}}
-</style></head><body><main>
-<header><div class="eyebrow">PQ Readiness Radar {safe(report['tool_version'])} / Bitcoin</div><h1>Inspect the evidence.<br>Keep the unknowns visible.</h1><p class="lede">An offline view of public-key visibility and exact key-hash links in a supplied Bitcoin output inventory.</p></header>
-<div class="scope"><strong>No quantum-safety score.</strong> No category means safe, compromised or recommended to move funds. {safe(report['scope'])}</div>
+<style>{STYLE}</style></head><body><main>
+<header><div class="eyebrow">PQ Readiness Radar {safe(report['tool_version'])} / Bitcoin</div><h1>Bitcoin output inventory</h1><p class="lede">An offline view of public-key visibility and exact key-hash links in a supplied Bitcoin output inventory.</p></header>
+<div class="scope"><strong>Scope</strong> · {safe(report['scope'])}</div>
 <div class="metrics">{metrics}</div><p>{safe(coverage)} Total: {summary['total']} · Unsupported: {summary['unsupported']} · Invalid: {summary['invalid']} · Reuse reported: {summary['reuse_reported']}.</p>
 <h2>Output evidence</h2><div class="toolbar"><div class="field"><label for="search">Search records</label><input id="search" type="search" placeholder="Record ID, template or evidence"></div><div class="field"><label for="category">Evidence category</label><select id="category"><option value="">All categories</option>{options}</select></div><button id="reset" type="button">Reset filters</button></div>
 <p id="shown" role="status" aria-live="polite"></p><p id="empty" hidden>No records match these filters.</p>
 {''.join(cards) or '<p>No output records supplied. An empty inventory does not establish wallet security.</p>'}
 <section><h2>Privacy &amp; interpretation</h2><p>{safe(report['privacy'])}</p><ul>{limitations}</ul><p><strong>Review references:</strong> {references}</p></section>
-<footer>Independent community software by Andrés Bohórquez. Synthetic demo data must not be interpreted as real holdings. No telemetry, remote scripts or external assets.</footer>
+<footer>Independent community software by Andrés Bohórquez. Counts refer to the supplied records. No telemetry, remote scripts or external assets.</footer>
 </main><script>{SCRIPT}</script></body></html>'''

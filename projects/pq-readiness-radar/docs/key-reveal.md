@@ -23,9 +23,19 @@ python -m pqradar bitcoin-scenario examples/key-reveal/inventory.json \
 
 The first report has **two newly linkable records**. The second has **three**, with the additional match explicitly labeled `equivalent_sec`. The baseline in both remains identical: two visible-key records, one already-linked record, three key-hash-only records and one unresolved script-policy record. None of these numbers represents a balance.
 
-Generate the complete public lab and all demo reports with `python scripts/build_demos.py`. CI runs the same generator with `--check` and fails if committed output drifts from the analyzer or fixtures. The browser switches between precomputed reports; arbitrary local inputs are processed by the Python CLI, not the hosted page.
+Generate the complete public lab and all demo reports with `python scripts/build_demos.py`. CI runs the same generator with `--check` and fails if committed output drifts from the analyzer or fixtures. The public lab embeds the synthetic inputs and calculates the comparison inside the browser. The linked Python reports provide a separate reference for that example.
 
-## Two inputs, two kinds of evidence
+## Use the browser calculator
+
+Select **Edit inputs**, supply one public SEC key and paste one public `scriptPubKey` hex string per line. **Calculate links** updates the graph and ledger. Select an output for the two hash comparisons, or inspect a previously visible source record. The graph groups outputs into pages of seven. **Clear all** removes the inputs and current result from the page. **Restore example** loads the synthetic fixture.
+
+The editor accepts 1–64 scripts, at most 10,000 bytes each and 65,536 characters overall. Keep wallet exports, credentials and private keys out of the editor. It accepts raw public scripts only. Use the CLI for multiple candidate keys, outpoint validation, duplicates and local script commitments. Every input row is counted separately in the browser. Incomplete coverage is reported for unsupported templates and invalid public points. A malformed hex line stops the comparison.
+
+The page uses Web Crypto SHA-256 and a fixed 32-byte RIPEMD-160 adapter from [hash.js 1.1.7](https://github.com/indutny/hash.js) with its MIT notice included. The script runs locally with no fetches, analytics or persistent page storage. Browser output `key_reveal_browser_review` omits scripts, keys and hashes. It includes row numbers and source relationships, so review the export before sharing. The inspector displays hashes on screen.
+
+Run `python scripts/check_browser_lab.py` with Node 20+ for automated comparisons against Python. The tests cover exact and equivalent encodings, the negative point, baseline links, invalid inputs, redaction and the 64-row limit. Browser checks in `scripts/browser_smoke.py` use a local copy of the generated page.
+
+## Two CLI inputs, two kinds of evidence
 
 | Input | Meaning |
 | --- | --- |
