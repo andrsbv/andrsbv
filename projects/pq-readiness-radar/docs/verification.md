@@ -9,7 +9,8 @@ These are observed checks, not a security guarantee or a measured precision/reca
 - The synthetic lab has seven records: zero new links without additional keys, two for exact bytes and three when the other SEC encoding is enabled. The baseline is preserved; two visible-key records, one preexisting link and one unresolved script policy are not counted as new links.
 - `python scripts/build_demos.py --check` verified all 11 generated artifacts against the current fixtures and analyzer. All four Key-Reveal HTML scripts passed Node syntax checks and exact inline-script CSP-hash checks.
 - A wheel was built without runtime dependencies and installed using `--no-index --no-deps` into a fresh virtual environment. Invoked outside the source directory, the installed 0.3.0 CLI returned two/three new links and exit `1` for both explicitly enabled scenario gates.
-- CI now checks the generated artifacts and both the baseline-only and equivalent-encoding scenario gates on Python 3.11–3.14. Consult the Actions run for the selected commit for remote results.
+- Commit [`fe689e9`](https://github.com/andrsbv/andrsbv/commit/fe689e9bb43cfe6878bb671bf8e77dc23bfe96d7) passed all eight package/version jobs in [Security tools CI](https://github.com/andrsbv/andrsbv/actions/runs/48723023633). PQ Readiness Radar passed all 146 tests, compilation, installation, generated-artifact comparisons and scenario gates on Python 3.11–3.14; the unchanged URL Triage matrix passed as well.
+- The first publication exposed a reproducibility issue: CI compilation added an excluded cache directory to the source fixture's coverage counts. The generator now scans only its three declared source fixtures in a temporary directory. Two regression tests cover extra caches/untracked files and missing declared inputs. No fixture code is executed.
 
 No real wallet exports, chain access, signing operations or fund movements were used.
 
