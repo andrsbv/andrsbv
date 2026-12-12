@@ -37,7 +37,8 @@ h1{font-size:clamp(53px,6.28vw,94px);line-height:.94;letter-spacing:-.077em;font
 .index>span{display:block;color:var(--quiet);padding-bottom:10px}
 .index a{border-top:1px solid var(--line);padding:10px 2px;justify-content:flex-start;gap:14px;font-size:15px}
 .index b,.label b{font:13px var(--mono);color:var(--action)}
-.index a::after{content:"↘";margin-left:auto}
+.index a::after{content:"";margin-left:auto;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);margin-right:3px}
+.try svg{margin-left:4px;vertical-align:-2px}
 .index a:hover{border-color:currentColor}
 #work{min-width:0}
 article{margin-bottom:50px}
@@ -80,7 +81,9 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
  .bio{padding-bottom:28px}
  .bio p{margin-top:13px;max-width:52ch;font-size:17px}
  .loc{margin-top:10px;font-size:12px}
- .index{display:none}
+ .index{margin-top:15px;display:flex;max-width:none;gap:0 15px;flex-wrap:wrap}
+ .index a{border:0;padding:6px 0;gap:6px;width:calc(50% - 8px)}
+ .index>span,.index a::after{display:none}
  article{margin-bottom:32px;border-top:1px solid var(--ink);padding-top:13px}
  .label{margin-bottom:12px}
  h2{margin-top:16px}
@@ -97,6 +100,9 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
  h1{max-width:8ch;font-size:clamp(48px,14vw,68px)}
  h1 br{display:block}
  .bio p{font-size:16px}
+ .index a{font-size:clamp(11px,3.2vw,14px)}
+ .index b{display:none}
+ .index a{text-decoration:underline;text-decoration-color:var(--line)}
  .label,.date,.label b,footer{font-size:11px}
  .actions{gap:12px;font-size:13px}
  .try{padding:10px 12px}
@@ -126,31 +132,31 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
   <section id="work" aria-label="Projects">
     <article id="six">
       <div class="label"><b>01 / Quantum cryptography</b><span>Python · JavaScript</span></div>
-      <a class="preview" href="https://andrsbv.github.io/six-state-boundary/?seed=8"><img src="assets/six-state.svg" width="800" height="360" alt="Open the channel atlas. At 28% mean error A has a negative margin and B a positive one."></a>
+      <a class="preview" href="https://andrsbv.github.io/six-state-boundary/?seed=8"><img src="assets/six-state.svg?v=fe2ed9d67e" width="800" height="360" alt="Open the channel atlas. At 28% mean error A has a negative margin and B a positive one."></a>
       <h2><a href="https://andrsbv.github.io/six-state-boundary/?seed=8">Six-State Boundary</a></h2>
       <p>Two channels have the same 28% mean error. Only one permits a positive asymptotic secret-key rate in this model. Switch between them, then see how many simulated pairs it takes to tell the difference.</p>
-      <div class="actions"><a class="try" href="https://andrsbv.github.io/six-state-boundary/?seed=8">Open the atlas ↗</a><a href="https://andrsbv.github.io/six-state-boundary/?method=projected#study">Explore the counterexample</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a></div>
+      <div class="actions"><a class="try" href="https://andrsbv.github.io/six-state-boundary/?seed=8">Open the atlas <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 14 13 3M3 3H13V13" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></a><a href="https://andrsbv.github.io/six-state-boundary/?method=projected#study">Explore the counterexample</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a></div>
     </article>
     <article id="bitcoin">
       <div class="label"><b>02 / Bitcoin</b><span>Python · Web Crypto</span></div>
-      <a class="preview" href="projects/pq-readiness-radar/docs/key-reveal-lab.html"><img src="assets/key-match.svg" width="800" height="360" alt="Compare the output 03 hash to both encodings of the same public key."></a>
-      <h2><a href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Bitcoin Key-Reveal Lab</a></h2>
+      <a class="preview" href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=035792b633"><img src="assets/key-match.svg?v=8050a3ed96" width="800" height="360" alt="Compare the output 03 hash to both encodings of the same public key."></a>
+      <h2><a href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=035792b633">Bitcoin Key-Reveal Lab</a></h2>
       <p>A compressed public key matches two outputs in the example. Encode the same point in 65 bytes and a third appears. Inspect the 20 hash bytes of output 03 to see the match.</p>
-      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Compare the bytes →</a><a href="projects/pq-readiness-radar/docs/bitcoin-demo.html">Exposure inventory</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source</a></div>
+      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=035792b633">Compare the bytes →</a><a href="projects/pq-readiness-radar/docs/bitcoin-demo.html?v=ba3c5edabf">Exposure inventory</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source</a></div>
     </article>
     <article id="actions">
       <div class="label"><b>03 / GitHub Actions</b><span>Python · SARIF</span></div>
-      <a class="preview" href="demos/workflow-trust-casebook/index.html"><img src="assets/workflow.svg" width="800" height="360" alt="Follow a pull request title into the renderer and review its three-line patch."></a>
-      <h2><a href="demos/workflow-trust-casebook/index.html">Workflow Trust Auditor</a></h2>
+      <a class="preview" href="demos/workflow-trust-casebook/index.html?v=568e432747"><img src="assets/workflow.svg?v=efca6a44a1" width="800" height="360" alt="Follow a pull request title into the renderer and review its three-line patch."></a>
+      <h2><a href="demos/workflow-trust-casebook/index.html?v=568e432747">Workflow Trust Auditor</a></h2>
       <p>A pull request title passes through four YAML files. The last file determines how Bash receives it. Step through the calls, inspect the patch and compare the two reports.</p>
-      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html">Trace the title →</a><a href="demos/workflow-trust-auditor.html">Review queue</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source</a></div>
+      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html?v=568e432747">Trace the title →</a><a href="demos/workflow-trust-auditor.html?v=71b4ad3e0d">Review queue</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source</a></div>
     </article>
     <article id="boundary">
       <div class="label"><b>04 / Linux systems</b><span>C++20 · epoll</span></div>
-      <a class="preview" href="demos/boundary-latency.html"><img src="assets/latency.svg" width="800" height="360" alt="At 10 ms the two recorded runs meet the budget 99.7% and 54.7% of the time."></a>
-      <h2><a href="demos/boundary-latency.html">Boundary HTTP</a></h2>
+      <a class="preview" href="demos/boundary-latency.html?v=b44773be68"><img src="assets/latency.svg?v=61d2668e91" width="800" height="360" alt="At 10 ms the two recorded runs meet the budget 99.7% and 54.7% of the time."></a>
+      <h2><a href="demos/boundary-latency.html?v=b44773be68">Boundary HTTP</a></h2>
       <p>I wrote an HTTP server to study how a bounded worker queue behaves under load. In two loopback recordings, 3 and 453 requests missed the same 10 ms budget. Jump to the longest streak or compare your own runs.</p>
-      <div class="actions"><a class="try" href="demos/boundary-latency.html">Inspect 2,000 requests →</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
+      <div class="actions"><a class="try" href="demos/boundary-latency.html?v=b44773be68">Inspect 2,000 requests →</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
     </article>
   </section>
   <section id="about" aria-labelledby="experience">

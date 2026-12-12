@@ -1,5 +1,7 @@
 """Open the portfolio as local files and verify the published entry points in Chrome."""
 import csv
+from hashlib import sha256
+from urllib.parse import urlsplit
 import json
 from pathlib import Path
 import shutil
@@ -31,8 +33,13 @@ def exercise(browser, width):
             href = link.get_attribute('href')
             if href.startswith('#'):
                 assert page.locator(href).count() == 1
-            elif ':' not in href:
-                assert (Path(__file__).resolve().parents[1] / href).is_file(), href
+        for url in page.locator('a[href], img[src]').evaluate_all(
+                "(els) => els.map(el => el.getAttribute('href') || el.getAttribute('src'))"):
+            parts = urlsplit(url)
+            if not parts.scheme and parts.path:
+                asset = Path(__file__).resolve().parents[1] / parts.path
+                assert asset.is_file(), url
+                assert parts.query == "v=" + sha256(asset.read_bytes()).hexdigest()[:10], url
         assert page.evaluate("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)")
         fits()
         page.locator("#" + name + " .try").click()
@@ -50,7 +57,7 @@ def exercise(browser, width):
     expect(page.locator("article")).to_have_count(1)
     fits()
     page.goto(HOME)
-    page.click('a[href="demos/workflow-trust-auditor.html"]')
+    page.click('a[href^="demos/workflow-trust-auditor.html?"]')
     expect(page.locator("article")).to_have_count(7)
     fits()
 
