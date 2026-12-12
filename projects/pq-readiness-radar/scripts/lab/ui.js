@@ -63,7 +63,11 @@
       if (isNew(row)) {
         const alt = row.match === 'equivalent_sec', source = alt ? 214 : 88;
         const path = document.createElementNS(svg.namespaceURI,'path');
-        path.setAttribute('d','M 225 '+source+' C 500 '+source+' 500 '+y+' 770 '+y);
+        // Give each trace a separate bend and leave space for the port labels.
+        const bend=435+i*27;
+        const dy=Math.sign(y-source)*Math.min(13,Math.abs(y-source)/2);
+        path.setAttribute('d','M 225 '+source+' H '+(bend-25)+' Q '+bend+' '+source+' '+bend+' '+(source+dy)+
+          ' V '+(y-dy)+' Q '+bend+' '+y+' '+(bend+25)+' '+y+' H 770');
         path.setAttribute('class','wire' + (alt ? ' alt' : '') + (row.id !== selected ? ' dim' : ''));
         svg.append(path);
       }
@@ -82,6 +86,12 @@
       node.className = accent(row);
       node.style.top = y/3 + '%';
       node.dataset.row = row.id;
+      node.onkeydown=e=>{
+        const delta={ArrowUp:-1,ArrowDown:1}[e.key];
+        if(!delta)return;
+        e.preventDefault();
+        selectRow(Math.min(result.rows.length,Math.max(1,row.id+delta)),'#diagram');
+      };
       node.setAttribute('aria-pressed',String(row.id===selected));
       node.setAttribute('aria-label','Inspect output '+row.id+', '+row.type+', '+verdict(row));
       const type = row.type === 'bare_multisig' ? 'MULTI' : row.type === 'op_return' ? 'RETURN' : row.type.toUpperCase();
@@ -98,6 +108,54 @@
       pager.append(prev,elem('span',(start+1)+'–'+(start+rows.length)+' of '+result.rows.length),next);
       root.append(pager);
     }
+  }
+  // Only show the 20-byte values already available in the active disclosure mode.
+  function bytes(row) {
+    const group=elem('div',undefined,'bytes');
+    const candidates=[['Output',row.target,'target']];
+    if(mode!=='none') candidates.push([data.providedWidth+' B',data.exact,'supplied']);
+    if(mode==='equivalent') candidates.push([data.otherWidth+' B',data.equivalent,'other']);
+    const tracks=elem('div',undefined,'tracks');
+    tracks.setAttribute('aria-hidden','true');
+    for(const [label,hash,name] of candidates){
+      const line=elem('div',undefined,name);
+      line.append(elem('b',label));
+      for(let i=0;i<40;i+=2){
+        const value=hash.slice(i,i+2);
+        const same=value===row.target.slice(i,i+2);
+        const cell=elem('i',undefined,same?'equal':'');
+        // Height encodes value, including a minimum stub for 0x00.
+        cell.style.height=(4+22*parseInt(value,16)/255)+'px';
+        line.append(cell);
+      }
+      tracks.append(line);
+    }
+    const caption=elem('label','Inspect HASH160 byte','byteLabel');
+    const slider=elem('input');
+    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=1;
+    caption.htmlFor='offset';
+    const out=elem('output');out.id='byteReadout';out.setAttribute('for','offset');
+    function reveal(){
+      const i=Number(slider.value), start=2*i-2;
+      const value=number(i)+' / 20';
+      caption.textContent='HASH160 · byte '+value;
+      out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  ·  ');
+      slider.setAttribute('aria-valuetext','Byte '+value+' '+out.textContent);
+      for(const line of tracks.children){
+        for(const cell of line.children)cell.classList.remove('selectedByte');
+        line.children[i].classList.add('selectedByte');
+      }
+    }
+    slider.oninput=reveal;
+    tracks.onclick=e=>{
+      if(e.target.localName!=='i')return;
+      slider.value=Array.from(e.target.parentNode.children).indexOf(e.target);
+      reveal();
+      slider.focus({preventScroll:true});
+    };
+    group.append(caption,tracks,slider,out,elem('p','Bar height is the byte value. Color marks equal bytes. A hash match requires all 20.','hint'));
+    reveal();
+    return group;
   }
   function inspect(row) {
     $('rowNumber').textContent = number(row.id)+' / '+number(result.rows.length);
@@ -132,7 +190,12 @@
       if (mode !== 'none') pair('HASH160 · supplied '+data.providedWidth+'-byte encoding', data.exact, row.match==='exact_sec');
       if (mode === 'equivalent') pair('HASH160 · alternate '+data.otherWidth+'-byte encoding',data.equivalent,alt);
     }
-    panel.append(fields);
+    if(row.target){
+      panel.append(bytes(row));
+      const hashes=elem('details');
+      hashes.append(elem('summary',kind+' · Full hashes'),fields);
+      panel.append(hashes);
+    }else panel.append(fields);
     if (row.sources.length) {
       panel.append(elem('p','Previously linked to '+row.sources.map(id => '#'+number(id)).join(', '),'hint'));
       for (const source of row.sources) {

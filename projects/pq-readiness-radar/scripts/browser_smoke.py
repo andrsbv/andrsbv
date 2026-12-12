@@ -26,6 +26,13 @@ def lab(browser,width):
     page.wait_for_selector('#records tr')
     assert page.locator('#count').inner_text().startswith('3 new')
     capture()
+    assert page.locator('.tracks .other .equal').count()==20
+    page.locator('#offset').press('End')
+    assert '20 / 20' in page.locator('.byteLabel').inner_text()
+    page.locator('#diagram [data-row="3"]').press('ArrowDown')
+    assert page.locator('#rowNumber').inner_text().startswith('04')
+    page.locator('#diagram [data-row="4"]').press('ArrowUp')
+    assert page.locator('#rowNumber').inner_text().startswith('03')
     assert page.locator('#diagram path.existing').count()==1
     assert page.locator('#diagram path:not(.existing)').count()==3
     page.click('button[data-mode=none]')

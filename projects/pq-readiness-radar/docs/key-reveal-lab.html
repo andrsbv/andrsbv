@@ -4,29 +4,193 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-AIqjhin07TUpaIGocorwc6Y6N/KbpoDx67xHo9hbggI='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uYzRZitG9RwbyIx60O+SZbOylCK/UiL4QxVxB2PZiZw='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Key-Reveal Lab · Bitcoin output explorer</title>
-<style>:root{--bg:#f8f7f2;--text:#1c2425;--line:#d2d5cd;--muted:#57625f;--action:#1e4d44;--orange:#a64015;--teal:#086850;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.wrap{width:min(1192px,92%);margin:auto}header{border-bottom:1px solid var(--line)}.top,.brand,nav,.heading,.actions,.strip,.editorFoot,.plotHead,.legend,.resultsTop,.foot,.dataset,.pager{display:flex;align-items:center;gap:16px}.top,.heading,.strip,.plotHead,.editorFoot,.resultsTop,.foot{justify-content:space-between}.top{height:64px}.brand{font-weight:650;gap:9px;text-decoration:none;letter-spacing:-.025em}.brand svg{color:var(--orange)}a{color:inherit;text-underline-offset:4px}nav a,.foot>a,footer a{font-size:13px;text-decoration:none}a:hover{text-decoration:underline;color:var(--orange)}
-h1,h2,p{margin:0}.heading{margin:29px 0 26px;align-items:center}.heading p{color:var(--muted);margin-top:6px}h1{font:normal clamp(36px,4vw,50px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.045em}h2,.resultsTop strong{font-size:17px;letter-spacing:-.03em;font-weight:650}.actions{gap:8px;flex-wrap:wrap}button,textarea{font:inherit;color:inherit}button{cursor:pointer;font-size:13px;font-weight:550;border:1px solid #babfb8;border-radius:5px;background:transparent;padding:10px 14px;line-height:1.35;transition:background .12s}button:hover{background:#e9ece6}button.solid{background:var(--text);color:#fff;border-color:var(--text)}button.solid:hover{background:var(--action)}button:disabled{opacity:.52;cursor:default}:focus-visible{outline:3px solid #be541f;outline-offset:3px}textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;border-radius:4px;padding:12px;font:13px/1.6 var(--mono);resize:vertical;margin:8px 0}.field,.plot,aside{min-width:0}.field label{font-weight:650;font-size:14px}.field label span{font:12px var(--mono);color:var(--muted);margin-left:7px}.field p{font-size:13px;color:var(--muted)}#editor{background:#ebece6;border-block:1px solid var(--line);padding:22px;display:grid;grid-template-columns:1fr 1.65fr;gap:16px 28px;margin-bottom:22px}.editorFoot{grid-column:1/-1}#error,.warning{color:#943909;font-weight:550;font-size:14px}.warning{background:#faecd7;padding:12px 16px}.dataset{gap:9px;font:13px var(--mono)}.dataset i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#438061}.strip{padding:12px 0;border-top:1px solid var(--text)}.modes{display:flex;background:#e6e8e1;border-radius:6px;padding:3px;gap:2px}.modes button{border:0;font-weight:500;padding:8px 14px;color:#43514c}.modes button[aria-pressed=true]{background:#fff;color:var(--text);box-shadow:0 1px 4px #1a29252b;font-weight:650}
-.work{display:grid;grid-template-columns:minmax(0,1.72fr) minmax(320px,1fr);border-bottom:1px solid var(--line);background:white}.plot{background:#152527;color:#eef4e9;padding:22px 24px 20px}.plot h2{font-weight:550}.count,.pager,#rowNumber{font:12px/1.5 var(--mono)}.count{color:#e4ebe6}.plotHead{min-height:29px}.legend{color:#bdcfcc;font-size:12px;gap:19px;flex-wrap:wrap}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:15px;border-top:2px solid}.direct{color:#87e1bb}.derived{color:#ffaf71}.legend .derived{border-top-style:dashed}.old{color:#a6b6db}
-.map{height:301px;position:relative;margin:9px 0 11px;background:radial-gradient(circle at 1px 1px,#8ab0a51f 1px,transparent 1px) 0 0/16px 16px}.map svg{width:100%;height:100%;display:block;pointer-events:none}.wire{fill:none;stroke:#87e1bb;stroke-width:1.8;vector-effect:non-scaling-stroke}.wire.alt{stroke:#ffaf71;stroke-dasharray:5 4}.wire.dim{opacity:.68}.wire.existing{stroke:#bccbf5;stroke-width:1.6}.map button,.port{position:absolute;transform:translateY(-50%);font:12px/1.4 var(--mono)}.map button{right:0;width:32%;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:8px 10px;background:#203638;color:#c3d3d1;border:1px solid #405352;text-align:left;border-radius:3px}.map button b{font-weight:400}.map button span{font-size:11px;color:inherit}.map button.exact{color:#8cdebc}.map button.alt{color:#ffb57f}.map button.linked{color:#bdc9ef}.map button:hover,.map button[aria-pressed=true]{border-color:currentColor;background:#304645;box-shadow:inset 3px 0 currentColor}.map button:focus-visible,.pager button:focus-visible{outline-color:#ffb776}.port{left:0;width:27%;padding:10px 8px 10px 12px;background:#1a3031;border:1px solid #45605c;border-radius:4px}
-.port:not(.muted)::after{content:"";position:absolute;right:-5px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:currentColor;border:2px solid #152527;border-radius:50%}
-.port.muted{border-style:dashed;background:#152527}.port small{display:block;font:12px/1.5 var(--mono);color:#bdceca}.port b{display:block;font-weight:500;font-size:13px;letter-spacing:.03em;margin-top:5px}.port.muted{color:#9faeab}.port em{font:11px/1.4 var(--mono);color:#9badab}.pager button{font:12px var(--mono);padding:5px 10px;border-color:#718687}.pager button:hover{background:#304645}.pager{margin-bottom:12px;justify-content:end}
-aside{padding:22px 24px;border-top:1px solid var(--line);border-right:1px solid var(--line)}#rowNumber{color:var(--muted)}#diagnosis h3{font:normal 25px/1.16 Georgia,serif;letter-spacing:-.02em;margin:18px 0 10px}#diagnosis p{font-size:14px;line-height:1.55;color:#46504c}#diagnosis dl{margin:14px 0 0}#diagnosis dt{color:var(--muted);font-size:12px;margin:12px 0 3px}#diagnosis dd{margin:0;font:13px/1.6 var(--mono);overflow-wrap:anywhere}mark{color:#114c3d;background:#d3f1e0;padding:2px 0}mark.alt{background:#ffdfc6;color:#86350c}.explain{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}#diagnosis button{margin-top:10px;padding:6px 9px}#diagnosis .hint{font-size:12px;color:var(--muted);margin-top:12px}
-.resultsTop{margin:28px 0 12px}.resultsTop label{font-size:13px;cursor:pointer}input{accent-color:var(--action);vertical-align:middle}table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;table-layout:fixed}th,td{padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}thead th{font-weight:500;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:#eeefe9}thead th:first-child{width:12%}thead th:nth-child(2){width:22%}td:nth-child(2),tbody button{font:13px var(--mono)}tbody button{padding:3px 4px;text-decoration:underline;text-underline-offset:3px;border:0}tbody tr{cursor:pointer}tbody tr:hover{background:#efefe8}tbody tr.selected{background:#e3ebe3;box-shadow:inset 3px 0 #30695c}td.exact{color:var(--teal);font-weight:600}td.alt{color:var(--orange);font-weight:600}.foot{margin:26px 0 16px;align-items:start;gap:28px;flex-wrap:wrap}.foot details{flex:1;min-width:190px}.foot summary{font-size:14px;font-weight:550;cursor:pointer}.foot p,#empty{margin:12px 0;color:var(--muted);font-size:13px}footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}[hidden]{display:none!important}
-@media(min-width:591px) and (max-width:1080px){.port{width:32%}.port b{font-size:12px}}
-@media(max-width:940px){.work{grid-template-columns:1fr}aside{border-left:1px solid var(--line)}.strip{flex-wrap:wrap}.modes{order:3;flex:1 0 100%}.modes button{flex:1}.field label span{display:block;margin:4px 0}#editor{grid-template-columns:1fr}.editorFoot{align-items:start;flex-direction:column}.map button{max-width:none}}
-@media(max-width:590px){.top{height:54px}.top nav{gap:12px}.top nav a{font-size:12px}.brand{font-size:14px;gap:5px}.brand svg{width:22px}.heading{align-items:start;flex-direction:column;gap:14px;margin:20px 0}.heading p{font-size:14px}.strip{gap:10px}.dataset{font-size:12px}.modes button{font-size:12px;padding:8px 3px}.modes button:last-child{flex:1.18}.plot,aside,#editor{padding:15px}.plotHead{gap:8px}.count{font-size:11px}.legend{font-size:11px;gap:9px}.legend i{width:10px}.map button{width:37%;font-size:11px;gap:4px;padding:8px 6px}.map button span{font-size:10px}.port{width:42%;padding:9px 4px 9px 7px}.port b,.port small{font-size:11px}.port em{font-size:10px}.map{height:294px}table,thead th,td:nth-child(2),tbody button{font-size:11px}th,td{padding:10px 3px}thead th:first-child{width:14%}thead th:nth-child(2){width:23%}tbody button{padding:4px 0}.foot{flex-direction:column;gap:13px}.actions button{padding:9px 11px}.work{margin:0 -4px}.map button b{font-size:10px}#diagnosis dd{font-size:12px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-@media print{.top,.actions,.strip,.foot,#editor,.resultsTop label,.plot{display:none}.work{display:block}body{background:white}}
+<style>:root{--bg:#f8f3e9;--text:#241f18;--line:#c9beaa;--muted:#615a4f;--action:#913315;--orange:#b33c0f;--teal:#00695b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(1192px,92%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.top,.brand,nav,.heading,.actions,.strip,.editorFoot,.plotHead,.legend,.resultsTop,.foot,.dataset,.pager{display:flex;align-items:center;gap:16px}
+.top,.heading,.strip,.plotHead,.editorFoot,.resultsTop,.foot{justify-content:space-between}
+.top{height:52px}
+.brand{font-weight:650;gap:9px;text-decoration:none;letter-spacing:-.025em}
+.brand svg{color:var(--orange)}
+a{color:inherit;text-underline-offset:4px}
+nav a,.foot>a,footer a{font-size:13px;text-decoration:none}
+a:hover{text-decoration:underline;color:var(--orange)}
+h1,h2,p{margin:0}
+.heading{margin:22px 0 21px;align-items:center}
+.heading p{color:var(--muted);margin-top:6px}
+h1{font:800 clamp(36px,4.3vw,57px)/1 Arial,sans-serif;letter-spacing:-.045em}
+h2,.resultsTop strong{font-size:17px;letter-spacing:-.03em;font-weight:650}
+.actions{gap:8px;flex-wrap:wrap}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;font-size:13px;font-weight:550;border:1px solid #babfb8;border-radius:1px;background:transparent;padding:10px 14px;line-height:1.35;transition:background .12s}
+button:hover{background:#e9ece6}
+button.solid{background:var(--text);color:#fff;border-color:var(--text)}
+button.solid:hover{background:var(--action)}
+button:disabled{opacity:.52;cursor:default}
+:focus-visible{outline:3px solid #be541f;outline-offset:3px}
+textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;border-radius:4px;padding:12px;font:13px/1.6 var(--mono);resize:vertical;margin:8px 0}
+.field,.plot,aside{min-width:0}
+.field label{font-weight:650;font-size:14px}
+.field label span{font:12px var(--mono);color:var(--muted);margin-left:7px}
+.field p{font-size:13px;color:var(--muted)}
+#editor{background:#ebece6;border-block:1px solid var(--line);padding:22px;display:grid;grid-template-columns:1fr 1.65fr;gap:16px 28px;margin-bottom:22px}
+.editorFoot{grid-column:1/-1}
+#error,.warning{color:#943909;font-weight:550;font-size:14px}
+.warning{background:#faecd7;padding:12px 16px}
+.dataset{gap:9px;font:13px var(--mono)}
+.dataset i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#438061}
+.strip{padding:12px 0;border-top:1px solid var(--text)}
+.modes{display:flex;border:1px solid var(--text)}
+.modes button{border:0;border-right:1px solid var(--text);border-radius:0;padding:9px 13px}
+.modes button:last-child{border-right:0}
+.modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
+.work{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(356px,1fr);border:1px solid #9f9078;background:#fffcf6}
+.plot{background:#eee5d3;padding:18px 23px}
+.count,.pager,#rowNumber{font:13px/1.5 var(--mono)}
+.plotHead{min-height:29px;border-bottom:1px solid #afa48e;padding-bottom:10px}
+.axis{display:flex;justify-content:space-between;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#685f51;margin:16px 0 0}
+.legend{color:#484236;font:12px var(--mono);gap:16px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:21px;border-top:2px solid}
+.direct,.map button.exact{color:#00695b}
+.derived,.map button.alt{color:#af3407}
+.legend .derived{border-top-style:dashed}
+.old,.map button.linked{color:#544789}
+.guide{color:var(--muted);font-size:13px;margin-top:12px;max-width:63ch}
+.map{height:336px;position:relative;margin:6px 0 16px;background:radial-gradient(circle at 1px 1px,#c1b69f 1px,transparent 1px) 0 0/14px 14px}
+.map svg{width:100%;height:100%;display:block;pointer-events:none}
+.wire{fill:none;stroke:#00695b;stroke-width:3;vector-effect:non-scaling-stroke}
+.wire.alt{stroke:#b73509;stroke-dasharray:6 3}
+.wire.dim{stroke-width:1.5;opacity:.75}
+.wire.existing{stroke:#544789}
+.map button,.port{position:absolute;transform:translateY(-50%);font:13px/1.4 var(--mono);border:1px solid currentColor;background:#fffaf0}
+.map button{right:0;width:32%;display:flex;gap:6px;align-items:center;justify-content:space-between;padding:8px 10px;color:#4c483f;text-align:left;border-radius:0}
+.map button b{border-right:1px solid;padding-right:8px}
+.map button span{font-size:12px}
+.map button:hover{box-shadow:inset 3px 0 currentColor}
+.map button[aria-pressed=true]{background:var(--text);color:#fff9ea;outline:1px solid var(--text);outline-offset:2px}
+.map button:focus-visible{outline:3px solid var(--orange)}
+.port{left:0;width:30%;padding:10px 8px 10px 12px}
+.port:not(.muted)::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:#faf7ef;border:2px solid;border-radius:50%}
+.port.muted{border-style:dashed;color:#665e50}
+.port small,.port em{display:block;font:12px/1.6 var(--mono)}
+.port b{display:block;font-size:14px;margin-block:4px}
+.pager{justify-content:center;margin-bottom:14px}
+.pager button{padding:5px 9px}
+aside{padding:18px 22px;border-left:1px solid var(--line)}
+#rowNumber{color:var(--muted)}
+#diagnosis h3{font:700 23px/1.12 Arial,sans-serif;letter-spacing:-.035em;margin:17px 0 7px}
+#diagnosis p{font-size:14px}
+#diagnosis dt{font-size:12px;color:var(--muted);margin:12px 0 3px}
+.bytes{margin:17px 0 13px;padding:10px 0;border-block:1px solid var(--line)}
+.byteLabel,.bytes output{display:block;font:12px/1.4 var(--mono)}
+.bytes output{margin:3px 0 6px;color:#342817;font-weight:600}
+.tracks{margin:10px 0}
+.tracks div{display:grid;grid-template-columns:46px repeat(20,minmax(0,1fr));align-items:end;gap:3px;margin:8px 0}
+.tracks b{font:11px var(--mono)}
+.tracks i{background:#cec5b5;cursor:pointer}
+.tracks .selectedByte{outline:2px solid var(--text);outline-offset:1px}
+.target i{background:#484034}
+.supplied .equal{background:var(--teal)}
+.other .equal{background:var(--orange)}
+#offset{width:calc(100% - 49px);display:block;margin:14px 0 10px 49px;accent-color:#2f271b}
+#diagnosis summary{cursor:pointer;font:12px var(--mono)}
+#diagnosis dd{margin:0;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
+mark{color:#114c3d;background:#d3f1e0;padding:2px 0}
+mark.alt{background:#ffdfc6;color:#86350c}
+.explain{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+#diagnosis button{margin-top:10px;padding:6px 9px}
+#diagnosis .hint{font-size:12px;color:var(--muted);margin-top:12px}
+.resultsTop{margin:28px 0 12px}
+.resultsTop label{font-size:13px;cursor:pointer}
+input{accent-color:var(--action);vertical-align:middle}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;table-layout:fixed}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{font-weight:500;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:#eeefe9}
+thead th:first-child{width:12%}
+thead th:nth-child(2){width:22%}
+td:nth-child(2),tbody button{font:13px var(--mono)}
+tbody button{padding:3px 4px;text-decoration:underline;text-underline-offset:3px;border:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:#efefe8}
+tbody tr.selected{background:#e3ebe3;box-shadow:inset 3px 0 #30695c}
+td.exact{color:var(--teal);font-weight:600}
+td.alt{color:var(--orange);font-weight:600}
+.foot{margin:26px 0 16px;align-items:start;gap:28px;flex-wrap:wrap}
+.foot details{flex:1;min-width:190px}
+.foot summary{font-size:14px;font-weight:550;cursor:pointer}
+.foot p,#empty{margin:12px 0;color:var(--muted);font-size:13px}
+footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(min-width:591px) and (max-width:1080px){.port{width:32%}
+.port b{font-size:12px}
+}
+@media(max-width:940px){.work{grid-template-columns:1fr}
+aside{border:0;border-top:1px solid var(--line)}
+.strip{flex-wrap:wrap}
+.modes{order:3;flex:1 0 100%}
+.modes button{flex:1}
+.field label span{display:block;margin:4px 0}
+#editor{grid-template-columns:1fr}
+.editorFoot{align-items:start;flex-direction:column}
+.map button{max-width:none}
+}
+@media(max-width:590px){.top{height:54px}
+.top nav{gap:12px}
+.top nav a{font-size:12px}
+.brand{font-size:14px;gap:5px}
+.brand svg{width:22px}
+.heading{align-items:start;flex-direction:column;gap:14px;margin:20px 0}
+.heading p{font-size:14px}
+.strip{gap:10px}
+.dataset{font-size:12px}
+.modes button{font-size:12px;padding:8px 3px}
+.modes button:last-child{flex:1.18}
+.plot,aside,#editor{padding:15px}
+.plotHead{gap:8px}
+.count{font-size:11px}
+.legend{font-size:11px;gap:9px}
+.legend i{width:10px}
+.map button{width:37%;font-size:11px;gap:4px;padding:8px 6px}
+.map button span{font-size:10px}
+.port{width:42%;padding:9px 4px 9px 7px}
+.port b,.port small{font-size:11px}
+.port em{font-size:10px}
+.map{height:294px}
+table,thead th,td:nth-child(2),tbody button{font-size:11px}
+th,td{padding:10px 3px}
+thead th:first-child{width:14%}
+thead th:nth-child(2){width:23%}
+tbody button{padding:4px 0}
+.foot{flex-direction:column;gap:13px}
+.actions button{padding:9px 11px}
+.work{margin:0 -4px}
+.map button b{font-size:10px;padding-right:2px}
+.map button{padding-inline:4px;gap:2px}
+.map button span{font-size:9px}
+.bytes output{font-size:11px}
+.tracks div{gap:2px}
+.plotHead{flex-wrap:wrap}
+.guide{font-size:12px}
+#diagnosis dd{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}
+}
+@media print{.top,.actions,.strip,.foot,#editor,.resultsTop label,.plot{display:none}
+.work{display:block}
+body{background:white}
+}
 </style>
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="https://andrsbv.github.io/andrsbv/" aria-label="Portfolio home"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M3 25V7h5v18H3zm10 0V7h5v18h-5zm10 0V7h5v18h-5z" transform="skewX(-14) translate(4)" fill="currentColor"/></svg>Andrés Bohórquez</a>
 <nav><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/key-reveal.md">Method</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">GitHub</a></nav></div></header>
 <main class="wrap">
-<div class="heading"><div><h1>Key-Reveal Lab</h1><p>Which Bitcoin outputs would match this public key?</p></div>
+<div class="heading"><div><h1>Key-Reveal Lab</h1><p>One Bitcoin public key, two encodings. Which outputs match?</p></div>
 <div class="actions"><button id="example">Restore example</button><button id="edit" class="solid" aria-expanded="false" aria-controls="editor">Edit inputs</button></div></div>
 <section id="editor" hidden aria-label="Public inputs">
 <div class="field"><label for="key">Public key <span>SEC hex · 33 or 65 bytes</span></label><textarea id="key" rows="3" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="02… or 04…"></textarea>
@@ -42,12 +206,13 @@ aside{padding:22px 24px;border-top:1px solid var(--line);border-right:1px solid 
 <p class="warning" id="warning" role="status" hidden></p>
 <div class="work">
 <div class="plot">
-<div class="plotHead"><h2>Key matches</h2><span class="count" id="count" role="status" aria-live="polite">Calculating…</span></div>
-<div id="diagram" aria-label="Links from the candidate encodings to output rows"></div>
+<div class="plotHead"><h2>SEC → HASH160</h2><span class="count" id="count" role="status" aria-live="polite">Calculating…</span></div>
+<div class="axis"><span>Public point</span><span>Output script</span></div><div id="diagram" aria-label="Links from the candidate encodings to output rows"></div>
 <div class="legend"><span><i class="direct"></i>Supplied bytes</span><span><i class="derived"></i>Other encoding</span><span><i class="old"></i>Existing link</span></div>
+<p class="guide">Select a script or use ↑ ↓ to follow its hash. A dashed path uses a different encoding of the same point.</p>
 </div>
 <aside id="inspector" aria-label="Selected output">
-<div class="plotHead"><h2>Inspect output</h2><span id="rowNumber"></span></div>
+<div class="plotHead"><h2>Output evidence</h2><span id="rowNumber"></span></div>
 <div id="diagnosis"></div>
 </aside></div>
 <div class="resultsTop"><strong>Output ledger</strong><label><input type="checkbox" id="only"> Only new links</label></div>
@@ -417,7 +582,11 @@ const KeyLab = (() => {
       if (isNew(row)) {
         const alt = row.match === 'equivalent_sec', source = alt ? 214 : 88;
         const path = document.createElementNS(svg.namespaceURI,'path');
-        path.setAttribute('d','M 225 '+source+' C 500 '+source+' 500 '+y+' 770 '+y);
+        // Give each trace a separate bend and leave space for the port labels.
+        const bend=435+i*27;
+        const dy=Math.sign(y-source)*Math.min(13,Math.abs(y-source)/2);
+        path.setAttribute('d','M 225 '+source+' H '+(bend-25)+' Q '+bend+' '+source+' '+bend+' '+(source+dy)+
+          ' V '+(y-dy)+' Q '+bend+' '+y+' '+(bend+25)+' '+y+' H 770');
         path.setAttribute('class','wire' + (alt ? ' alt' : '') + (row.id !== selected ? ' dim' : ''));
         svg.append(path);
       }
@@ -436,6 +605,12 @@ const KeyLab = (() => {
       node.className = accent(row);
       node.style.top = y/3 + '%';
       node.dataset.row = row.id;
+      node.onkeydown=e=>{
+        const delta={ArrowUp:-1,ArrowDown:1}[e.key];
+        if(!delta)return;
+        e.preventDefault();
+        selectRow(Math.min(result.rows.length,Math.max(1,row.id+delta)),'#diagram');
+      };
       node.setAttribute('aria-pressed',String(row.id===selected));
       node.setAttribute('aria-label','Inspect output '+row.id+', '+row.type+', '+verdict(row));
       const type = row.type === 'bare_multisig' ? 'MULTI' : row.type === 'op_return' ? 'RETURN' : row.type.toUpperCase();
@@ -452,6 +627,54 @@ const KeyLab = (() => {
       pager.append(prev,elem('span',(start+1)+'–'+(start+rows.length)+' of '+result.rows.length),next);
       root.append(pager);
     }
+  }
+  // Only show the 20-byte values already available in the active disclosure mode.
+  function bytes(row) {
+    const group=elem('div',undefined,'bytes');
+    const candidates=[['Output',row.target,'target']];
+    if(mode!=='none') candidates.push([data.providedWidth+' B',data.exact,'supplied']);
+    if(mode==='equivalent') candidates.push([data.otherWidth+' B',data.equivalent,'other']);
+    const tracks=elem('div',undefined,'tracks');
+    tracks.setAttribute('aria-hidden','true');
+    for(const [label,hash,name] of candidates){
+      const line=elem('div',undefined,name);
+      line.append(elem('b',label));
+      for(let i=0;i<40;i+=2){
+        const value=hash.slice(i,i+2);
+        const same=value===row.target.slice(i,i+2);
+        const cell=elem('i',undefined,same?'equal':'');
+        // Height encodes value, including a minimum stub for 0x00.
+        cell.style.height=(4+22*parseInt(value,16)/255)+'px';
+        line.append(cell);
+      }
+      tracks.append(line);
+    }
+    const caption=elem('label','Inspect HASH160 byte','byteLabel');
+    const slider=elem('input');
+    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=1;
+    caption.htmlFor='offset';
+    const out=elem('output');out.id='byteReadout';out.setAttribute('for','offset');
+    function reveal(){
+      const i=Number(slider.value), start=2*i-2;
+      const value=number(i)+' / 20';
+      caption.textContent='HASH160 · byte '+value;
+      out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  ·  ');
+      slider.setAttribute('aria-valuetext','Byte '+value+' '+out.textContent);
+      for(const line of tracks.children){
+        for(const cell of line.children)cell.classList.remove('selectedByte');
+        line.children[i].classList.add('selectedByte');
+      }
+    }
+    slider.oninput=reveal;
+    tracks.onclick=e=>{
+      if(e.target.localName!=='i')return;
+      slider.value=Array.from(e.target.parentNode.children).indexOf(e.target);
+      reveal();
+      slider.focus({preventScroll:true});
+    };
+    group.append(caption,tracks,slider,out,elem('p','Bar height is the byte value. Color marks equal bytes. A hash match requires all 20.','hint'));
+    reveal();
+    return group;
   }
   function inspect(row) {
     $('rowNumber').textContent = number(row.id)+' / '+number(result.rows.length);
@@ -486,7 +709,12 @@ const KeyLab = (() => {
       if (mode !== 'none') pair('HASH160 · supplied '+data.providedWidth+'-byte encoding', data.exact, row.match==='exact_sec');
       if (mode === 'equivalent') pair('HASH160 · alternate '+data.otherWidth+'-byte encoding',data.equivalent,alt);
     }
-    panel.append(fields);
+    if(row.target){
+      panel.append(bytes(row));
+      const hashes=elem('details');
+      hashes.append(elem('summary',kind+' · Full hashes'),fields);
+      panel.append(hashes);
+    }else panel.append(fields);
     if (row.sources.length) {
       panel.append(elem('p','Previously linked to '+row.sources.map(id => '#'+number(id)).join(', '),'hint'));
       for (const source of row.sources) {

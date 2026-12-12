@@ -12,7 +12,7 @@
 <header><div class="wrap top"><a class="brand" href="https://andrsbv.github.io/andrsbv/" aria-label="Portfolio home"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><path d="M3 25V7h5v18H3zm10 0V7h5v18h-5zm10 0V7h5v18h-5z" transform="skewX(-14) translate(4)" fill="currentColor"/></svg>Andrés Bohórquez</a>
 <nav><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/pq-readiness-radar/docs/key-reveal.md">Method</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">GitHub</a></nav></div></header>
 <main class="wrap">
-<div class="heading"><div><h1>Key-Reveal Lab</h1><p>Which Bitcoin outputs would match this public key?</p></div>
+<div class="heading"><div><h1>Key-Reveal Lab</h1><p>One Bitcoin public key, two encodings. Which outputs match?</p></div>
 <div class="actions"><button id="example">Restore example</button><button id="edit" class="solid" aria-expanded="false" aria-controls="editor">Edit inputs</button></div></div>
 <section id="editor" hidden aria-label="Public inputs">
 <div class="field"><label for="key">Public key <span>SEC hex · 33 or 65 bytes</span></label><textarea id="key" rows="3" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="02… or 04…"></textarea>
@@ -28,12 +28,13 @@
 <p class="warning" id="warning" role="status" hidden></p>
 <div class="work">
 <div class="plot">
-<div class="plotHead"><h2>Key matches</h2><span class="count" id="count" role="status" aria-live="polite">Calculating…</span></div>
-<div id="diagram" aria-label="Links from the candidate encodings to output rows"></div>
+<div class="plotHead"><h2>SEC → HASH160</h2><span class="count" id="count" role="status" aria-live="polite">Calculating…</span></div>
+<div class="axis"><span>Public point</span><span>Output script</span></div><div id="diagram" aria-label="Links from the candidate encodings to output rows"></div>
 <div class="legend"><span><i class="direct"></i>Supplied bytes</span><span><i class="derived"></i>Other encoding</span><span><i class="old"></i>Existing link</span></div>
+<p class="guide">Select a script or use ↑ ↓ to follow its hash. A dashed path uses a different encoding of the same point.</p>
 </div>
 <aside id="inspector" aria-label="Selected output">
-<div class="plotHead"><h2>Inspect output</h2><span id="rowNumber"></span></div>
+<div class="plotHead"><h2>Output evidence</h2><span id="rowNumber"></span></div>
 <div id="diagnosis"></div>
 </aside></div>
 <div class="resultsTop"><strong>Output ledger</strong><label><input type="checkbox" id="only"> Only new links</label></div>
