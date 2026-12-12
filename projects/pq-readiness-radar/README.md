@@ -12,7 +12,7 @@ Python 3.11+ · Zero runtime dependencies · MIT · Experimental release: **0.3.
 
 ## Try the sample
 
-Open the lab and select **output 03**. Its hash misses the supplied bytes but matches the other encoding of the same point. Move the byte slider to compare the 20 positions of each HASH160 digest. Toggle the three modes to see **0 → 2 → 3 new links** in the seven-record example.
+Open the lab and select **output 03**. Its hash misses the supplied bytes but matches the other encoding of the same point. Select a byte in **Inside the output script** to trace its position in the output. Move the byte slider to compare the 20 positions of each HASH160 digest. Toggle the three modes to see **0 → 2 → 3 new links** in the seven-record example.
 
 - **Explain the connection:** every conditional match identifies the candidate and whether the bytes were supplied or derived.
 - **Keep the baseline intact:** already-visible keys and preexisting links do not inflate the new-link count. Unknown script policies stay visible.

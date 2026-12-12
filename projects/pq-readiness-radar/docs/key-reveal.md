@@ -1,5 +1,13 @@
 # Bitcoin Key-Reveal Lab
 
+## Inspect a public script
+
+In the browser, select output **03** and choose a byte under **Inside the output script**. The linked HASH160 chart follows the selection. Arrow keys, Home and End move the cursor. Offsets start at zero in the output script, and hash bytes are numbered 1 through 20. Compare outputs **01** and **02**. The same public-key hash starts at offsets 2 and 3 respectively.
+
+Only P2PKH and P2WPKH expose a direct public-key hash in this view. The field layout distinguishes script commitments, SEC keys, x-only keys and multisignature fields. Unknown templates, invalid points and arbitrary OP_RETURN data remain hidden. The layout reads public bytes locally without executing scripts, validating transactions or changing the redacted JSON schema.
+
+[Bitcoin developer guide](https://developer.bitcoin.org/devguide/transactions.html) · [Witness programs](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) · [Taproot outputs](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki)
+
 **One public key can connect several apparently separate key-hash records. Explore that dependency before making claims about a wallet.**
 
 The `bitcoin-scenario` command adds a counterfactual view to the existing exposure inventory. It answers: *if these public SEC keys were disclosed, which supported records would gain a key-hash link under the selected matching model?* It does not assert that disclosure actually occurred.

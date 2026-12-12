@@ -28,6 +28,7 @@
     r.delta === 'unresolved' ? 'Unresolved' : r.base === 'key_linked' ? 'Already linked' :
     r.base === 'unspendable_template' ? 'Excluded' : r.base === 'key_visible' ? 'Already visible' : 'No new link';
   let data, result, input, selected = 3, mode = 'equivalent', epoch = 0;
+  let offset=1;
   function selectRow(id, origin) {
     selected = id;
     paint();
@@ -109,6 +110,47 @@
       root.append(pager);
     }
   }
+  function scriptFields(row){
+    const root=$('segments');
+    root.replaceChildren();
+    const script=input.scripts.trim().split(/\r?\n/)[row.id-1].trim().toLowerCase();
+    const parts=KeyLab.layout(script);
+    $('byteMeta').textContent='#'+number(row.id)+' · '+row.type.toUpperCase()+' · '+script.length/2+' B';
+    $('fieldNote').textContent=parts.length ?
+      (row.target?'Select a hash byte to see the same position in the comparison. Script offsets start at zero.':
+        'No direct public-key hash in this template. Script offsets start at zero.') :
+      'No field view for this output. Arbitrary data and invalid templates stay hidden.';
+    for(const part of parts){
+      const section=elem('div',undefined,part.digest?'hashField':'fieldBlock');
+      const length=part.hex.length/2;
+      const head=number(part.start)+(length>1?'–'+number(part.start+length-1):'');
+      section.append(elem('small',head+' / '+part.label));
+      if(part.digest){
+        const group=elem('div',undefined,'digestBytes');
+        group.setAttribute('role','group');
+        group.setAttribute('aria-label','Key hash bytes');
+        part.hex.match(/../g).forEach((value,i)=>{
+          const item=button(value,()=>{
+            const slider=$('offset');
+            slider.value=i+1;
+            slider.dispatchEvent(new Event('input'));
+          });
+          item.dataset.offset=part.start+i;
+          item.setAttribute('aria-label','Byte '+(i+1)+', script offset '+(part.start+i)+', hex '+value);
+          item.onkeydown=e=>{
+            const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:19}[e.key];
+            if(next===undefined)return;
+            e.preventDefault();
+            const dest=group.children[Math.min(19,Math.max(0,next))];
+            dest.click();dest.focus({preventScroll:true});
+          };
+          group.append(item);
+        });
+        section.append(group);
+      }else section.append(elem('code',part.hex));
+      root.append(section);
+    }
+  }
   // Only show the 20-byte values already available in the active disclosure mode.
   function bytes(row) {
     const group=elem('div',undefined,'bytes');
@@ -132,12 +174,23 @@
     }
     const caption=elem('label','Inspect HASH160 byte','byteLabel');
     const slider=elem('input');
-    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=1;
+    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=offset;
     caption.htmlFor='offset';
     const out=elem('output');out.id='byteReadout';out.setAttribute('for','offset');
     function reveal(){
       const i=Number(slider.value), start=2*i-2;
+      offset=i;
       const value=number(i)+' / 20';
+      const slots=$('segments').querySelectorAll('button');
+      slots.forEach((item,index)=>{
+        item.setAttribute('aria-pressed',String(index===i-1));
+        item.tabIndex=index===i-1?0:-1;
+      });
+      if(slots.length){
+        const slot=slots[i-1];
+        $('fieldNote').textContent='Script offset '+slot.dataset.offset+' (zero-based) · HASH160 byte '+value+
+          ' · 0x'+slot.textContent+' · Select any hash byte to compare it above.';
+      }
       caption.textContent='HASH160 · byte '+value;
       out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  ·  ');
       slider.setAttribute('aria-valuetext','Byte '+value+' '+out.textContent);
@@ -236,6 +289,7 @@
     $('warning').hidden = !result.incomplete;
     $('warning').textContent = result.incomplete ? 'Partial coverage. Some scripts are invalid or unsupported. See the ledger.' : '';
     draw();
+    scriptFields(result.rows[selected-1]);
     inspect(result.rows[selected-1]);
     ledger();
   }
@@ -255,8 +309,9 @@
   function clearAll() {
     epoch++;
     data = result = input = null;
+    offset=1;
     $('key').value = $('scripts').value = $('error').textContent = '';
-    for (const id of ['records','diagnosis','diagram','count','warning']) $(id).replaceChildren();
+    for (const id of ['records','diagnosis','diagram','count','warning','byteMeta','segments','fieldNote']) $(id).replaceChildren();
     $('download').disabled = true;
     $('run').disabled = false;
     editor(true);
@@ -270,6 +325,7 @@
       if (request !== epoch) return;
       data = next;
       input = {key,scripts,sample};
+      offset=1;
       selected = sample ? 3 : 1;
       $('only').checked = false;
       switchMode(sample ? 'equivalent' : mode);

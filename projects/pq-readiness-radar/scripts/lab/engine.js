@@ -127,5 +127,50 @@ const KeyLab = (() => {
       }))
     };
   }
-  return {prepare, project, redacted};
+  // Static field boundaries for supported templates. Only the two direct
+  // key-hash fields can drive the HASH160 comparison. No script is executed.
+  function layout(script) {
+    const parts=[];
+    let cursor=0;
+    function take(label,size,digest=false) {
+      parts.push({label,start:cursor,hex:script.slice(2*cursor,2*(cursor+size)),digest});
+      cursor+=size;
+    }
+    const row=classify(script);
+    switch(row.type){
+    case 'p2pkh':
+      take('DUP',1);take('HASH160',1);take('Push 20',1);
+      take('Public key hash',20,true);take('EQUALVERIFY',1);take('CHECKSIG',1);
+      break;
+    case 'p2wpkh':
+      take('Version 0',1);take('Push 20',1);take('Public key hash',20,true);
+      break;
+    case 'p2sh':
+      take('HASH160',1);take('Push 20',1);take('Script hash',20);take('EQUAL',1);
+      break;
+    case 'p2wsh':
+      take('Version 0',1);take('Push 32',1);take('Script hash',32);
+      break;
+    case 'p2tr':
+      take('Version 1',1);take('Push 32',1);take('X-only output key',32);
+      break;
+    case 'p2pk':
+    case 'bare_multisig':
+      if(row.type==='bare_multisig')take('Required signatures',1);
+      for(const key of row.keys){
+        take('Push '+key.length/2,1);
+        take('Public key',key.length/2);
+      }
+      if(row.type==='bare_multisig'){
+        take('Key count',1);take('CHECKMULTISIG',1);
+      }else take('CHECKSIG',1);
+      break;
+    default:
+      // Skip arbitrary data, invalid points and unknown encodings.
+      return [];
+    }
+    if(cursor*2!==script.length)throw Error('Inconsistent output layout');
+    return parts;
+  }
+  return {prepare, project, redacted, layout};
 })();

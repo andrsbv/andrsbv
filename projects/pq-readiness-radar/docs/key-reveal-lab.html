@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-uYzRZitG9RwbyIx60O+SZbOylCK/UiL4QxVxB2PZiZw='; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-pAw7Iitgs8esH4xOh7RVoNLgr/bew46RyXQGL1oxCA8='; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Key-Reveal Lab · Bitcoin output explorer</title>
 <style>:root{--bg:#f8f3e9;--text:#241f18;--line:#c9beaa;--muted:#615a4f;--action:#913315;--orange:#b33c0f;--teal:#00695b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
@@ -184,6 +184,25 @@ tbody button{padding:4px 0}
 .work{display:block}
 body{background:white}
 }
+
+.serialized{border:1px solid #9f9078;border-top:0;padding:16px 22px;background:#fffcf6;break-inside:avoid}
+.serialized .plotHead{border:0;gap:6px;flex-wrap:wrap}
+#byteMeta,#segments small{font:12px/1.45 var(--mono);color:var(--muted)}
+#segments{display:flex;gap:7px;flex-wrap:wrap}
+#segments>div{min-width:0;flex:1 1 auto;padding:8px;background:#f1eadb;border-top:2px solid #877961}
+#segments .hashField{flex:2 1 370px;background:#deeee8;border-color:var(--teal)}
+#segments small{display:block;font-size:11px;margin-bottom:7px}
+#segments code{display:block;max-width:72ch;font:14px/1.6 var(--mono);overflow-wrap:anywhere}
+.digestBytes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+.digestBytes button{min-height:31px;font:14px/1 var(--mono);padding:4px 0;border:none;background:#fffcf6}
+.digestBytes button[aria-pressed=true]{background:var(--text);color:white}
+.digestBytes button:hover{box-shadow:inset 0 -3px var(--orange)}
+#fieldNote{font-size:13px;color:var(--muted);margin:10px 0 0}
+@media(max-width:540px){
+ .serialized{padding:14px 10px;margin-inline:-4px}
+ .digestBytes{grid-template-columns:repeat(5,minmax(0,1fr))}
+ .digestBytes button{min-height:35px}
+}
 </style>
 </head>
 <body>
@@ -215,6 +234,11 @@ body{background:white}
 <div class="plotHead"><h2>Output evidence</h2><span id="rowNumber"></span></div>
 <div id="diagnosis"></div>
 </aside></div>
+<section class="serialized" aria-labelledby="bytesHeading">
+  <div class="plotHead"><h2 id="bytesHeading">Inside the output script</h2><span id="byteMeta"></span></div>
+  <div id="segments"></div>
+  <p id="fieldNote"></p>
+</section>
 <div class="resultsTop"><strong>Output ledger</strong><label><input type="checkbox" id="only"> Only new links</label></div>
 <table><thead><tr><th>Row</th><th>Script</th><th>In the inventory</th><th>With this key</th></tr></thead><tbody id="records"></tbody></table>
 <p id="empty" hidden>No new links in this view. Clear the filter to inspect all records.</p>
@@ -514,7 +538,52 @@ const KeyLab = (() => {
       }))
     };
   }
-  return {prepare, project, redacted};
+  // Static field boundaries for supported templates. Only the two direct
+  // key-hash fields can drive the HASH160 comparison. No script is executed.
+  function layout(script) {
+    const parts=[];
+    let cursor=0;
+    function take(label,size,digest=false) {
+      parts.push({label,start:cursor,hex:script.slice(2*cursor,2*(cursor+size)),digest});
+      cursor+=size;
+    }
+    const row=classify(script);
+    switch(row.type){
+    case 'p2pkh':
+      take('DUP',1);take('HASH160',1);take('Push 20',1);
+      take('Public key hash',20,true);take('EQUALVERIFY',1);take('CHECKSIG',1);
+      break;
+    case 'p2wpkh':
+      take('Version 0',1);take('Push 20',1);take('Public key hash',20,true);
+      break;
+    case 'p2sh':
+      take('HASH160',1);take('Push 20',1);take('Script hash',20);take('EQUAL',1);
+      break;
+    case 'p2wsh':
+      take('Version 0',1);take('Push 32',1);take('Script hash',32);
+      break;
+    case 'p2tr':
+      take('Version 1',1);take('Push 32',1);take('X-only output key',32);
+      break;
+    case 'p2pk':
+    case 'bare_multisig':
+      if(row.type==='bare_multisig')take('Required signatures',1);
+      for(const key of row.keys){
+        take('Push '+key.length/2,1);
+        take('Public key',key.length/2);
+      }
+      if(row.type==='bare_multisig'){
+        take('Key count',1);take('CHECKMULTISIG',1);
+      }else take('CHECKSIG',1);
+      break;
+    default:
+      // Skip arbitrary data, invalid points and unknown encodings.
+      return [];
+    }
+    if(cursor*2!==script.length)throw Error('Inconsistent output layout');
+    return parts;
+  }
+  return {prepare, project, redacted, layout};
 })();
 
 (() => {
@@ -547,6 +616,7 @@ const KeyLab = (() => {
     r.delta === 'unresolved' ? 'Unresolved' : r.base === 'key_linked' ? 'Already linked' :
     r.base === 'unspendable_template' ? 'Excluded' : r.base === 'key_visible' ? 'Already visible' : 'No new link';
   let data, result, input, selected = 3, mode = 'equivalent', epoch = 0;
+  let offset=1;
   function selectRow(id, origin) {
     selected = id;
     paint();
@@ -628,6 +698,47 @@ const KeyLab = (() => {
       root.append(pager);
     }
   }
+  function scriptFields(row){
+    const root=$('segments');
+    root.replaceChildren();
+    const script=input.scripts.trim().split(/\r?\n/)[row.id-1].trim().toLowerCase();
+    const parts=KeyLab.layout(script);
+    $('byteMeta').textContent='#'+number(row.id)+' · '+row.type.toUpperCase()+' · '+script.length/2+' B';
+    $('fieldNote').textContent=parts.length ?
+      (row.target?'Select a hash byte to see the same position in the comparison. Script offsets start at zero.':
+        'No direct public-key hash in this template. Script offsets start at zero.') :
+      'No field view for this output. Arbitrary data and invalid templates stay hidden.';
+    for(const part of parts){
+      const section=elem('div',undefined,part.digest?'hashField':'fieldBlock');
+      const length=part.hex.length/2;
+      const head=number(part.start)+(length>1?'–'+number(part.start+length-1):'');
+      section.append(elem('small',head+' / '+part.label));
+      if(part.digest){
+        const group=elem('div',undefined,'digestBytes');
+        group.setAttribute('role','group');
+        group.setAttribute('aria-label','Key hash bytes');
+        part.hex.match(/../g).forEach((value,i)=>{
+          const item=button(value,()=>{
+            const slider=$('offset');
+            slider.value=i+1;
+            slider.dispatchEvent(new Event('input'));
+          });
+          item.dataset.offset=part.start+i;
+          item.setAttribute('aria-label','Byte '+(i+1)+', script offset '+(part.start+i)+', hex '+value);
+          item.onkeydown=e=>{
+            const next={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:19}[e.key];
+            if(next===undefined)return;
+            e.preventDefault();
+            const dest=group.children[Math.min(19,Math.max(0,next))];
+            dest.click();dest.focus({preventScroll:true});
+          };
+          group.append(item);
+        });
+        section.append(group);
+      }else section.append(elem('code',part.hex));
+      root.append(section);
+    }
+  }
   // Only show the 20-byte values already available in the active disclosure mode.
   function bytes(row) {
     const group=elem('div',undefined,'bytes');
@@ -651,12 +762,23 @@ const KeyLab = (() => {
     }
     const caption=elem('label','Inspect HASH160 byte','byteLabel');
     const slider=elem('input');
-    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=1;
+    slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=offset;
     caption.htmlFor='offset';
     const out=elem('output');out.id='byteReadout';out.setAttribute('for','offset');
     function reveal(){
       const i=Number(slider.value), start=2*i-2;
+      offset=i;
       const value=number(i)+' / 20';
+      const slots=$('segments').querySelectorAll('button');
+      slots.forEach((item,index)=>{
+        item.setAttribute('aria-pressed',String(index===i-1));
+        item.tabIndex=index===i-1?0:-1;
+      });
+      if(slots.length){
+        const slot=slots[i-1];
+        $('fieldNote').textContent='Script offset '+slot.dataset.offset+' (zero-based) · HASH160 byte '+value+
+          ' · 0x'+slot.textContent+' · Select any hash byte to compare it above.';
+      }
       caption.textContent='HASH160 · byte '+value;
       out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  ·  ');
       slider.setAttribute('aria-valuetext','Byte '+value+' '+out.textContent);
@@ -755,6 +877,7 @@ const KeyLab = (() => {
     $('warning').hidden = !result.incomplete;
     $('warning').textContent = result.incomplete ? 'Partial coverage. Some scripts are invalid or unsupported. See the ledger.' : '';
     draw();
+    scriptFields(result.rows[selected-1]);
     inspect(result.rows[selected-1]);
     ledger();
   }
@@ -774,8 +897,9 @@ const KeyLab = (() => {
   function clearAll() {
     epoch++;
     data = result = input = null;
+    offset=1;
     $('key').value = $('scripts').value = $('error').textContent = '';
-    for (const id of ['records','diagnosis','diagram','count','warning']) $(id).replaceChildren();
+    for (const id of ['records','diagnosis','diagram','count','warning','byteMeta','segments','fieldNote']) $(id).replaceChildren();
     $('download').disabled = true;
     $('run').disabled = false;
     editor(true);
@@ -789,6 +913,7 @@ const KeyLab = (() => {
       if (request !== epoch) return;
       data = next;
       input = {key,scripts,sample};
+      offset=1;
       selected = sample ? 3 : 1;
       $('only').checked = false;
       switchMode(sample ? 'equivalent' : mode);

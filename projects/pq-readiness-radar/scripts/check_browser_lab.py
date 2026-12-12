@@ -43,6 +43,20 @@ globalThis.crypto ??= require('node:crypto').webcrypto;
 (async () => {
   const cases = JSON.parse(fs.readFileSync(0, 'utf8'));
   for (const [scripts, key, expected] of cases) {
+    for (const script of scripts) {
+      const parts = KeyLab.layout(script);
+      if (!parts.length) continue;
+      assert.equal(parts.map(p=>p.hex).join(''),script);
+      let offset=0;
+      for(const part of parts){
+        assert.equal(part.start,offset);
+        offset+=part.hex.length/2;
+        if(part.digest){
+          assert.ok(script.startsWith('0014') || script.startsWith('76a914'));
+          assert.equal(part.hex.length,40);
+        }
+      }
+    }
     const data = await KeyLab.prepare(scripts.join('\n'), key.toUpperCase());
     for (const [mode, reference] of Object.entries(expected)) {
       const view = KeyLab.project(data, mode);
@@ -54,6 +68,12 @@ globalThis.crypto ??= require('node:crypto').webcrypto;
     }
   }
   const [scripts,key] = cases[0];
+  assert.equal(KeyLab.layout(scripts[0]).find(p=>p.digest).start,2);
+  assert.equal(KeyLab.layout(scripts[2]).find(p=>p.digest).start,3);
+  for(const script of [scripts[3],scripts[4],scripts[5],'a914'+'12'.repeat(20)+'87'])
+    assert.equal(KeyLab.layout(script).some(p=>p.digest),false);
+  for(const script of ['51','6a04deadbeef','5120'+'ff'.repeat(32)])
+    assert.deepEqual(KeyLab.layout(script),[]);
   for (const bad of ['', 'abc', '00'.repeat(32), '02'+'ff'.repeat(32), '04'+'00'.repeat(64)])
     await assert.rejects(KeyLab.prepare(scripts[0],bad));
   for (const bad of ['', '001', 'wallet.json', '00\n\n00','00'.repeat(10001),Array(65).fill('51').join('\n')])

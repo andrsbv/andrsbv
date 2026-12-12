@@ -29,7 +29,16 @@ def lab(browser,width):
     assert page.locator('.tracks .other .equal').count()==20
     page.locator('#offset').press('End')
     assert '20 / 20' in page.locator('.byteLabel').inner_text()
+    assert page.locator('#segments button').count()==20
+    assert 'Script offset 22 ' in page.locator('#fieldNote').inner_text()
+    page.locator('#segments button').first.click()
+    assert page.locator('#offset').input_value()=='1'
+    page.locator('#segments button').first.press('ArrowRight')
+    assert 'Script offset 4 ' in page.locator('#fieldNote').inner_text()
+    assert page.locator('#offset').input_value()=='2'
     page.locator('#diagram [data-row="3"]').press('ArrowDown')
+    assert page.locator('#segments button').count()==0
+    assert 'X-only output key' in page.locator('#segments').inner_text()
     assert page.locator('#rowNumber').inner_text().startswith('04')
     page.locator('#diagram [data-row="4"]').press('ArrowUp')
     assert page.locator('#rowNumber').inner_text().startswith('03')
@@ -87,6 +96,7 @@ def lab(browser,width):
     page.click('#edit')
     page.click('#clear')
     assert page.locator('#key').input_value()==''
+    assert not page.locator('#segments').text_content()
     page.click('#example')
     page.wait_for_selector('#workspace')
     assert page.locator('#count').inner_text().startswith('3 new')
