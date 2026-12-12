@@ -1,20 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-labelledby="title">
-<title id="title">Bitcoin example. Two outputs match the supplied 33-byte key, a third matches its 65-byte encoding.</title>
-<rect width="360" height="180" fill="#142b2c"/>
-<defs><pattern id="dots" width="16" height="16" x="3" y="2" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".95" fill="#44736a"/></pattern></defs>
-<rect width="360" height="180" fill="url(#dots)" opacity=".65"/>
-<g stroke="#8eebbf" stroke-width="2.6">
-  <path d="M103 60H128C185 60 168 40 227 40H298"/>
-  <path d="M103 60H128C185 60 168 90 227 90H298"/>
-  <path d="M103 123H128C185 123 168 140 227 140H298" stroke="#ffad70" stroke-dasharray="7 5"/>
-</g>
-<g fill="#142b2c" stroke-width="1.6" stroke="#8eebbf">
-  <rect x="21" y="42" width="84" height="36" rx="2"/><rect x="21" y="105" width="84" height="36" rx="2" stroke="#ffad70"/>
-  <circle cx="308" cy="40" r="20"/><circle cx="308" cy="90" r="20"/><circle cx="308" cy="140" r="20" stroke="#ffad70"/>
-</g>
-<g font-family="monospace" font-size="18" fill="#9ff8ce" text-anchor="middle">
-  <text x="63" y="66">33 B</text><text x="63" y="129" fill="#ffbc87">65 B</text>
-  <text x="308" y="46">01</text><text x="308" y="96">02</text><text x="308" y="146" fill="#ffbc87">03</text>
-</g>
-<circle cx="125" cy="60" r="4" fill="#8eebbf"/><circle cx="125" cy="123" r="4" fill="#ffad70"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title">
+<title id="title">The 65-byte encoding and output 03 have the same 20-byte hash. Bars show byte values.</title>
+<rect width="800" height="360" fill="#f1e8d4"/>
+<g font-family="monospace" font-size="20">
+<path d="M0 75H800M0 248H800" stroke="#bbac90"/>
+<text x="32" y="47" fill="#251e13" font-weight="bold">HASH160</text>
+<text x="762" y="47" fill="#665c4f" text-anchor="end">OUTPUT 03 · P2PKH</text>
+<text x="32" y="140" fill="#00695b" font-size="24">33 B</text>
+<rect x="131" y="122" width="24" height="29" fill="#00695b"/>
+<rect x="163" y="138" width="24" height="13" fill="#00695b"/>
+<rect x="195" y="121" width="24" height="30" fill="#00695b"/>
+<rect x="227" y="99" width="24" height="52" fill="#00695b"/>
+<rect x="259" y="139" width="24" height="12" fill="#00695b"/>
+<rect x="291" y="116" width="24" height="35" fill="#00695b"/>
+<rect x="323" y="115" width="24" height="36" fill="#00695b"/>
+<rect x="355" y="103" width="24" height="48" fill="#00695b"/>
+<rect x="387" y="128" width="24" height="23" fill="#00695b"/>
+<rect x="419" y="116" width="24" height="35" fill="#00695b"/>
+<rect x="451" y="139" width="24" height="12" fill="#00695b"/>
+<rect x="483" y="131" width="24" height="20" fill="#00695b"/>
+<rect x="515" y="104" width="24" height="47" fill="#00695b"/>
+<rect x="547" y="110" width="24" height="41" fill="#00695b"/>
+<rect x="579" y="113" width="24" height="38" fill="#00695b"/>
+<rect x="611" y="137" width="24" height="14" fill="#00695b"/>
+<rect x="643" y="98" width="24" height="53" fill="#00695b"/>
+<rect x="675" y="131" width="24" height="20" fill="#00695b"/>
+<rect x="707" y="133" width="24" height="18" fill="#00695b"/>
+<rect x="739" y="103" width="24" height="48" fill="#00695b"/>
+<path d="M121 154H774" stroke="#00695b"/>
+<text x="32" y="213" fill="#b1370a" font-size="24">65 B</text>
+<rect x="131" y="189" width="24" height="35" fill="#b1370a"/>
+<rect x="163" y="183" width="24" height="41" fill="#b1370a"/>
+<rect x="195" y="203" width="24" height="21" fill="#b1370a"/>
+<rect x="227" y="169" width="24" height="55" fill="#b1370a"/>
+<rect x="259" y="170" width="24" height="54" fill="#b1370a"/>
+<rect x="291" y="209" width="24" height="15" fill="#b1370a"/>
+<rect x="323" y="191" width="24" height="33" fill="#b1370a"/>
+<rect x="355" y="207" width="24" height="17" fill="#b1370a"/>
+<rect x="387" y="188" width="24" height="36" fill="#b1370a"/>
+<rect x="419" y="215" width="24" height="9" fill="#b1370a"/>
+<rect x="451" y="179" width="24" height="45" fill="#b1370a"/>
+<rect x="483" y="191" width="24" height="33" fill="#b1370a"/>
+<rect x="515" y="184" width="24" height="40" fill="#b1370a"/>
+<rect x="547" y="183" width="24" height="41" fill="#b1370a"/>
+<rect x="579" y="207" width="24" height="17" fill="#b1370a"/>
+<rect x="611" y="214" width="24" height="10" fill="#b1370a"/>
+<rect x="643" y="193" width="24" height="31" fill="#b1370a"/>
+<rect x="675" y="211" width="24" height="13" fill="#b1370a"/>
+<rect x="707" y="209" width="24" height="15" fill="#b1370a"/>
+<rect x="739" y="185" width="24" height="39" fill="#b1370a"/>
+<path d="M121 227H774" stroke="#b1370a"/>
+<text x="32" y="313" fill="#352a1d" font-size="24">03</text>
+<rect x="131" y="289" width="24" height="35" fill="#352a1d"/>
+<rect x="163" y="283" width="24" height="41" fill="#352a1d"/>
+<rect x="195" y="303" width="24" height="21" fill="#352a1d"/>
+<rect x="227" y="269" width="24" height="55" fill="#352a1d"/>
+<rect x="259" y="270" width="24" height="54" fill="#352a1d"/>
+<rect x="291" y="309" width="24" height="15" fill="#352a1d"/>
+<rect x="323" y="291" width="24" height="33" fill="#352a1d"/>
+<rect x="355" y="307" width="24" height="17" fill="#352a1d"/>
+<rect x="387" y="288" width="24" height="36" fill="#352a1d"/>
+<rect x="419" y="315" width="24" height="9" fill="#352a1d"/>
+<rect x="451" y="279" width="24" height="45" fill="#352a1d"/>
+<rect x="483" y="291" width="24" height="33" fill="#352a1d"/>
+<rect x="515" y="284" width="24" height="40" fill="#352a1d"/>
+<rect x="547" y="283" width="24" height="41" fill="#352a1d"/>
+<rect x="579" y="307" width="24" height="17" fill="#352a1d"/>
+<rect x="611" y="314" width="24" height="10" fill="#352a1d"/>
+<rect x="643" y="293" width="24" height="31" fill="#352a1d"/>
+<rect x="675" y="311" width="24" height="13" fill="#352a1d"/>
+<rect x="707" y="309" width="24" height="15" fill="#352a1d"/>
+<rect x="739" y="285" width="24" height="39" fill="#352a1d"/>
+<path d="M121 327H774" stroke="#352a1d"/>
+</g></svg>

@@ -1,133 +1,156 @@
+
 <!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Andrés Bohórquez, computer science student in Guayaquil, Ecuador. Try a Bitcoin key comparison, trace a GitHub Actions input or explore HTTP latency measurements.">
+<meta name="description" content="Andrés Bohórquez studies computer science at ESPOL. Explore his work on six-state QKD, Bitcoin public keys, workflow review and Linux performance.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Andrés Bohórquez · Security and systems</title>
+<title>Andrés Bohórquez — Selected work</title>
 <style>
-:root{--paper:#f9f8f3;--ink:#20211f;--quiet:#565955;--rule:#cfcec5;--accent:#a53b17;--book:Georgia,"Times New Roman",serif;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+:root{--ink:#1b201f;--paper:#fafaf7;--quiet:#585e5b;--action:#ad3318;--line:#cbcfca;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
-body{font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--paper);margin:0}
-.wrap{width:min(1100px,90%);margin:auto}
-a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#90908a}
-a:hover{color:var(--accent);text-decoration-color:currentColor}
-:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
-::selection{background:#ffd0ae;color:#1d1b18}
-.skip{position:absolute;left:-100vw;top:8px;background:white;padding:8px}.skip:focus{left:8px}
-header,.links,.identity,.bar,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:20px}
-header{padding:20px 0;border-bottom:1px solid var(--rule);font-size:14px}
-.identity{gap:9px;font:600 15px var(--mono);text-decoration:none}
-.identity svg{color:var(--accent)}
-.links{gap:26px}
-.links a{text-decoration:none}
-.links a:hover{text-decoration:underline}
-.links a[href^="https"]::after,.actions a[href^="https"]::after,footer a[href^="https"]::after{content:"";display:inline-block;vertical-align:.08em;width:.48em;height:.48em;margin-left:.35em;border-top:1.4px solid;border-right:1.4px solid;background:linear-gradient(135deg,transparent 41%,currentColor 42% 56%,transparent 57%)}
+html{scroll-padding-top:22px}
+body{max-width:1380px;width:90%;margin:auto;background:var(--paper);color:var(--ink);font:16px/1.49 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#939995}
+a:hover{color:var(--action);text-decoration-color:currentColor}
+:focus-visible{outline:3px solid var(--action);outline-offset:5px}
+::selection{background:#ffceae;color:#1c1712}
+.skip{position:absolute;left:-100vw;top:8px;background:white;padding:10px}
+.skip:focus{left:10px;z-index:1}
+header,footer,.links,.identity,.label,.actions,.index a{display:flex;gap:18px;justify-content:space-between;align-items:center}
+header{border-bottom:1px solid var(--ink);padding:20px 0}
+.identity{font:bold 17px var(--mono);gap:10px;letter-spacing:-.07em}
+.identity svg{color:var(--action)}
+.links{font-size:14px;gap:26px}
+header a,.index a,h2 a{text-decoration:none}
+main{display:grid;grid-template-columns:minmax(270px,.75fr) minmax(0,1.35fr);column-gap:8%;row-gap:22px;padding-top:46px}
 h1,h2,h3,p,dl,dd{margin:0}
-.intro{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:4%;padding:49px 0 47px}
-h1{font:400 clamp(50px,6.15vw,78px)/1.03 var(--book);letter-spacing:-.057em}
-h1 em{letter-spacing:-.065em}
-.intro p{font-size:clamp(16px,1.4vw,18px);color:#3e403c;line-height:1.55}
-.bar{border-bottom:2px solid var(--ink);padding-bottom:10px}
-h2{font-size:18px;font-weight:670;letter-spacing:-.03em}
-.bar span,.tools,.date,.place{font:13px/1.5 var(--mono);color:var(--quiet)}
-article{display:grid;grid-template-columns:23% minmax(0,1fr) 160px;align-items:center;gap:4%;padding:23px 0;border-bottom:1px solid var(--rule)}
-.preview{display:block}
-.preview img{display:block;width:100%;height:auto;aspect-ratio:2/1}
-.preview:hover{outline:2px solid var(--accent);outline-offset:4px}
-h3{font:400 clamp(26px,2.45vw,35px)/1.15 var(--book);letter-spacing:-.036em}
-h3 a{text-decoration:none}
-article p{font-size:15px;max-width:550px;color:#41433f;margin:8px 0 10px;text-wrap:pretty}
-.tools{font-size:12px}
-.actions{align-items:flex-start;flex-direction:column;gap:11px;font-size:14px}
-.actions .try{font-weight:650;color:var(--accent);text-decoration-color:currentColor;font-size:15px}
-.actions .try:hover{color:var(--ink)}
-#about{display:grid;grid-template-columns:1fr 1.45fr;gap:8%;padding:44px 0}
-#about h2{font:400 34px/1.2 var(--book);letter-spacing:-.04em}
-#about p{margin-top:14px;font-size:15px;color:#41433f}
-dl>div{display:grid;grid-template-columns:1fr auto;gap:3px 12px;padding:14px 0;border-top:1px solid var(--rule)}
-dl>div:first-child{border:0;padding-top:0}
-dt{font-weight:630}
-dd{grid-column:1/-1;font-size:14px;color:var(--quiet)}
-.date{grid-column:2;grid-row:1;align-self:center;font-size:12px}
-footer{font-size:14px;border-top:1px solid var(--ink);padding:24px 0 36px}
-@media(max-width:900px){
- .intro{grid-template-columns:1fr;gap:13px;padding:36px 0}
- h1{font-size:clamp(41px,8.5vw,68px)}
- .intro p{max-width:620px}
- article{grid-template-columns:30% minmax(0,1fr);gap:12px 5%;align-items:start}
- .actions{grid-column:2;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:22px}
- .preview{grid-row:1/3;align-self:center}
- #about{gap:5%}
- .date{grid-row:auto;grid-column:1/-1}
+.bio{align-self:start;position:sticky;top:42px;padding-bottom:44px}
+h1,h2{font-family:Arial,"Helvetica Neue",sans-serif}
+h1{font-size:clamp(53px,6.28vw,94px);line-height:.94;letter-spacing:-.077em;font-weight:700}
+.bio p{margin-top:26px;font-size:clamp(17px,1.42vw,22px);max-width:31ch;line-height:1.4;text-wrap:pretty;letter-spacing:-.019em}
+.label,.index>span,.date,footer,.loc{font:13px/1.5 var(--mono)}
+.loc{display:block;color:var(--quiet);margin-top:15px}
+.index{margin-top:clamp(35px,7vh,70px);max-width:350px}
+.index>span{display:block;color:var(--quiet);padding-bottom:10px}
+.index a{border-top:1px solid var(--line);padding:10px 2px;justify-content:flex-start;gap:14px;font-size:15px}
+.index b,.label b{font:13px var(--mono);color:var(--action)}
+.index a::after{content:"↘";margin-left:auto}
+.index a:hover{border-color:currentColor}
+#work{min-width:0}
+article{margin-bottom:50px}
+article+article{border-top:1px solid var(--ink);padding-top:18px}
+.label{color:var(--quiet);margin-bottom:15px;flex-wrap:wrap;gap:5px}
+.preview{display:block;overflow:hidden}
+.preview img{display:block;width:100%;height:auto}
+h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.052em;line-height:1.06;margin:22px 0 12px;font-weight:650}
+article p{max-width:62ch;line-height:1.52;font-size:clamp(16px,1.3vw,19px);text-wrap:pretty;color:#363d39}
+.actions{justify-content:flex-start;font-size:14px;gap:10px 22px;flex-wrap:wrap;margin-top:18px}
+.try{font-weight:650;background:var(--ink);padding:10px 15px;text-decoration:none;color:white}
+.try:hover{background:var(--action);color:white}
+#about{grid-column:1/-1;border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(270px,.75fr) minmax(0,1.35fr);gap:8%;padding:34px 0 56px;background:var(--paper);z-index:1}
+#about h2{margin:0}
+#about p{font-size:15px;margin-top:14px;color:var(--quiet);max-width:50ch}
+dl>div{display:grid;grid-template-columns:1fr auto;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px;gap:5px}
+dt{font-weight:600}
+dd{font-size:15px;color:var(--quiet);grid-column:1/-1}
+.date{grid-column:2;grid-row:1;align-self:center}
+footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ .preview img{transition:transform .26s}
+ .preview:hover img{transform:scale(1.018)}
 }
-@media(max-width:620px){
- .wrap{width:90%}
+@media(max-width:1000px){
+ main,#about{column-gap:5%;grid-template-columns:260px minmax(0,1fr)}
+ .index a{font-size:14px;gap:9px}
+ .actions{gap:10px 16px}
+ .label{font-size:12px}
+}
+@media(max-width:800px),(max-height:680px){.bio{position:static}}
+@media(max-width:800px){
+ body{max-width:660px;width:91%}
+ main,#about{display:block;padding-top:27px}
  header{padding:14px 0}
- .links{gap:16px;font-size:13px}
- .identity{font-size:13px;gap:4px}
- .identity svg{width:23px}
- .links a:first-child{display:none}
- .intro{padding:30px 0;gap:11px}
- h1{font-size:clamp(33px,10vw,58px)}
- .intro p{font-size:15px}
- .bar span{font-size:11px}
- h2{font-size:17px}
- article{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:22px 0}
- .preview{width:100%}
- .preview img{width:100%;max-height:175px;object-fit:contain}
- #bitcoin img{background:#142b2c}#actions img{background:#242339}#boundary img{background:#16263f}
- h3{font-size:29px}
- .actions{flex-wrap:wrap;gap:8px 22px}
- #about{display:block;padding:26px 0}
- #about dl{margin-top:24px}
- .date{grid-column:2;grid-row:1;font-size:11px}
- footer{flex-wrap:wrap;gap:12px}
+ .links{gap:14px;font-size:13px}
+ h1{font-size:clamp(40px,8.7vw,59px);letter-spacing:-.065em}
+ h1 br{display:none}
+ .bio{padding-bottom:28px}
+ .bio p{margin-top:13px;max-width:52ch;font-size:17px}
+ .loc{margin-top:10px;font-size:12px}
+ .index{display:none}
+ article{margin-bottom:32px;border-top:1px solid var(--ink);padding-top:13px}
+ .label{margin-bottom:12px}
+ h2{margin-top:16px}
+ dl{margin-top:24px}
+ #about{padding-bottom:25px}
+ footer{gap:12px}
 }
-@media(max-width:370px){.links{gap:11px;font-size:12px}.place,.bar span{display:none}.date{grid-column:1/-1;grid-row:auto}}
+@media(max-width:480px){
+ .identity{font-size:15px;gap:5px}
+ .identity svg{width:23px}
+ header{gap:6px}
+ .links{gap:13px;font-size:12px}
+ .links a:first-child{display:none}
+ h1{max-width:8ch;font-size:clamp(48px,14vw,68px)}
+ h1 br{display:block}
+ .bio p{font-size:16px}
+ .label,.date,.label b,footer{font-size:11px}
+ .actions{gap:12px;font-size:13px}
+ .try{padding:10px 12px}
+ .place{display:none}
+}
 </style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap">
+<a class="skip" href="#work">Skip to projects</a>
+<header>
   <a href="https://github.com/andrsbv" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M3 25V7h5v18H3zm10 0V7h5v18h-5zm10 0V7h5v18h-5z" transform="skewX(-14) translate(4)" fill="currentColor"/></svg>andrsbv</a>
   <nav class="links" aria-label="Main"><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
 </header>
-<main id="main" class="wrap">
-  <div class="intro">
-    <h1>Andrés <em>Bohórquez</em></h1>
-    <p>I study computer science at ESPOL in Guayaquil, Ecuador. I build open-source tools for security reviews and Linux systems.</p>
+<main>
+  <div class="bio">
+    <h1>Andrés <br>Bohórquez</h1>
+    <p>I study computer science at ESPOL. I build tools to test assumptions in cryptography, software security and Linux systems.</p>
+    <span class="loc">Guayaquil, Ecuador</span>
+    <nav class="index" aria-label="Selected work">
+      <span>Selected work</span>
+      <a href="#six"><b>01</b>Six-State Boundary</a>
+      <a href="#bitcoin"><b>02</b>Bitcoin Key-Reveal Lab</a>
+      <a href="#actions"><b>03</b>Workflow Trust Auditor</a>
+      <a href="#boundary"><b>04</b>Boundary HTTP</a>
+    </nav>
   </div>
-  <section id="work" aria-labelledby="selected">
-    <div class="bar"><h2 id="selected">Selected projects</h2><span>Try in your browser</span></div>
+  <section id="work" aria-label="Projects">
+    <article id="six">
+      <div class="label"><b>01 / Quantum cryptography</b><span>Python · JavaScript</span></div>
+      <a class="preview" href="https://andrsbv.github.io/six-state-boundary/?seed=8"><img src="assets/six-state.svg" width="800" height="360" alt="Open the channel atlas. At 28% mean error A has a negative margin and B a positive one."></a>
+      <h2><a href="https://andrsbv.github.io/six-state-boundary/?seed=8">Six-State Boundary</a></h2>
+      <p>Two channels have the same 28% mean error. Only one permits a positive asymptotic secret-key rate in this model. Switch between them, then see how many simulated pairs it takes to tell the difference.</p>
+      <div class="actions"><a class="try" href="https://andrsbv.github.io/six-state-boundary/?seed=8">Open the atlas ↗</a><a href="https://andrsbv.github.io/six-state-boundary/?method=projected#study">Explore the counterexample</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a></div>
+    </article>
     <article id="bitcoin">
-      <a class="preview" href="projects/pq-readiness-radar/docs/key-reveal-lab.html" aria-label="Try the Bitcoin example"><img src="assets/key-match.svg" alt="Two outputs match 33 bytes and a third matches the 65-byte encoding." width="360" height="180"></a>
-      <div>
-        <h3><a href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Bitcoin Key-Reveal Lab</a></h3>
-        <p>The same public key can be written two ways. Switch encodings to see why a third output matches, or check your own public test data locally.</p>
-        <div class="tools">PQ Readiness Radar · Python / JavaScript</div>
-      </div>
-      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Check a key →</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source code</a></div>
+      <div class="label"><b>02 / Bitcoin</b><span>Python · Web Crypto</span></div>
+      <a class="preview" href="projects/pq-readiness-radar/docs/key-reveal-lab.html"><img src="assets/key-match.svg" width="800" height="360" alt="Compare the output 03 hash to both encodings of the same public key."></a>
+      <h2><a href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Bitcoin Key-Reveal Lab</a></h2>
+      <p>A compressed public key matches two outputs in the example. Encode the same point in 65 bytes and a third appears. Inspect the 20 hash bytes of output 03 to see the match.</p>
+      <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html">Compare the bytes →</a><a href="projects/pq-readiness-radar/docs/bitcoin-demo.html">Exposure inventory</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source</a></div>
     </article>
     <article id="actions">
-      <a class="preview" href="demos/workflow-trust-casebook/index.html" aria-label="Open the GitHub Actions example"><img src="assets/workflow.svg" alt="The PR title travels from entry through review and relay to render." width="360" height="180"></a>
-      <div>
-        <h3><a href="demos/workflow-trust-casebook/index.html">Workflow Trust Auditor</a></h3>
-        <p>A pull request title reaches a shell script three calls later. Follow it across four files, download the patch, then <a href="demos/workflow-trust-auditor.html">try the offline review queue</a>.</p>
-        <div class="tools">GitHub Actions · Python / SARIF</div>
-      </div>
-      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html">Trace the title →</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source code</a></div>
+      <div class="label"><b>03 / GitHub Actions</b><span>Python · SARIF</span></div>
+      <a class="preview" href="demos/workflow-trust-casebook/index.html"><img src="assets/workflow.svg" width="800" height="360" alt="Follow a pull request title into the renderer and review its three-line patch."></a>
+      <h2><a href="demos/workflow-trust-casebook/index.html">Workflow Trust Auditor</a></h2>
+      <p>A pull request title passes through four YAML files. The last file determines how Bash receives it. Step through the calls, inspect the patch and compare the two reports.</p>
+      <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html">Trace the title →</a><a href="demos/workflow-trust-auditor.html">Review queue</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source</a></div>
     </article>
     <article id="boundary">
-      <a class="preview" href="demos/boundary-latency.html" aria-label="Explore measured HTTP latency"><img src="assets/latency.svg" alt="Share of requests completed at each time budget for 4 and 24 clients." width="360" height="180"></a>
-      <div>
-        <h3><a href="demos/boundary-latency.html">Boundary HTTP</a></h3>
-        <p>What time budget covers 99% of requests? Check two local runs of my C++ server with 2,000 measurements, or compare your own benchmark files.</p>
-        <div class="tools">Linux · C++20 / epoll</div>
-      </div>
-      <div class="actions"><a class="try" href="demos/boundary-latency.html">Set a time limit →</a><a href="https://github.com/andrsbv/boundary-http">Source code</a></div>
+      <div class="label"><b>04 / Linux systems</b><span>C++20 · epoll</span></div>
+      <a class="preview" href="demos/boundary-latency.html"><img src="assets/latency.svg" width="800" height="360" alt="At 10 ms the two recorded runs meet the budget 99.7% and 54.7% of the time."></a>
+      <h2><a href="demos/boundary-latency.html">Boundary HTTP</a></h2>
+      <p>I wrote an HTTP server to study how a bounded worker queue behaves under load. In two loopback recordings, 3 and 453 requests missed the same 10 ms budget. Jump to the longest streak or compare your own runs.</p>
+      <div class="actions"><a class="try" href="demos/boundary-latency.html">Inspect 2,000 requests →</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
     </article>
   </section>
   <section id="about" aria-labelledby="experience">

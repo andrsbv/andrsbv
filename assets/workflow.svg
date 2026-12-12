@@ -1,19 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none" role="img" aria-labelledby="title">
-<title id="title">An input crosses four GitHub Actions files. The renderer changes by one deletion and three additions.</title>
-<rect width="360" height="180" fill="#242339"/>
-<g stroke="#8379cc" stroke-width="2">
-  <path d="M30 31V50Q30 70 50 70H63V89Q63 109 83 109H96V128Q96 148 116 148H131"/>
-  <path d="M237 20V161" opacity=".4"/>
-</g>
-<g fill="#252338" stroke="#b6a8ff" stroke-width="2.5">
-  <circle cx="30" cy="31" r="6"/><circle cx="63" cy="70" r="6"/><circle cx="96" cy="109" r="6"/><circle cx="131" cy="148" r="6" fill="#c2b7ff"/>
-</g>
-<g font-family="monospace" font-size="18" fill="#e4e1ff">
-  <text x="49" y="37">entry</text><text x="82" y="76">review</text>
-  <text x="115" y="115">relay</text><text x="150" y="154">render</text>
-</g>
-<g stroke-width="4" stroke="#a4e3c9">
-  <path stroke="#ffaca9" d="M256 54h12m11 0h59"/>
-  <path d="M256 78h12m-6-6v12m17-6h46M256 102h12m-6-6v12m17-6h54M256 126h12m-6-6v12m17-6h62"/>
+
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title">
+<title id="title">From a pull request to its renderer. Only the last file changes.</title>
+<rect width="800" height="360" fill="#f3f1f7"/>
+<rect width="259" height="360" fill="#251c32"/>
+<g font-family="monospace" font-size="20" fill="#eedfff">
+  <path d="M40 49V290" stroke="#9c88af" stroke-width="2"/>
+  <path d="M0 257H259V325H0Z" fill="#49365e"/>
+  <path d="M0 257H5V325H0Z" fill="#cda0ff"/>
+  <g fill="#251c32" stroke="#d6b4f5" stroke-width="3">
+    <circle cx="40" cy="49" r="8"/><circle cx="40" cy="129" r="8"/><circle cx="40" cy="210" r="8"/><circle cx="40" cy="290" r="8" fill="#d6b4f5"/>
+  </g>
+  <text x="67" y="56">PR title</text><text x="67" y="136">review.yml</text>
+  <text x="67" y="217">relay</text><text x="67" y="297" fill="white">render</text>
+  <text x="295" y="58" fill="#614573">action.yml</text><text x="744" y="58" text-anchor="end" fill="#614573">L11</text>
+  <path d="M259 86H800" stroke="#cac2d3"/>
+  <path d="M259 148H800V188H259Z" fill="#ffdce2"/><path d="M259 188H800V308H259Z" fill="#d3f5e2"/>
+  <text x="337" y="135" fill="#3e445c">shell: bash</text>
+  <text x="283" y="175" fill="#95233c">−</text><text x="337" y="175" font-size="17" fill="#95233c">run: printf '%s\n' "${{ inputs.title }}"</text>
+  <g fill="#175c41"><text x="283" y="215">+</text><text x="337" y="215">env:</text>
+  <text x="283" y="255">+</text><text x="361" y="255">TITLE: ${{ inputs.title }}</text>
+  <text x="283" y="295">+</text><text x="337" y="295">run: printf '%s\n' "$TITLE"</text></g>
 </g>
 </svg>

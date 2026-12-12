@@ -22,7 +22,17 @@ def exercise(browser, width):
 
     def open_demo(name):
         page.goto(HOME)
-        expect(page.locator("article img")).to_have_count(3)
+        expect(page.locator("article img")).to_have_count(4)
+        expect(page.locator("#six .try")).to_have_attribute(
+            "href", "https://andrsbv.github.io/six-state-boundary/?seed=8")
+        for selector in ['#six', '#bitcoin', '#actions', '#boundary', '#about']:
+            assert page.locator(selector).count() == 1
+        for link in page.locator('a[href]').all():
+            href = link.get_attribute('href')
+            if href.startswith('#'):
+                assert page.locator(href).count() == 1
+            elif ':' not in href:
+                assert (Path(__file__).resolve().parents[1] / href).is_file(), href
         assert page.evaluate("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)")
         fits()
         page.locator("#" + name + " .try").click()
@@ -51,6 +61,13 @@ def exercise(browser, width):
     fits()
     expect(page.locator("#legend0")).to_contain_text("4 clients")
     expect(page.locator("#legend1")).to_contain_text("24 clients")
+    expect(page.locator("#lane1 button")).to_contain_text("15")
+    page.click("#lane1 button")
+    expect(page.locator("#lane1 output")).to_contain_text("#157")
+    page.press("#lane1 canvas", "ArrowRight")
+    expect(page.locator("#lane1 output")).to_contain_text("#158")
+    page.press("#lane1 canvas", "End")
+    expect(page.locator("#lane1 output")).to_contain_text("#1,000")
     page.click("[data-cover=p95]")
     expect(page.locator("#ms")).to_have_value("21.51")
     page.click("[data-cover=p99]")
@@ -87,6 +104,8 @@ def exercise(browser, width):
           "samples": {"schema": "boundary-latency-v1", "unit": "us", "order": "submission",
                       "values": [10000, 0, 10001]}})
     expect(a).to_contain_text("1 / 3")
+    page.click("#lane0 button")
+    expect(page.locator("#lane0 output")).to_contain_text("#3 · 10.001 ms over")
     expect(page.locator("#warning")).to_contain_text("Payload sizes differ")
     load({"samples": None})
     expect(page.locator("#error")).to_contain_text("unchanged")
