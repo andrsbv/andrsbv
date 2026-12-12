@@ -1,7 +1,7 @@
 """Open the portfolio as local files and verify the published entry points in Chrome."""
 import csv
 from hashlib import sha256
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 import json
 from pathlib import Path
 import shutil
@@ -44,6 +44,24 @@ def exercise(browser, width):
         fits()
         page.locator("#" + name + " .try").click()
         page.wait_for_load_state()
+
+    page.goto(HOME)
+    expect(page.locator("#probe")).to_be_visible()
+    expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
+    page.press("#slide", "Home")
+    expect(page.locator("#pinValue")).to_have_text("D = +0.01900")
+    page.click("#boundaryPoint")
+    expect(page.locator("#pinValue")).to_have_text("D = 0")
+    target = urlsplit(page.locator("#sensitivity").get_attribute("href"))
+    assert target.fragment == "sensitivity"
+    query = parse_qs(target.query)
+    assert float(query["m"][0]) == .28
+    rates = [.42*(1-float(v)) for v in query["w"][0].split(",")]
+    assert abs(sum(rates)-.84)<1e-12
+    assert abs(max((1-sum(rates)+v)**2-v*(1-v) for v in rates))<1e-12
+    page.press("#slide", "End")
+    expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
+    fits()
 
     open_demo("bitcoin")
     expect(page.locator("#count")).to_contain_text("3 new")

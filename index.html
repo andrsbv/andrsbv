@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez studies computer science at ESPOL. Explore his work on six-state QKD, Bitcoin public keys, workflow review and Linux performance.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-A3XrbN+Ta/ldlYSLwXUOHz/yBDjqUPu+DajVbU5y1Dw='; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 :root{--ink:#1b201f;--paper:#fafaf7;--quiet:#585e5b;--action:#ad3318;--line:#cbcfca;--mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace}
@@ -108,6 +107,26 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
  .try{padding:10px 12px}
  .place{display:none}
 }
+#six .preview{position:relative}
+#six .preview:hover img{transform:none}
+#locator{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#probe{color:#fff8e4;background:#0a2728;border-top:1px solid #4b6b66;padding:14px 17px;font:13px/1.45 var(--mono)}
+#probe .line,#probe label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#probe .line{margin-top:10px}
+#probe button{border:1px solid #799990;background:transparent;color:inherit;cursor:pointer;font:inherit;padding:5px 10px}
+#probe button:hover,#probe button:focus-visible{background:#f2f8eb;color:var(--ink)}
+#probe :focus-visible{outline-color:#f3be78}
+#probe label{flex:1 1 150px;flex-wrap:nowrap;gap:9px}
+#slide{accent-color:#98ebd0;flex:1;min-width:0;cursor:ew-resize;margin:0}
+#probe output{display:flex;gap:6px 16px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+#pinValue{color:#ffba85}
+#pinValue[data-side=positive]{color:#82e6c1}
+#pinValue[data-side=boundary]{color:#fff}
+@media(max-width:500px){
+ #probe{padding:10px;font-size:11px}
+ #probe button{padding:7px}
+ #probe label{flex-basis:125px}
+}
 </style>
 </head>
 <body>
@@ -132,30 +151,37 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
   <section id="work" aria-label="Projects">
     <article id="six">
       <div class="label"><b>01 / Quantum cryptography</b><span>Python · JavaScript</span></div>
-      <a class="preview" href="https://andrsbv.github.io/six-state-boundary/?seed=8"><img src="assets/six-state.svg?v=fe2ed9d67e" width="800" height="360" alt="Open the channel atlas. At 28% mean error A has a negative margin and B a positive one."></a>
+      <a class="preview" href="https://andrsbv.github.io/six-state-boundary/?seed=8"><img src="assets/six-state.svg?v=fe2ed9d67e" width="800" height="360" alt="Open the channel atlas. At 28% mean error A has a negative margin and B a positive one."><svg id="locator" viewBox="0 0 800 360" aria-hidden="true"><circle id="pin" cx="239" cy="180" r="17" stroke="#ffed96" stroke-width="3" fill="none"/></svg></a>
+      <div id="probe" hidden>
+        <output for="slide"><span id="rates"></span><strong id="pinValue"></strong></output>
+        <div class="line">
+          <label><span>B</span><input type="range" id="slide" aria-label="Move between channels B and A at 28 percent mean error" min="0" max="1000" step="any" value="1000"><span>A</span></label>
+          <button id="boundaryPoint">Find D = 0</button>
+        </div>
+      </div>
       <h2><a href="https://andrsbv.github.io/six-state-boundary/?seed=8">Six-State Boundary</a></h2>
-      <p>Two channels have the same 28% mean error. Only one permits a positive asymptotic secret-key rate in this model. Switch between them, then see how many simulated pairs it takes to tell the difference.</p>
-      <div class="actions"><a class="try" href="https://andrsbv.github.io/six-state-boundary/?seed=8">Open the atlas <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 14 13 3M3 3H13V13" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></a><a href="https://andrsbv.github.io/six-state-boundary/?method=projected#study">Explore the counterexample</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a></div>
+      <p>Two channels have the same 28% mean error. Only one permits a positive asymptotic secret-key rate in this model. Move the slider to the point where D changes sign. Open that channel in the atlas to see how much calibration error would matter.</p>
+      <div class="actions"><a class="try" href="https://andrsbv.github.io/six-state-boundary/?seed=8">Open the atlas <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 14 13 3M3 3H13V13" stroke="currentColor" stroke-width="1.75" fill="none"/></svg></a><a href="https://andrsbv.github.io/six-state-boundary/?method=projected#study">Study results</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/?seed=8#sensitivity">Calibration</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a></div>
     </article>
     <article id="bitcoin">
       <div class="label"><b>02 / Bitcoin</b><span>Python · Web Crypto</span></div>
       <a class="preview" href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=0b44c8d672"><img src="assets/key-match.svg?v=8050a3ed96" width="800" height="360" alt="Compare the output 03 hash to both encodings of the same public key."></a>
       <h2><a href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=0b44c8d672">Bitcoin Key-Reveal Lab</a></h2>
-      <p>A compressed public key matches two outputs in the example. Encode the same point in 65 bytes and a third appears. Inspect the 20 hash bytes of output 03 to see the match.</p>
+      <p>A compressed public key matches two outputs in the example. Encode the same point in 65 bytes and a third appears. Select a byte inside output 03 and follow it to the public-key hash.</p>
       <div class="actions"><a class="try" href="projects/pq-readiness-radar/docs/key-reveal-lab.html?v=0b44c8d672">Compare the bytes →</a><a href="projects/pq-readiness-radar/docs/bitcoin-demo.html?v=ba3c5edabf">Exposure inventory</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-readiness-radar">Source</a></div>
     </article>
     <article id="actions">
       <div class="label"><b>03 / GitHub Actions</b><span>Python · SARIF</span></div>
       <a class="preview" href="demos/workflow-trust-casebook/index.html?v=568e432747"><img src="assets/workflow.svg?v=efca6a44a1" width="800" height="360" alt="Follow a pull request title into the renderer and review its three-line patch."></a>
       <h2><a href="demos/workflow-trust-casebook/index.html?v=568e432747">Workflow Trust Auditor</a></h2>
-      <p>A pull request title passes through four YAML files. The last file determines how Bash receives it. Step through the calls, inspect the patch and compare the two reports.</p>
+      <p>A pull request title passes through four YAML files. The last file determines how Bash receives it. Inspect the patch, then review findings by workflow and save your progress locally.</p>
       <div class="actions"><a class="try" href="demos/workflow-trust-casebook/index.html?v=568e432747">Trace the title →</a><a href="demos/workflow-trust-auditor.html?v=58cf94e8d3">Review queue</a><a href="https://github.com/andrsbv/workflow-trust-auditor">Source</a></div>
     </article>
     <article id="boundary">
       <div class="label"><b>04 / Linux systems</b><span>C++20 · epoll</span></div>
       <a class="preview" href="demos/boundary-latency.html?v=2c20a35f32"><img src="assets/latency.svg?v=61d2668e91" width="800" height="360" alt="At 10 ms the two recorded runs meet the budget 99.7% and 54.7% of the time."></a>
       <h2><a href="demos/boundary-latency.html?v=2c20a35f32">Boundary HTTP</a></h2>
-      <p>I wrote an HTTP server to study how a bounded worker queue behaves under load. In two loopback recordings, 3 and 453 requests missed the same 10 ms budget. Jump to the longest streak or compare your own runs.</p>
+      <p>I wrote an HTTP server to study how a bounded worker queue behaves under load. In two loopback recordings, 3 and 453 requests missed the same 10 ms budget. Find the budget that caps consecutive misses and test it one microsecond below the limit.</p>
       <div class="actions"><a class="try" href="demos/boundary-latency.html?v=2c20a35f32">Inspect 2,000 requests →</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
     </article>
   </section>
@@ -172,5 +198,45 @@ footer{border-top:1px solid var(--ink);padding:17px 0 34px;flex-wrap:wrap}
   </section>
 </main>
 <footer class="wrap"><a href="mailto:andres.bohorquez.villao23@gmail.com">andres.bohorquez.villao23@gmail.com</a><span class="place">Guayaquil, Ecuador</span><a href="https://github.com/andrsbv/andrsbv/issues">Report a demo issue</a></footer>
+<script>
+(() => {
+  "use strict";
+  const slider=document.getElementById("slide");
+  const atlas=document.querySelector("#six .try");
+  const root=atlas.href;
+  const pin=document.getElementById("pinValue");
+  function update(){
+    // q = (.28 - d, .28, .28 + d), so D = (.44 + d)^2 - (.28 + d)(.72 - d).
+    const t=slider.valueAsNumber/1000, d=.05*(1-t);
+    const q=[.28-d,.28,.28+d];
+    const score=2*d*d+.44*d-.008;
+    const rates=q.map(x=>(100*x).toFixed(3)).join(" / ")+" %";
+    document.getElementById("pin").setAttribute("cx",54.4+(239-54.4)*t);
+    document.getElementById("rates").textContent="X Y Z   "+rates;
+    const edge=Math.abs(score)<1e-12;
+    pin.textContent=edge?"D = 0":("D = "+(score>0?"+":"−")+
+      (Math.abs(score)<.000005?Math.abs(score).toExponential(2):Math.abs(score).toFixed(5)));
+    pin.dataset.side=edge?"boundary":score>0?"positive":"negative";
+    slider.setAttribute("aria-valuetext",rates+" · "+pin.textContent);
+    const url=new URL(root);
+    if(d!==0){
+      url.searchParams.set("m","0.28");
+      url.searchParams.set("w",q.map(x=>(.42-x)/.42).join(","));
+    }
+    atlas.href=url.href;
+    document.querySelector("#six .preview").href=url.href;
+    document.querySelector("#six h2 a").href=url.href;
+    document.getElementById("sensitivity").href=url.href+"#sensitivity";
+  }
+  slider.addEventListener("input",update);
+  document.getElementById("boundaryPoint").onclick=()=>{
+    const rootD=.016/(.44+Math.sqrt(.44*.44+.064));
+    slider.value=1000*(1-rootD/.05);
+    update();
+  };
+  update();
+  document.getElementById("probe").hidden=false;
+})();
+</script>
 </body>
 </html>

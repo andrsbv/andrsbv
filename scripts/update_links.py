@@ -2,6 +2,7 @@
 """Refresh portfolio URLs after rebuilding the local demos or preview figures."""
 
 import argparse
+import base64
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -22,6 +23,10 @@ def main():
     page = ROOT / "index.html"
     original = page.read_text(encoding="utf-8")
     current = LINKS.sub(stamp, original)
+    script, = re.findall(r"<script>(.*?)</script>", current, flags=re.S)
+    digest = base64.b64encode(sha256(script.encode()).digest()).decode()
+    current, n = re.subn(r"script-src 'sha256-[^']+'", f"script-src 'sha256-{digest}'", current)
+    assert n == 1
     if parser.parse_args().check:
         if current != original:
             raise SystemExit("Run python scripts/update_links.py after rebuilding the demos.")
