@@ -12,13 +12,13 @@ Two quantum channels have **28% mean error** and the same Bell fidelity. Their i
 
 [![Two channels with the same mean and margins of −0.008 and +0.019. Open the atlas.](assets/six-state.svg)](https://andrsbv.github.io/six-state-boundary/?seed=8)
 
-**What would we miss by discarding six measurements?** I reanalyzed two published photon tomography tables. In Toronto the three matched settings give a positive margin, yet **all five readable controls conflict** with the model. In Waterloo one flag disappears when the error budget covers both tables. [Inspect the four counts behind that flag](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=waterloo&pair=YZ) and switch from 9 comparisons to 18.
+**When do the measurements stop supporting a conclusion?** I built two physical states whose three matched tables are identical. [Start at step 3,921](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&h=3921&k=1.05095). Press the right arrow on the slider once. A single step in XY closes the last range of detector assumptions that supported a positive sign.
 
-[Three-page technical note](https://andrsbv.github.io/six-state-boundary/basis-checks.pdf) · [Methods and data](https://github.com/andrsbv/six-state-boundary/blob/main/docs/crossbasis.md) · [Análisis en español](https://andrsbv.github.io/six-state-boundary/crossbasis.html?lang=es) · [Audit a CSV](https://andrsbv.github.io/six-state-boundary/coincidences.html)
+[Check your own CSV offline](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local) · [Derivation and matrix checks](https://github.com/andrsbv/six-state-boundary/blob/main/docs/hidden-xy.md) · [Demo en español](https://andrsbv.github.io/six-state-boundary/crossbasis.html?lang=es&source=xy)
 
-**Simulation.** Across 32 channels away from the boundary, a projected interval cut mean measurement cost by **6.46%** against Clopper–Pearson, short of the 10% target. One channel cost **36.44% more**. These results concern a model of asymptotic key distillation. They cannot certify a finite key.
+**Published data.** I compared two photon tomography tables. All five readable controls in Toronto conflict with the model at the planned setting. Waterloo’s single flag disappears under a wider comparison adjustment. [Read the three-page note](https://andrsbv.github.io/six-state-boundary/basis-checks.pdf) or [inspect the counts](https://andrsbv.github.io/six-state-boundary/crossbasis.html). The analysis concerns an asymptotic model and cannot certify a finite key.
 
-[Paired simulation](https://andrsbv.github.io/six-state-boundary/?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary)
+[Simulation results](https://andrsbv.github.io/six-state-boundary/?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary)
 
 ### [Bitcoin Key-Reveal Lab](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html)
 

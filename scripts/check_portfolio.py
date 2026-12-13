@@ -47,6 +47,10 @@ def exercise(browser, width):
 
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()
+    expect(page.locator("#xyPair")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&h=3921&k=1.05095")
+    expect(page.locator("#ownCounts")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local")
     expect(page.locator("#otherBases")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto")
     expect(page.locator("#note")).to_have_attribute(
