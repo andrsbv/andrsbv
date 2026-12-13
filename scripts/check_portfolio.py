@@ -47,6 +47,8 @@ def exercise(browser, width):
 
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()
+    expect(page.locator("#optical")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/coincidences.html")
     expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
     page.press("#slide", "Home")
     expect(page.locator("#pinValue")).to_have_text("D = +0.01900")

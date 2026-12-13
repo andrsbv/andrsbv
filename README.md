@@ -12,9 +12,11 @@ Two quantum channels have **28% mean error** and the same Bell fidelity. Their i
 
 [![Two channels with the same mean and margins of −0.008 and +0.019. Open the atlas.](assets/six-state.svg)](https://andrsbv.github.io/six-state-boundary/?seed=8)
 
-I tested whether estimating the margin directly could reduce the number of measurements. Across 32 simulated off-boundary channels, the projected interval saved **6.46%** on average against a Clopper–Pearson baseline. One channel cost **36.44% more**. The experiment missed its 10% target. The model concerns asymptotic rates and cannot certify a finite key.
+**Published photon counts.** In [Lavoie et al., Table III](https://arxiv.org/pdf/1005.1258v2#page=9), two Z outcomes contribute **1,736** and **2,274** events. Pool them and you lose a check on the detector model. My [reanalysis of 38,708 coincidences](https://andrsbv.github.io/six-state-boundary/coincidences.html) shows where two interval methods disagree. You can load a CSV locally and verify the report with Python.
 
-[Test calibration sensitivity](https://andrsbv.github.io/six-state-boundary/?seed=8#sensitivity) · [Explore the counterexample](https://andrsbv.github.io/six-state-boundary/?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary) · [Proof and paired runs](https://github.com/andrsbv/six-state-boundary/blob/main/docs/projection.md) · [Demo en español](https://andrsbv.github.io/six-state-boundary/?lang=es&seed=8)
+**Simulation.** Across 32 channels away from the boundary, a projected interval cut mean measurement cost by **6.46%** against Clopper–Pearson, short of the 10% target. One channel cost **36.44% more**. These results concern a model of asymptotic key distillation. They cannot certify a finite key.
+
+[Methods and limits](https://github.com/andrsbv/six-state-boundary/blob/main/docs/coincidences.md) · [Paired simulation](https://andrsbv.github.io/six-state-boundary/?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary) · [Análisis en español](https://andrsbv.github.io/six-state-boundary/coincidences.html?lang=es)
 
 ### [Bitcoin Key-Reveal Lab](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html)
 
