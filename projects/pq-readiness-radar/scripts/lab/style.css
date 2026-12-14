@@ -1,4 +1,4 @@
-:root{--bg:#f8f3e9;--text:#241f18;--line:#c9beaa;--muted:#615a4f;--action:#913315;--orange:#b33c0f;--teal:#00695b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root{--bg:#f6f4ed;--text:#241f18;--line:#c9beaa;--muted:#615a4f;--action:#913315;--orange:#b33c0f;--teal:#00695b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 .wrap{width:min(1192px,92%);margin:auto}
@@ -40,8 +40,8 @@ textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;bord
 .modes button{border:0;border-right:1px solid var(--text);border-radius:0;padding:9px 13px}
 .modes button:last-child{border-right:0}
 .modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.work{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(356px,1fr);border:1px solid #9f9078;background:#fffcf6}
-.plot{background:#eee5d3;padding:18px 23px}
+.work{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(356px,1fr);border:1px solid #aaa696;background:#fffefa}
+.plot{background:#182229;padding:18px 23px}
 .count,.pager,#rowNumber{font:13px/1.5 var(--mono)}
 .plotHead{min-height:29px;border-bottom:1px solid #afa48e;padding-bottom:10px}
 .axis{display:flex;justify-content:space-between;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#685f51;margin:16px 0 0}
@@ -53,7 +53,7 @@ textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;bord
 .legend .derived{border-top-style:dashed}
 .old,.map button.linked{color:#544789}
 .guide{color:var(--muted);font-size:13px;margin-top:12px;max-width:63ch}
-.map{height:336px;position:relative;margin:6px 0 16px;background:radial-gradient(circle at 1px 1px,#c1b69f 1px,transparent 1px) 0 0/14px 14px}
+.map{height:336px;position:relative;margin:6px 0 16px;background:linear-gradient(#2b363c 1px,transparent 1px),linear-gradient(90deg,#2b363c 1px,transparent 1px);background-size:24px 24px}
 .map svg{width:100%;height:100%;display:block;pointer-events:none}
 .wire{fill:none;stroke:#00695b;stroke-width:3;vector-effect:non-scaling-stroke}
 .wire.alt{stroke:#b73509;stroke-dasharray:6 3}
@@ -177,7 +177,7 @@ tbody button{padding:4px 0}
 body{background:white}
 }
 
-.serialized{border:1px solid #9f9078;border-top:0;padding:16px 22px;background:#fffcf6;break-inside:avoid}
+.serialized{border:1px solid #aaa696;border-top:0;padding:16px 22px;background:#fffefa;break-inside:avoid}
 .serialized .plotHead{border:0;gap:6px;flex-wrap:wrap}
 #byteMeta,#segments small{font:12px/1.45 var(--mono);color:var(--muted)}
 #segments{display:flex;gap:7px;flex-wrap:wrap}
@@ -186,7 +186,7 @@ body{background:white}
 #segments small{display:block;font-size:11px;margin-bottom:7px}
 #segments code{display:block;max-width:72ch;font:14px/1.6 var(--mono);overflow-wrap:anywhere}
 .digestBytes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-.digestBytes button{min-height:31px;font:14px/1 var(--mono);padding:4px 0;border:none;background:#fffcf6}
+.digestBytes button{min-height:31px;font:14px/1 var(--mono);padding:4px 0;border:none;background:#fffefa}
 .digestBytes button[aria-pressed=true]{background:var(--text);color:white}
 .digestBytes button:hover{box-shadow:inset 0 -3px var(--orange)}
 #fieldNote{font-size:13px;color:var(--muted);margin:10px 0 0}
@@ -194,4 +194,42 @@ body{background:white}
  .serialized{padding:14px 10px;margin-inline:-4px}
  .digestBytes{grid-template-columns:repeat(5,minmax(0,1fr))}
  .digestBytes button{min-height:35px}
+}
+
+/* A wiring view on the left, a byte register and the serialized script on paper. */
+header{border-top:5px solid #dd5c0c}
+.heading{margin:20px 0}
+.heading h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em}
+.plot{color:#fffcf4}
+.plot .axis,.plot .legend,.plot .guide{color:#d2dce1}
+.plot .plotHead{border-color:#45535e}
+.plot .direct{color:#81e6d4}
+.plot .derived{color:#ffab5e}
+.plot .old{color:#cac2ff}
+.wire{stroke:#81e6d4}
+.wire.alt{stroke:#ffab5e}
+.wire.existing{stroke:#cac2ff}
+.plot .map button,.plot .port{border-radius:0;background:#182229;color:#e5ecee;border-color:#778690}
+.plot .map button.exact,.plot .port.direct{border-color:#81e6d4;color:#81e6d4}
+.plot .map button.alt,.plot .port.derived{border-color:#ffab5e;color:#ffab5e}
+.plot .map button.linked{border-color:#cac2ff;color:#cac2ff}
+.plot .map button[aria-pressed=true]{color:#171e21;background:#ffcb78;outline:1px solid #ffcb78;border-color:#ffcb78}
+.plot .port.muted{color:#9aabb5}
+.plot .port:not(.muted)::after{background:#182229}
+.pager button:hover{color:var(--text)}
+.modes button[aria-pressed=true]{color:#171e21;background:#ffcb78;box-shadow:inset 0 -3px #181e22}
+.bytes{background:#f5f2e9;padding:10px}
+.bitLine{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr)) 38px;gap:2px;align-items:center;font:12px var(--mono);margin-top:2px}
+.bitLine span:last-child{text-align:right;font-size:11px}
+.bitLine span:not(:first-child,:last-child){text-align:center;padding:4px 0;background:white}
+.bitLine .different:not(:first-child,:last-child){color:white;background:#a03706;font-weight:bold;text-decoration:underline;text-underline-offset:2px}
+#diagnosis .hint{line-height:1.42}
+#segments .hashField{background:#ffeac3;border-color:#be4f05}
+.serialized{border-bottom:2px dashed #c7beac}
+.serialized h2,.resultsTop strong{font:600 16px var(--mono)}
+@media(max-width:480px){
+ .bytes{padding:7px}
+ .bitLine{grid-template-columns:40px repeat(8,minmax(0,1fr)) 34px;font-size:11px}
+ .bitLine span:last-child{font-size:10px}
+ #diagnosis h3{font-size:20px}
 }

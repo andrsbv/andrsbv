@@ -10,6 +10,8 @@ Python 3.11+ · Zero runtime dependencies · MIT · Experimental release: **0.3.
 
 [**Try the Key-Reveal Lab →**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html) · [Exposure inventory](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/bitcoin-demo.html) · [Source-code demo](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/demo-report.html) · [Español](docs/README.es.md)
 
+[**Inspect the bytes of output 03**](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html). Select a byte in the script. The eight positions underneath the hash tracks show which bits differ for the selected encodings. Only a complete 20-byte match counts. The example is synthetic and runs offline.
+
 ## Try the sample
 
 Open the lab and select **output 03**. Its hash misses the supplied bytes but matches the other encoding of the same point. Select a byte in **Inside the output script** to trace its position in the output. Move the byte slider to compare the 20 positions of each HASH160 digest. Toggle the three modes to see **0 → 2 → 3 new links** in the seven-record example.

@@ -177,9 +177,36 @@
     slider.type='range';slider.id='offset';slider.min=1;slider.max=20;slider.value=offset;
     caption.htmlFor='offset';
     const out=elem('output');out.id='byteReadout';out.setAttribute('for','offset');
+    const bits=elem('div',undefined,'bits');
+    bits.id='bits';
+    const binary = hex => parseInt(hex,16).toString(2).padStart(8,'0');
+    function inspectBits(start) {
+      bits.replaceChildren();
+      const goal=binary(row.target.slice(start,start+2));
+      for (const [label,hash] of candidates) {
+        const digits=binary(hash.slice(start,start+2));
+        const line=elem('div',undefined,'bitLine');
+        let differences=0;
+        line.append(elem('span',label));
+        for(let j=0;j<8;j++){
+          const diff=digits[j]!==goal[j];
+          if(diff) differences++;
+          const bit=elem('span',digits[j],diff?'different':'');
+          bit.title='Bit '+(7-j)+(diff?' differs':' matches');
+          bit.setAttribute('aria-hidden','true');
+          line.append(bit);
+        }
+        const note=label==='Output'?'Base':differences+' / 8';
+        line.append(elem('span',note));
+        line.setAttribute('role','img');
+        line.setAttribute('aria-label',label+' '+digits+', '+differences+' different bits');
+        bits.append(line);
+      }
+    }
     function reveal(){
       const i=Number(slider.value), start=2*i-2;
       offset=i;
+      inspectBits(start);
       const value=number(i)+' / 20';
       const slots=$('segments').querySelectorAll('button');
       slots.forEach((item,index)=>{
@@ -206,7 +233,9 @@
       reveal();
       slider.focus({preventScroll:true});
     };
-    group.append(caption,tracks,slider,out,elem('p','Bar height is the byte value. Color marks equal bytes. A hash match requires all 20.','hint'));
+    group.append(caption,tracks,slider,out,bits,elem('p',candidates.length>1 ?
+      'Bits run from 7 to 0. Marked bits differ from this output byte. A match requires all 20 bytes.' :
+      'Bits run from 7 to 0. Choose an encoding to compare its hash.','hint'));
     reveal();
     return group;
   }

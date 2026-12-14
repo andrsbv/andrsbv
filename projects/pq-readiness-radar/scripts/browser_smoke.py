@@ -29,6 +29,17 @@ def lab(browser,width):
     assert page.locator('.tracks .other .equal').count()==20
     page.locator('#offset').press('End')
     assert '20 / 20' in page.locator('.byteLabel').inner_text()
+    assert page.locator('.bitLine').count()==3
+    assert page.locator('.bitLine').last.locator('.different').count()==0
+    for i in range(20):
+        page.locator('#segments button').nth(i).click()
+        rows=page.locator('.bitLine').evaluate_all('''els => els.map(el => [
+          Array.from(el.children).slice(1,9).map(b=>b.textContent).join(''),
+          el.querySelectorAll('.different').length])''')
+        assert int(rows[0][0],2)==int(page.locator('#segments button').nth(i).text_content(),16)
+        for bits,changed in rows:
+            assert changed==sum(a!=b for a,b in zip(bits,rows[0][0]))
+        assert rows[2][1]==0
     assert page.locator('#segments button').count()==20
     assert 'Script offset 22 ' in page.locator('#fieldNote').inner_text()
     page.locator('#segments button').first.click()
@@ -46,6 +57,7 @@ def lab(browser,width):
     assert page.locator('#diagram path:not(.existing)').count()==3
     page.click('button[data-mode=none]')
     assert page.locator('#diagram path').count()==1
+    assert page.locator('#bits .bitLine').count()==1
     assert page.locator('#count').inner_text().startswith('0 new')
     page.click('button[data-mode=exact]')
     assert page.locator('#count').inner_text().startswith('2 new')
