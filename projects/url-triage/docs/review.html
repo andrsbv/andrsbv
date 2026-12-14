@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-MK8SFg0ex97jj/QBqVRHCEgYJqXksZWdn8kmxuJA19A='; base-uri 'none'; form-action 'none'">
+<title>URL Triage · Offline review</title><style>
+:root{--ink:#202529;--line:#cdcfc7;--paper:#faf9f5;--signal:#a32213;--quiet:#535d61;--mono:Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);width:min(92%,1060px);margin:0 auto;font:16px/1.52 Arial,sans-serif}
+header,nav,summary,.legend,footer{display:flex;gap:10px 20px;align-items:center;flex-wrap:wrap}
+header{justify-content:space-between;border-top:8px solid var(--ink);padding:25px 0 19px}
+h1{font:700 clamp(36px,6vw,68px)/1 Arial,sans-serif;letter-spacing:-.07em;margin:0}
+header span,output,dt,footer,small{font:13px/1.4 var(--mono)}
+header span{border:2px solid var(--ink);padding:4px 10px;transform:rotate(-2deg)}
+p{margin:0;color:var(--quiet);max-width:72ch}
+nav{padding:18px 0;margin-top:14px;border-top:1px solid var(--ink)}
+button,select{cursor:pointer;font:600 14px Arial,sans-serif;color:var(--ink);padding:9px 12px;background:white;border:1px solid var(--line)}
+button[aria-pressed=true]{background:var(--ink);color:white}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #a63719;outline-offset:-3px}
+nav output{margin-left:auto}
+nav div{display:flex;flex-wrap:wrap}
+nav button+button{border-left:none}
+label{font-size:14px}select{max-width:100%}
+summary{display:grid;grid-template-columns:38px minmax(0,1fr) 180px 55px 16px;cursor:pointer;padding:17px 10px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";text-align:right;font:22px var(--mono)}
+details[open] summary:after{content:"−"}
+details{border-top:1px solid var(--line)}
+details[open]{background:white;border-top:2px solid var(--ink)}
+summary:hover{background:#f1f0e8}
+h2{font-size:18px}
+code{font:15px/1.4 var(--mono);overflow-wrap:anywhere;direction:ltr;unicode-bidi:isolate}
+strong{text-align:right;font:600 20px var(--mono)}
+small{color:var(--quiet);display:block}
+[data-state=needs_review] strong,[data-state=invalid] strong{color:var(--signal)}
+.bar{display:flex;gap:1px;background:#e8e8e1;height:12px;overflow:hidden}
+.bar i{background:#566b79;flex-shrink:0}
+[data-state=needs_review] .bar i{background:var(--signal)}
+.inside{padding:0 32px 20px 68px}
+dl{margin:0}
+dl div{display:grid;grid-template-columns:225px minmax(0,1fr);border-top:1px dotted #abaeaf;gap:12px;padding:9px 0}
+dt,dd{margin:0;overflow-wrap:anywhere}
+dt b{display:inline-block;min-width:34px}
+dd,.inside p{font-size:14px}
+footer{padding:24px 0;border-top:2px solid var(--ink);color:var(--quiet)}
+#empty{padding:18px 0}
+[hidden]{display:none!important}
+@media(max-width:760px){
+ header{padding-top:15px}nav{gap:9px}
+ nav button,select{font-size:13px;padding:9px}
+ nav output{margin-left:0}
+ summary{grid-template-columns:minmax(0,1fr) 44px 16px;gap:4px;padding:14px 7px}
+ summary>small{grid-column:1/-1}
+ .bar{grid-row:3;grid-column:1/-1;height:7px;margin-top:6px}
+ code{font-size:13px}
+ .inside{padding:0 9px 15px}
+ dl div{display:block}dd{padding-top:4px}
+}
+@media print{nav{display:none}body{background:white}details{break-inside:avoid}}
+</style></head>
+<body><header><h1>URL Triage</h1><span>OFFLINE COPY</span></header>
+<main><p>Open a row to see how each indicator contributes to the score. Addresses are defanged.
+Scores are capped at 100. A zero score cannot establish safety.</p>
+<nav hidden aria-label="Filter records"><div>
+<button data-filter="all">All</button><button data-filter="needs_review">Review ≥ 25</button>
+<button data-filter="invalid">Invalid</button></div>
+<label>Indicator <select><option value="">Any</option><option value="embedded_credentials">embedded credentials</option><option value="embedded_url">embedded url</option><option value="executable_path">executable path</option><option value="internationalized_host">internationalized host</option><option value="ip_literal">ip literal</option><option value="non_global_address">non global address</option><option value="nondefault_port">nondefault port</option><option value="unencrypted_http">unencrypted http</option></select></label><output aria-live="polite"></output></nav>
+<p id="empty" hidden>No records match both filters.</p>
+<details data-codes="" data-state="no_obvious_indicators">
+<summary><small>01</small>
+<div><code>hxxps://example[.]com/</code><small>no obvious indicators</small></div>
+<span class="bar" aria-hidden="true"></span><strong>0</strong></summary>
+<div class="inside"><p>No listed indicators. Content and behavior remain unknown.</p></div></details>
+<details data-codes="unencrypted_http embedded_credentials ip_literal non_global_address nondefault_port executable_path" data-state="needs_review" open>
+<summary><small>02</small>
+<div><code>hxxp://[credentials-redacted]@192[.]0[.]2[.]1:8080/[path-redacted]</code><small>needs review</small></div>
+<span class="bar" aria-hidden="true"><i style="width:10%"></i><i style="width:25%"></i><i style="width:15%"></i><i style="width:5%"></i><i style="width:15%"></i></span><strong>70</strong></summary>
+<div class="inside"><dl><div><dt><b>+10</b>unencrypted http</dt><dd>HTTP does not provide TLS transport encryption. This alone does not imply phishing.</dd></div><div><dt><b>+25</b>embedded credentials</dt><dd>Text before the final @ is user information, not the destination host.</dd></div><div><dt><b>+15</b>ip literal</dt><dd>The destination is an IP address rather than a DNS name; legitimate services also use IPs.</dd></div><div><dt><b>+0</b>non global address</dt><dd>The literal address is not globally reachable according to this Python version&#x27;s ipaddress classification; no DNS resolution was performed.</dd></div><div><dt><b>+5</b>nondefault port</dt><dd>The port differs from the default for this scheme; this can be legitimate.</dd></div><div><dt><b>+15</b>executable path</dt><dd>The path ends in .exe, which may represent executable content. Content was not fetched.</dd></div></dl></div></details>
+<details data-codes="internationalized_host" data-state="no_obvious_indicators">
+<summary><small>03</small>
+<div><code>hxxps://xn--bcher-kva[.]example/</code><small>no obvious indicators</small></div>
+<span class="bar" aria-hidden="true"></span><strong>0</strong></summary>
+<div class="inside"><dl><div><dt><b>+0</b>internationalized host</dt><dd>Internationalized domains are valid. Compare the ASCII hostname with the intended destination.</dd></div></dl></div></details>
+<details data-codes="embedded_url" data-state="indicators_present">
+<summary><small>04</small>
+<div><code>hxxps://example[.]com/?[query-redacted]</code><small>indicators present</small></div>
+<span class="bar" aria-hidden="true"><i style="width:5%"></i></span><strong>5</strong></summary>
+<div class="inside"><dl><div><dt><b>+5</b>embedded url</dt><dd>The query contains another HTTP(S) URL. Redirect behavior has not been verified.</dd></div></dl></div></details></main><footer>URL Triage 0.1.0 · No lookups or active links. Hostnames can still be sensitive.</footer>
+<script>
+const filters = document.querySelectorAll('button[data-filter]');
+const entries = [...document.querySelectorAll('details')];
+const indicator = document.querySelector('select');
+let filter = 'all';
+function redraw(){
+  let count = 0;
+  for(const row of entries){
+    const state = filter === 'all' || row.dataset.state === filter;
+    const code = !indicator.value || row.dataset.codes.split(' ').includes(indicator.value);
+    row.hidden = !state || !code;
+    if(!row.hidden) count++;
+  }
+  for(const button of filters) button.setAttribute('aria-pressed', String(button.dataset.filter === filter));
+  document.querySelector('output').textContent = count+' of '+entries.length+' shown';
+  document.getElementById('empty').hidden = count !== 0;
+}
+filters.forEach(button => button.onclick=()=>{filter=button.dataset.filter;redraw()});
+indicator.onchange=redraw;
+document.querySelector('nav').hidden=false;
+redraw();
+</script></body></html>

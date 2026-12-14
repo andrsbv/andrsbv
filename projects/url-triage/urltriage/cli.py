@@ -29,7 +29,10 @@ def _lines(stream: TextIO) -> Iterator[str]:
 
 
 def _render(reports: list[Report], output_format: str) -> None:
-    if output_format == "json":
+    if output_format == "html":
+        from .html_report import render
+        print(render(reports))
+    elif output_format == "json":
         json.dump({"schema_version": 1, "reports": [r.to_dict() for r in reports]}, sys.stdout,
                   ensure_ascii=True, indent=2)
         print()
@@ -57,7 +60,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Inspect URLs offline; never visits links. Scores are not safety verdicts.")
     parser.add_argument("urls", nargs="*", help="HTTP(S) URLs (quote them in your shell)")
     parser.add_argument("--file", metavar="PATH", help="UTF-8 file, one URL per line; use - for stdin")
-    parser.add_argument("--format", choices=("text", "json", "csv"), default="text")
+    parser.add_argument("--format", choices=("text", "json", "csv", "html"), default="text")
     parser.add_argument("--fail-on", choices=("review",), help="Exit 1 if any valid URL has a score of at least 25")
     parser.add_argument("--version", action="version", version=f"url-triage {__version__}")
     args = parser.parse_args(argv)

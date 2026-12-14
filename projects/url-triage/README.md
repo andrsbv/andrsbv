@@ -6,12 +6,15 @@ Offline URL analysis for defenders, students and developers. The CLI and Python 
 
 Python 3.11+ · MIT · Early release: 0.1.0
 
+[**Open the offline review**](https://andrsbv.github.io/andrsbv/projects/url-triage/docs/review.html) · Expand the second record to see what contributes to 70 points. Filter by indicator or priority. The report contains defanged text and no active links. It retains hostnames, so review it before sharing.
+
 ## Quick start
 
 ```bash
 python -m urltriage 'hxxp://trusted.example@192.0.2.1:8080/update.exe'
 python -m urltriage --file examples/urls.txt --format json
 python -m urltriage --file examples/urls.txt --format csv
+python -m urltriage --file examples/urls.txt --format html > review.html
 ```
 
 Run these commands from this project directory. Optionally install with `python -m pip install .` in a virtual environment to get the `url-triage` command. Installation may fetch build tooling; analysis itself never uses the network.

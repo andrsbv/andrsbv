@@ -78,6 +78,27 @@ class CLITests(unittest.TestCase):
             self.assertEqual(code, 2)
             self.assertEqual(output, "")
 
+    def test_html_redaction_and_exit_codes(self):
+        value = "https://name:private123@example.org/secret-path?token=private456"
+        args = [value, "--format", "html", "--fail-on", "review"]
+        code, text, _ = self.run_cli(args)
+        self.assertEqual(code, 1)
+        self.assertIn("example[.]org", text)
+        self.assertIn("credentials-redacted", text)
+        self.assertIn("Content-Security-Policy", text)
+        for fragment in ("private123", "secret-path", "private456", "<a ", "href=", "src="):
+            self.assertNotIn(fragment, text)
+        code, report, _ = self.run_cli(["invalid", *args])
+        self.assertEqual(code, 2)
+        self.assertIn("N/A", report)
+
+    def test_demo_matches_cli(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        code, text, _ = self.run_cli(["--file", str(root/"examples"/"urls.txt"), "--format", "html"])
+        self.assertEqual(code, 0)
+        self.assertEqual(text, (root/"docs"/"review.html").read_text(encoding="utf-8"))
+
     def test_version(self):
         code, output, _ = self.run_cli(["--version"])
         self.assertEqual(code, 0)
