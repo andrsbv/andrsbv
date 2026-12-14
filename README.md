@@ -12,7 +12,7 @@ Two quantum channels have **28% mean error** and the same Bell fidelity. Their i
 
 [![Two channels with the same mean and margins of −0.008 and +0.019. Open the atlas.](assets/six-state.svg)](https://andrsbv.github.io/six-state-boundary/?seed=8)
 
-Pin a channel, choose a second and compare their margins. In the [pulse study](https://andrsbv.github.io/six-state-boundary/pulse.html), a rotation error and an axis error have the same average gate fidelity but lead to different guarantees. These are model calculations. They cannot certify a finite secret key.
+[Compare A and B](https://andrsbv.github.io/six-state-boundary/?pin=0.23,0.28,0.33&seed=8) and swap them to reverse the sign of the difference. In the [pulse study](https://andrsbv.github.io/six-state-boundary/pulse.html), a rotation error and an axis error have the same average gate fidelity but lead to different guarantees. These are model calculations. They cannot certify a finite secret key.
 
 [Check a CSV](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local) · [Inspect published data](https://andrsbv.github.io/six-state-boundary/basis-checks.pdf) · [Simulation](https://andrsbv.github.io/six-state-boundary/?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary) · [Demo en español](https://andrsbv.github.io/six-state-boundary/?lang=es&seed=8)
 
@@ -43,7 +43,7 @@ I wrote a Linux HTTP server in C++20 to study slow clients, bounded queues and l
 ## Background
 
 B.S. Computer Science, ESPOL · Expected May 2028  
-CompTIA Security+ · Cisco CCNA: Introduction to Networks · Spanish and English
+Cisco CCNA: Introduction to Networks · CompTIA Security+ studies · Spanish and English
 
 I welcome small reproducible examples that break an assumption in these tools. [Open an issue](https://github.com/andrsbv/andrsbv/issues) with synthetic data and the result you expected.
 
