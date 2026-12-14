@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title">
 <title id="title">The 65-byte encoding and output 03 have the same 20-byte hash. Bars show byte values.</title>
-<rect width="800" height="360" fill="#f1e8d4"/>
+<rect width="800" height="360" fill="#fff4d9"/>
 <g font-family="monospace" font-size="20">
 <path d="M0 75H800M0 248H800" stroke="#bbac90"/>
 <text x="32" y="47" fill="#251e13" font-weight="bold">HASH160</text>

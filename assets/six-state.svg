@@ -4,14 +4,14 @@
 <desc id="desc">A and B share 28% mean error. D changes from −0.008 to +0.019 moving from A to B, across the hatched triangle.</desc>
 <defs>
   <pattern id="grid" patternUnits="userSpaceOnUse" width="54" height="93.53">
-    <path d="M0 0H54L0 93.53M0 0L54 93.53H0M0 46.765H54" fill="none" stroke="#7cc6b5" stroke-width="1" opacity=".45"/>
+    <path d="M0 0H54L0 93.53M0 0L54 93.53H0M0 46.765H54" fill="none" stroke="#cbdefc" stroke-width="1" opacity=".45"/>
   </pattern>
   <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
     <rect width="7" height="7" fill="#8b482e"/><path d="M0 0V7" stroke="#ffbc74" stroke-width="2"/>
   </pattern>
 </defs>
-<path fill="#0a2728" d="M0 0H800V360H0z"/>
-<path fill="#125354" d="M0 0H446V360H0z"/>
+<path fill="#101e36" d="M0 0H800V360H0z"/>
+<path fill="#244a92" d="M0 0H446V360H0z"/>
 <path d="M239 72L332.5 234H145.5Z" fill="url(#h)" stroke="#ffc985" stroke-width="2.5"/>
 <path fill="url(#grid)" d="M0 0H446V360H0z"/>
 <g fill="none" stroke="#f7f5e1">
@@ -25,9 +25,9 @@
   <text x="19" y="337">X ↙</text><text x="385" y="337">Z ↘</text>
   <text x="23" y="38">Y ↑</text>
   <g font-size="29" font-weight="bold"><text x="230" y="156">A</text><text x="46" y="156">B</text></g>
-  <text x="484" y="53" fill="#a4d2c8" letter-spacing="2">MEAN ERROR</text>
+  <text x="484" y="53" fill="#c0d6f6" letter-spacing="2">MEAN ERROR</text>
   <text x="478" y="138" font-size="89" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="-4">28%</text>
-  <path d="M484 168H760M484 245H760" stroke="#547976"/>
+  <path d="M484 168H760M484 245H760" stroke="#4b6287"/>
   <text x="484" y="203">A  28 / 28 / 28</text><text x="484" y="231" fill="#ffba85">D   −0.008</text>
   <text x="484" y="282">B  23 / 28 / 33</text><text x="484" y="311" fill="#82e6c1">D   +0.019</text>
 </g>

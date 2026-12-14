@@ -1,18 +1,18 @@
 
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title">
 <title id="title">From a pull request to its renderer. Only the last file changes.</title>
-<rect width="800" height="360" fill="#f3f1f7"/>
-<rect width="259" height="360" fill="#251c32"/>
-<g font-family="monospace" font-size="20" fill="#eedfff">
-  <path d="M40 49V290" stroke="#9c88af" stroke-width="2"/>
-  <path d="M0 257H259V325H0Z" fill="#49365e"/>
-  <path d="M0 257H5V325H0Z" fill="#cda0ff"/>
-  <g fill="#251c32" stroke="#d6b4f5" stroke-width="3">
-    <circle cx="40" cy="49" r="8"/><circle cx="40" cy="129" r="8"/><circle cx="40" cy="210" r="8"/><circle cx="40" cy="290" r="8" fill="#d6b4f5"/>
+<rect width="800" height="360" fill="#f0f2f1"/>
+<rect width="259" height="360" fill="#16222a"/>
+<g font-family="monospace" font-size="20" fill="#e7fef9">
+  <path d="M40 49V290" stroke="#649585" stroke-width="2"/>
+  <path d="M0 257H259V325H0Z" fill="#255358"/>
+  <path d="M0 257H5V325H0Z" fill="#9af2cd"/>
+  <g fill="#16222a" stroke="#a9dbcc" stroke-width="3">
+    <circle cx="40" cy="49" r="8"/><circle cx="40" cy="129" r="8"/><circle cx="40" cy="210" r="8"/><circle cx="40" cy="290" r="8" fill="#a9dbcc"/>
   </g>
   <text x="67" y="56">PR title</text><text x="67" y="136">review.yml</text>
   <text x="67" y="217">relay</text><text x="67" y="297" fill="white">render</text>
-  <text x="295" y="58" fill="#614573">action.yml</text><text x="744" y="58" text-anchor="end" fill="#614573">L11</text>
+  <text x="295" y="58" fill="#255358">action.yml</text><text x="744" y="58" text-anchor="end" fill="#255358">L11</text>
   <path d="M259 86H800" stroke="#cac2d3"/>
   <path d="M259 148H800V188H259Z" fill="#ffdce2"/><path d="M259 188H800V308H259Z" fill="#d3f5e2"/>
   <text x="337" y="135" fill="#3e445c">shell: bash</text>

@@ -24,10 +24,11 @@ def exercise(browser, width):
 
     def open_demo(name):
         page.goto(HOME)
+        page.locator('.index a[href="#six"]').click()
         expect(page.locator("article img")).to_have_count(4)
         expect(page.locator("#six .try")).to_have_attribute(
             "href", "https://andrsbv.github.io/six-state-boundary/?seed=8")
-        for selector in ['#six', '#bitcoin', '#actions', '#boundary', '#about']:
+        for selector in ['#six', '#bitcoin', '#actions', '#boundary', '#triage', '#about']:
             assert page.locator(selector).count() == 1
         for link in page.locator('a[href]').all():
             href = link.get_attribute('href')
@@ -41,6 +42,10 @@ def exercise(browser, width):
                 assert asset.is_file(), url
                 assert parts.query == "v=" + sha256(asset.read_bytes()).hexdigest()[:10], url
         assert page.evaluate("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)")
+        fits()
+        page.locator(f'.index a[href="#{name}"]').click()
+        expect(page.locator("article:visible")).to_have_count(1)
+        expect(page.locator("#" + name)).to_be_visible()
         fits()
         page.locator("#" + name + " .try").click()
         page.wait_for_load_state()
@@ -73,6 +78,35 @@ def exercise(browser, width):
     expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
     fits()
 
+    page.press('.index a[href="#six"]', "ArrowDown")
+    expect(page.locator("#bitcoin")).to_be_visible()
+    expect(page.locator('.index a[aria-current]')).to_have_attribute("href", "#bitcoin")
+    page.press('.index a[href="#bitcoin"]', "End")
+    expect(page.locator("#triage")).to_be_visible()
+    fits()
+    page.go_back()
+    expect(page.locator("#bitcoin")).to_be_visible()
+    page.reload()
+    expect(page.locator("#bitcoin")).to_be_visible()
+    page.click('.index a[href="#six"]')
+    page.click("#six summary")
+    expect(page.locator("#ownCounts")).to_be_visible()
+    fits()
+
+    open_demo("triage")
+    expect(page.locator("details[open] strong")).to_have_text("70")
+    assert not page.locator("a").count()
+    fits()
+    page.click("[data-filter=needs_review]")
+    expect(page.locator("details:visible")).to_have_count(1)
+    page.select_option("select", "embedded_url")
+    expect(page.locator("#empty")).to_be_visible()
+    page.click("[data-filter=all]")
+    expect(page.locator("details:visible")).to_have_count(1)
+    page.click("details:visible summary")
+    expect(page.locator(".inside:visible")).to_contain_text("Redirect behavior")
+    fits()
+
     open_demo("bitcoin")
     expect(page.locator("#count")).to_contain_text("3 new")
     expect(page.locator("#segments button")).to_have_count(20)
@@ -93,6 +127,7 @@ def exercise(browser, width):
     expect(page.locator("article")).to_have_count(1)
     fits()
     page.goto(HOME)
+    page.click('.index a[href="#actions"]')
     page.click('a[href^="demos/workflow-trust-auditor.html?"]')
     expect(page.locator("article")).to_have_count(7)
     expect(page.locator("#files button")).to_have_count(3)
