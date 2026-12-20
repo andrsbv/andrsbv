@@ -79,6 +79,8 @@ def exercise(browser, width):
     page.click("#boundaryPoint")
     expect(page.locator("#six .try")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
+    expect(page.locator("#marginalExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&lang=en#marginals")
     expect(page.locator("#precisionExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=1.69&tol=0.005#precision")
     expect(page.locator("#pinValue")).to_have_text("D = 0")
@@ -134,12 +136,29 @@ def exercise(browser, width):
     expect(page.locator("#four")).to_have_text("98.3%")
     expect(page.locator("#many")).to_have_text("5.9%")
     fits()
+    order_target = urlsplit(page.locator("#orderExample").get_attribute("href"))
+    assert order_target.fragment == "order" and parse_qs(order_target.query)["us"] == ["10000"]
     page.click("#boundary .try")
     expect(page.locator("#ms")).to_have_value("3.2")
     expect(page.locator("#live0")).to_have_text("98.3%")
     expect(page.locator("#live1")).to_have_text("5.9%")
     page.click("#readingLink")
     expect(page.locator("#ms")).to_have_value("3.2")
+
+    page.click("#orderReset")
+    expect(page.locator("#orderTime")).to_have_text("10 ms")
+    expect(page.locator("#orderStats")).to_contain_text("0.3340%")
+    with page.expect_download() as order_file:
+        page.click("#orderDownload")
+    orders = json.loads(Path(order_file.value.path()).read_text())
+    assert [row["first_start"] for row in orders] == [2, 157]
+    assert [row["longest"] for row in orders] == [1, 15]
+    share = orders[1]["reference"]
+    assert abs(int(share["at_least"]) / int(share["all"]) - .00334022316272) < 1e-13
+    page.press("#orderSlider", "Home")
+    expect(page.locator("#ms")).to_have_value("0")
+    expect(page.locator("#orderStats")).to_contain_text("100%")
+    fits()
 
     open_demo("triage")
     expect(page.locator("details[open] strong")).to_have_text("70")
@@ -279,6 +298,7 @@ def exercise(browser, width):
           "samples": {"schema": "boundary-latency-v1", "unit": "us", "order": "submission",
                       "values": [10000, 0, 10001]}})
     expect(a).to_contain_text("1 / 3")
+    expect(page.locator("#orderStats .orderRow").first).to_contain_text("1 / 3")
     expect(page.locator("#readingLink")).to_be_hidden()
     assert page.locator("#readingLink").get_attribute("href") is None
     page.click("#lane0 button")

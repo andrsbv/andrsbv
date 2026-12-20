@@ -14,6 +14,8 @@ Two quantum channels have the same **28% mean error** and the same Bell fidelity
 
 [Try the rounding experiment](https://andrsbv.github.io/six-state-boundary/?avg=28&shift=1.69&tol=0.005#precision). At a shift of 1.69 points the calculated margin is positive. Allow half a hundredth of a point in each control and both signs become possible. These bounds describe the model under rounding. They cannot certify a finite secret key.
 
+[Compare two published coincidence tables](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto#marginals). Fix one analyzer and change the other. Six Waterloo contrasts include equal odds. Four Toronto contrasts exclude them under the sampling model, with two more unavailable. The [analysis plan and counts](https://github.com/andrsbv/six-state-boundary/blob/main/docs/marginals.md) document the assumptions and missing data.
+
 [Compare A and B in the atlas](https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&seed=8) · [Pulse study](https://andrsbv.github.io/six-state-boundary/pulse.html) · [Check a CSV](https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local) · [Published data](https://andrsbv.github.io/six-state-boundary/basis-checks.pdf) · [Simulation](https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study) · [Source](https://github.com/andrsbv/six-state-boundary) · [Demo en español](https://andrsbv.github.io/six-state-boundary/?lang=es)
 
 ### [Bitcoin Key-Reveal Lab](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html?byte=3)
@@ -36,11 +38,17 @@ The offline analyzer follows local workflow and composite action calls, exports 
 
 I wrote a Linux HTTP server in C++20 to study slow clients, bounded queues and late worker completions. In two local runs, **3 of 1,000** requests exceeded 10 ms with four clients and **453 of 1,000** with 24. [At 3.2 ms](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=3200) the gap in completion rates was widest, at 98.3% versus 5.9%. To cap streaks at three misses, the recorded runs require [20.518 ms](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=20518#streaks).
 
+[Compare streak lengths](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=10000#order). At 10 ms, the 24-client run had a streak of 15 misses. Of all placements with the same number of misses, 0.3340% have a streak at least that long. The [Python module](https://github.com/andrsbv/boundary-http/blob/main/tools/streaks.py) works with any sequence of booleans.
+
 [Source and benchmarks](https://github.com/andrsbv/boundary-http) · [Reactor design](https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md) · [Measurement notes](https://github.com/andrsbv/boundary-http/blob/main/docs/verification.md#latency-explorer)
 
 ### [URL Triage](https://andrsbv.github.io/andrsbv/projects/url-triage/docs/review.html)
 
 Sort the offline report by score and highlight the host in each address. The six indicators in record 02 explain its 70 points. The score helps prioritize review and cannot establish safety. [Generate a report](projects/url-triage) without visiting the links.
+
+## Numerical reproducibility
+
+[Large-count regression for SciPy](https://github.com/andrsbv/six-state-boundary/tree/main/experiments/upstream). A sample odds ratio of 4 becomes negative when a signed 64-bit cross-product overflows. The reproducer, two tests and a proposed fix are available for review. This patch has not been submitted upstream.
 
 ## Background
 

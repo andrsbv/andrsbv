@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez studies computer science at ESPOL. Explore his work on six-state QKD, Bitcoin public keys, workflow review and Linux performance.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-9jYMu12jAvscw2i/QmMvRORw5+ZQVEV978snA7p/5uk='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-Yjzg1ZY4bhGhLS2NUVGK0rMkoMUb0T45kTauabXLQ4E='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -380,7 +380,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -422,9 +422,9 @@ details .actions{margin-top:10px}
           <g id="cursor"><path stroke="#415f6d" d="M0 5V175" stroke-width="1.8"/><circle id="dot4" r="5" fill="#142d39"/><rect id="dot24" x="-5" width="10" height="10" fill="#b31d42"/></g>
         </svg>
         <label class="track" id="deadlineLabel"><input type="range" id="deadline" min="0" max="25000" step="1" value="10000" aria-label="Request deadline"><output id="duration" for="deadline"></output></label>
-        <div class="runbuttons"><button id="largest" class="command">Find widest gap</button><a class="try" href="demos/boundary-latency.html?v=7367bfc271">Open both runs</a></div>
+        <div class="runbuttons"><button id="largest" class="command">Find widest gap</button><a class="try" href="demos/boundary-latency.html?v=70cdff3f08">Open both runs</a></div>
       </div>
-      <div class="actions"><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
+      <div class="actions"><a id="orderExample" href="https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=10000#order">Compare streak lengths</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
     </article>
     <article id="triage">
       <h2>URL Triage</h2>
@@ -690,6 +690,7 @@ details .actions{margin-top:10px}
     time(first);
   };
   time(10000);
+  el("orderExample").setAttribute("href",action("boundary").getAttribute("href")+"#order");
 
   const reasons=[
     "The original address uses HTTP. The report replaces http with hxxp to keep the address inert.",
