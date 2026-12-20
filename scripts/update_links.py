@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+import json
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -17,12 +18,32 @@ def stamp(match):
     return f'{attribute}="{filename}?v={version}"'
 
 
+def previews(page):
+    """Keep the two numerical previews tied to the bundled fixtures."""
+    viewer = (ROOT / "demos/boundary-latency.html").read_text(encoding="utf-8")
+    recordings = json.loads(re.search(r"^const recordings = (.+);$", viewer, re.M)[1])
+    assert [r["concurrency"] for r in recordings] == [4, 24]
+    samples = [sorted(r["samples"]["values"]) for r in recordings]
+    assert all(len(run) == 1000 and all(type(v) is int and v >= 0 for v in run) for run in samples)
+    inventory = ROOT / "projects/pq-readiness-radar/examples/key-reveal/inventory.json"
+    scripts = [entry["scriptPubKey"] for entry in json.loads(inventory.read_text(encoding="utf-8"))]
+    assert re.fullmatch(r"0014[a-f0-9]{40}", scripts[0])
+    assert re.fullmatch(r"76a914[a-f0-9]{40}88ac", scripts[2])
+    hashes = [re.findall("..", field) for field in (scripts[0][4:], scripts[2][6:-4])]
+    for name, data in (("samples", samples), ("hashes", hashes)):
+        value = json.dumps(data, separators=(",", ":"))
+        page, count = re.subn(r"^  const " + name + r"=.+;$", "  const " + name + "=" + value + ";",
+                              page, flags=re.M)
+        assert count == 1
+    return page
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     page = ROOT / "index.html"
     original = page.read_text(encoding="utf-8")
-    current = LINKS.sub(stamp, original)
+    current = previews(LINKS.sub(stamp, original))
     script, = re.findall(r"<script>(.*?)</script>", current, flags=re.S)
     digest = base64.b64encode(sha256(script.encode()).digest()).decode()
     current, n = re.subn(r"script-src 'sha256-[^']+'", f"script-src 'sha256-{digest}'", current)

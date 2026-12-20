@@ -25,9 +25,10 @@ def exercise(browser, width):
     def open_demo(name):
         page.goto(HOME)
         page.locator('.index a[href="#six"]').click()
-        expect(page.locator("article img")).to_have_count(4)
+        expect(page.locator("article .experiment")).to_have_count(5)
+        expect(page.locator("#probe .lens")).to_be_visible()
         expect(page.locator("#six .try")).to_have_attribute(
-            "href", "https://andrsbv.github.io/six-state-boundary/?seed=8")
+            "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=0")
         for selector in ['#six', '#bitcoin', '#actions', '#boundary', '#triage', '#about']:
             assert page.locator(selector).count() == 1
         for link in page.locator('a[href]').all():
@@ -40,8 +41,8 @@ def exercise(browser, width):
             if not parts.scheme and parts.path:
                 asset = Path(__file__).resolve().parents[1] / parts.path
                 assert asset.is_file(), url
-                assert parts.query == "v=" + sha256(asset.read_bytes()).hexdigest()[:10], url
-        assert page.evaluate("Array.from(document.images).every(img => img.complete && img.naturalWidth > 0)")
+                assert parse_qs(parts.query)["v"] == [sha256(asset.read_bytes()).hexdigest()[:10]], url
+        assert page.evaluate("document.fonts.check('700 30px Jost')")
         fits()
         page.locator(f'.index a[href="#{name}"]').click()
         expect(page.locator("article:visible")).to_have_count(1)
@@ -53,7 +54,7 @@ def exercise(browser, width):
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()
     expect(page.locator("#compareAB")).to_have_attribute(
-        "href", "https://andrsbv.github.io/six-state-boundary/?pin=0.23,0.28,0.33&seed=8")
+        "href", "https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&seed=8")
     expect(page.locator("#xyPair")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&h=3921&k=1.05095")
     expect(page.locator("#ownCounts")).to_have_attribute(
@@ -65,9 +66,21 @@ def exercise(browser, width):
     expect(page.locator("#optical")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/coincidences.html")
     expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
-    page.press("#slide", "Home")
+    page.press("#slide", "End")
+    expect(page.locator("#pinValue")).to_have_text("D = +0.01900")
+    expect(page.locator("#six .try")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=5")
+    lens = page.locator("#probe .lens")
+    box = lens.bounding_box()
+    lens.click(position={"x": box["width"] / 2, "y": box["height"] / 2})
+    expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
+    lens.click(position={"x": box["width"] * 290 / 380, "y": box["height"] / 2})
     expect(page.locator("#pinValue")).to_have_text("D = +0.01900")
     page.click("#boundaryPoint")
+    expect(page.locator("#six .try")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
+    expect(page.locator("#precisionExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=1.69&tol=0.005#precision")
     expect(page.locator("#pinValue")).to_have_text("D = 0")
     target = urlsplit(page.locator("#sensitivity").get_attribute("href"))
     assert target.fragment == "sensitivity"
@@ -76,13 +89,20 @@ def exercise(browser, width):
     rates = [.42*(1-float(v)) for v in query["w"][0].split(",")]
     assert abs(sum(rates)-.84)<1e-12
     assert abs(max((1-sum(rates)+v)**2-v*(1-v) for v in rates))<1e-12
-    page.press("#slide", "End")
+    page.press("#slide", "ArrowRight")
+    expect(page.locator("#slide")).to_have_value("1.69")
+    expect(page.locator("#pinValue")).to_have_text("D = +0.00001")
+    page.press("#slide", "Home")
     expect(page.locator("#pinValue")).to_have_text("D = −0.00800")
     fits()
 
     page.press('.index a[href="#six"]', "ArrowDown")
     expect(page.locator("#bitcoin")).to_be_visible()
     expect(page.locator('.index a[aria-current]')).to_have_attribute("href", "#bitcoin")
+    expect(page.locator("#distance")).to_contain_text("5 of 8 bits differ in byte 3")
+    expect(page.locator("#binary .different")).to_have_count(10)
+    page.locator("#octets button").last.click()
+    assert parse_qs(urlsplit(page.locator("#bitcoin .try").get_attribute("href")).query)["byte"] == ["20"]
     page.press('.index a[href="#bitcoin"]', "End")
     expect(page.locator("#triage")).to_be_visible()
     fits()
@@ -95,9 +115,40 @@ def exercise(browser, width):
     expect(page.locator("#ownCounts")).to_be_visible()
     fits()
 
+    page.click('.index a[href="#triage"]')
+    page.locator("#parts button").nth(1).click()
+    expect(page.locator("#sample .spot")).to_have_text("[credentials-redacted]@")
+    page.locator("#parts button").last.click()
+    expect(page.locator("#sample .spot")).to_have_text("/[path-redacted]")
+    fits()
+    page.click('.index a[href="#actions"]')
+    page.click('[data-file="review"]')
+    assert page.locator("#actions .try").get_attribute("href").endswith("#review/diff")
+    page.click("#actions .try")
+    expect(page.locator("#route [aria-current] small")).to_have_text("L19")
+    expect(page.locator("#outgoing")).to_have_text("relay / title")
+    page.goto(HOME + "#boundary")
+    expect(page.locator("#four")).to_have_text("99.7%")
+    expect(page.locator("#many")).to_have_text("54.7%")
+    page.click("#largest")
+    expect(page.locator("#four")).to_have_text("98.3%")
+    expect(page.locator("#many")).to_have_text("5.9%")
+    fits()
+    page.click("#boundary .try")
+    expect(page.locator("#ms")).to_have_value("3.2")
+    expect(page.locator("#live0")).to_have_text("98.3%")
+    expect(page.locator("#live1")).to_have_text("5.9%")
+    page.click("#readingLink")
+    expect(page.locator("#ms")).to_have_value("3.2")
+
     open_demo("triage")
     expect(page.locator("details[open] strong")).to_have_text("70")
     assert not page.locator("a").count()
+    page.click("#order")
+    assert page.locator("details").evaluate_all("(els) => els.map(e => +e.dataset.score)") == [70, 5, 0, 0]
+    page.click("#hosts")
+    expect(page.locator("main.focus-host details[open] [data-host]")).to_have_text("192[.]0[.]2[.]1")
+    fits()
     fits()
     page.click("[data-filter=needs_review]")
     expect(page.locator("details:visible")).to_have_count(1)
@@ -112,12 +163,19 @@ def exercise(browser, width):
     open_demo("bitcoin")
     expect(page.locator("#count")).to_contain_text("3 new")
     expect(page.locator("#segments button")).to_have_count(20)
+    expect(page.locator("#offset")).to_have_value("3")
+    expect(page.locator(".distance").filter(has_text="79 of 160")).to_have_count(1)
+    page.locator("#segments button").last.click()
+    page.locator(".distance button").first.click()
+    expect(page.locator("#offset")).to_have_value("3")
     page.locator("#segments button").last.click()
     expect(page.locator("#offset")).to_have_value("20")
     expect(page.locator("#fieldNote")).to_contain_text("Script offset 22 ")
     fits()
     open_demo("actions")
     expect(page.locator(".add")).to_have_count(3)
+    expect(page.locator("#incoming")).to_have_text("inputs.title")
+    expect(page.locator("#outgoing")).to_contain_text("TITLE in the environment")
     page.click("[data-mode=split]")
     expect(page.locator(".add")).to_have_count(3)
     expect(page.locator(".spacer")).to_have_count(2)
@@ -221,6 +279,8 @@ def exercise(browser, width):
           "samples": {"schema": "boundary-latency-v1", "unit": "us", "order": "submission",
                       "values": [10000, 0, 10001]}})
     expect(a).to_contain_text("1 / 3")
+    expect(page.locator("#readingLink")).to_be_hidden()
+    assert page.locator("#readingLink").get_attribute("href") is None
     page.click("#lane0 button")
     expect(page.locator("#lane0 output")).to_contain_text("#3 · 10.001 ms over")
     expect(page.locator("#warning")).to_contain_text("Payload sizes differ")

@@ -1,6 +1,6 @@
-:root{--bg:#f6f4ed;--text:#241f18;--line:#c9beaa;--muted:#615a4f;--action:#913315;--orange:#b33c0f;--teal:#00695b;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+:root{--bg:#f7f7f2;--text:#272624;--line:#e5e5df;--muted:#53524e;--action:#A5410B;--orange:#A5410B;--teal:#444740;--mono:"DM Mono";--text-face:"Manrope"}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 var(--text-face)}
 .wrap{width:min(1192px,92%);margin:auto}
 header{border-bottom:1px solid var(--line)}
 .top,.brand,nav,.heading,.actions,.strip,.editorFoot,.plotHead,.legend,.resultsTop,.foot,.dataset,.pager{display:flex;align-items:center;gap:16px}
@@ -14,11 +14,11 @@ a:hover{text-decoration:underline;color:var(--orange)}
 h1,h2,p{margin:0}
 .heading{margin:22px 0 21px;align-items:center}
 .heading p{color:var(--muted);margin-top:6px}
-h1{font:800 clamp(36px,4.3vw,57px)/1 Arial,sans-serif;letter-spacing:-.045em}
+h1{font:700 clamp(36px,4.3vw,57px)/1 var(--text-face);letter-spacing:-.045em}
 h2,.resultsTop strong{font-size:17px;letter-spacing:-.03em;font-weight:650}
 .actions{gap:8px;flex-wrap:wrap}
 button,textarea{font:inherit;color:inherit}
-button{cursor:pointer;font-size:13px;font-weight:550;border:1px solid #babfb8;border-radius:1px;background:transparent;padding:10px 14px;line-height:1.35;transition:background .12s}
+button{cursor:pointer;font-size:13px;font-weight:700;border:1px solid #8b8c84;border-radius:1px;background:transparent;padding:10px 14px;line-height:1.35}
 button:hover{background:#e9ece6}
 button.solid{background:var(--text);color:#fff;border-color:var(--text)}
 button.solid:hover{background:var(--action)}
@@ -31,43 +31,45 @@ textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;bord
 .field p{font-size:13px;color:var(--muted)}
 #editor{background:#ebece6;border-block:1px solid var(--line);padding:22px;display:grid;grid-template-columns:1fr 1.65fr;gap:16px 28px;margin-bottom:22px}
 .editorFoot{grid-column:1/-1}
-#error,.warning{color:#943909;font-weight:550;font-size:14px}
+#error,.warning{color:#A5410B;font-weight:700;font-size:14px}
 .warning{background:#faecd7;padding:12px 16px}
 .dataset{gap:9px;font:13px var(--mono)}
-.dataset i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#438061}
+.dataset i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#444740}
 .strip{padding:12px 0;border-top:1px solid var(--text)}
 .modes{display:flex;border:1px solid var(--text)}
 .modes button{border:0;border-right:1px solid var(--text);border-radius:0;padding:9px 13px}
 .modes button:last-child{border-right:0}
 .modes button[aria-pressed=true]{background:var(--text);color:var(--bg)}
-.work{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(356px,1fr);border:1px solid #aaa696;background:#fffefa}
-.plot{background:#182229;padding:18px 23px}
+.work{display:grid;grid-template-columns:minmax(0,1.51fr) minmax(356px,1fr);border:1px solid #aaa696;background:#f9faf6}
+.plot{background:#272624;padding:18px 23px}
 .count,.pager,#rowNumber{font:13px/1.5 var(--mono)}
 .plotHead{min-height:29px;border-bottom:1px solid #afa48e;padding-bottom:10px}
-.axis{display:flex;justify-content:space-between;font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#685f51;margin:16px 0 0}
+.axis{display:flex;justify-content:space-between;font:11px var(--mono);text-transform:none;letter-spacing:.01em;color:#53524e;margin:16px 0 0}
 .legend{color:#484236;font:12px var(--mono);gap:16px;flex-wrap:wrap}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:21px;border-top:2px solid}
-.direct,.map button.exact{color:#00695b}
-.derived,.map button.alt{color:#af3407}
+.direct,.map button.exact{color:#444740}
+.derived,.map button.alt{color:#A5410B}
 .legend .derived{border-top-style:dashed}
-.old,.map button.linked{color:#544789}
+.legend .old{border-top-style:dotted}
+.old,.map button.linked{color:#454541}
 .guide{color:var(--muted);font-size:13px;margin-top:12px;max-width:63ch}
-.map{height:336px;position:relative;margin:6px 0 16px;background:linear-gradient(#2b363c 1px,transparent 1px),linear-gradient(90deg,#2b363c 1px,transparent 1px);background-size:24px 24px}
+.map{height:336px;position:relative;margin:6px 0 16px}
+.contacts{fill:none;stroke:#625f5b;stroke-width:1.7;stroke-dasharray:2 23}
 .map svg{width:100%;height:100%;display:block;pointer-events:none}
-.wire{fill:none;stroke:#00695b;stroke-width:3;vector-effect:non-scaling-stroke}
-.wire.alt{stroke:#b73509;stroke-dasharray:6 3}
+.wire{fill:none;stroke:#444740;stroke-width:3;vector-effect:non-scaling-stroke}
+.wire.alt{stroke:#A5410B;stroke-dasharray:6 3}
 .wire.dim{stroke-width:1.5;opacity:.75}
-.wire.existing{stroke:#544789}
-.map button,.port{position:absolute;transform:translateY(-50%);font:13px/1.4 var(--mono);border:1px solid currentColor;background:#fffaf0}
+.wire.existing{stroke:#454541}
+.map button,.port{position:absolute;transform:translateY(-50%);font:13px/1.4 var(--mono);border:1px solid currentColor;background:#f9faf6}
 .map button{right:0;width:32%;display:flex;gap:6px;align-items:center;justify-content:space-between;padding:8px 10px;color:#4c483f;text-align:left;border-radius:0}
 .map button b{border-right:1px solid;padding-right:8px}
 .map button span{font-size:12px}
 .map button:hover{box-shadow:inset 3px 0 currentColor}
-.map button[aria-pressed=true]{background:var(--text);color:#fff9ea;outline:1px solid var(--text);outline-offset:2px}
+.map button[aria-pressed=true]{background:var(--text);color:#f9faf6;outline:1px solid var(--text);outline-offset:2px}
 .map button:focus-visible{outline:3px solid var(--orange)}
 .port{left:0;width:30%;padding:10px 8px 10px 12px}
-.port:not(.muted)::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:#faf7ef;border:2px solid;border-radius:50%}
+.port:not(.muted)::after{content:"";position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:8px;height:8px;background:#f7f7f2;border:2px solid;border-radius:50%}
 .port.muted{border-style:dashed;color:#665e50}
 .port small,.port em{display:block;font:12px/1.6 var(--mono)}
 .port b{display:block;font-size:14px;margin-block:4px}
@@ -75,24 +77,27 @@ textarea{display:block;width:100%;border:1px solid #aab3ae;background:white;bord
 .pager button{padding:5px 9px}
 aside{padding:18px 22px;border-left:1px solid var(--line)}
 #rowNumber{color:var(--muted)}
-#diagnosis h3{font:700 23px/1.12 Arial,sans-serif;letter-spacing:-.035em;margin:17px 0 7px}
+#diagnosis h3{font:700 23px/1.12 var(--text-face);letter-spacing:-.035em;margin:17px 0 7px}
 #diagnosis p{font-size:14px}
 #diagnosis dt{font-size:12px;color:var(--muted);margin:12px 0 3px}
 .bytes{margin:17px 0 13px;padding:10px 0;border-block:1px solid var(--line)}
 .byteLabel,.bytes output{display:block;font:12px/1.4 var(--mono)}
 .bytes output{margin:3px 0 6px;color:#342817;font-weight:600}
 .tracks{margin:10px 0}
-.tracks div{display:grid;grid-template-columns:46px repeat(20,minmax(0,1fr));align-items:end;gap:3px;margin:8px 0}
+.tracks div{display:grid;grid-template-columns:46px repeat(20,minmax(0,1fr));align-items:center;gap:3px;margin:8px 0}
 .tracks b{font:11px var(--mono)}
-.tracks i{background:#cec5b5;cursor:pointer}
-.tracks .selectedByte{outline:2px solid var(--text);outline-offset:1px}
-.target i{background:#484034}
-.supplied .equal{background:var(--teal)}
-.other .equal{background:var(--orange)}
+.tracks i{display:grid;gap:1px;grid-template-rows:repeat(8,4px);cursor:pointer}
+.tracks span{background:#deded9}
+.tracks .one{background:#393733}
+.tracks .changed{background:#a5410b}
+.tracks .zero.changed{background:#facfa7;box-shadow:inset 0 0 0 1px #a5410b}
+.tracks .selectedByte,.tracks i:hover{outline:2px solid var(--text);outline-offset:1px}
+.tracks .selectedByte{position:relative;z-index:1}
+#offset{height:22px}
 #offset{width:calc(100% - 49px);display:block;margin:14px 0 10px 49px;accent-color:#2f271b}
 #diagnosis summary{cursor:pointer;font:12px var(--mono)}
 #diagnosis dd{margin:0;font:13px/1.6 var(--mono);overflow-wrap:anywhere}
-mark{color:#114c3d;background:#d3f1e0;padding:2px 0}
+mark{color:#444740;background:#efefe9;padding:2px 0}
 mark.alt{background:#ffdfc6;color:#86350c}
 .explain{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
 #diagnosis button{margin-top:10px;padding:6px 9px}
@@ -109,12 +114,12 @@ td:nth-child(2),tbody button{font:13px var(--mono)}
 tbody button{padding:3px 4px;text-decoration:underline;text-underline-offset:3px;border:0}
 tbody tr{cursor:pointer}
 tbody tr:hover{background:#efefe8}
-tbody tr.selected{background:#e3ebe3;box-shadow:inset 3px 0 #30695c}
+tbody tr.selected{background:#efefe9;box-shadow:inset 3px 0 #444740}
 td.exact{color:var(--teal);font-weight:600}
 td.alt{color:var(--orange);font-weight:600}
 .foot{margin:26px 0 16px;align-items:start;gap:28px;flex-wrap:wrap}
 .foot details{flex:1;min-width:190px}
-.foot summary{font-size:14px;font-weight:550;cursor:pointer}
+.foot summary{font-size:14px;font-weight:700;cursor:pointer}
 .foot p,#empty{margin:12px 0;color:var(--muted);font-size:13px}
 footer{padding:16px 0 28px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
 [hidden]{display:none!important}
@@ -132,7 +137,7 @@ aside{border:0;border-top:1px solid var(--line)}
 .map button{max-width:none}
 }
 @media(max-width:590px){.top{height:54px}
-.top nav{gap:12px}
+.top nav{gap:12px;flex-shrink:0;padding-inline:3px}
 .top nav a{font-size:12px}
 .brand{font-size:14px;gap:5px}
 .brand svg{width:22px}
@@ -177,59 +182,89 @@ tbody button{padding:4px 0}
 body{background:white}
 }
 
-.serialized{border:1px solid #aaa696;border-top:0;padding:16px 22px;background:#fffefa;break-inside:avoid}
+.serialized{min-width:0;padding:16px 22px;background:#f9faf6;break-inside:avoid}
 .serialized .plotHead{border:0;gap:6px;flex-wrap:wrap}
 #byteMeta,#segments small{font:12px/1.45 var(--mono);color:var(--muted)}
 #segments{display:flex;gap:7px;flex-wrap:wrap}
-#segments>div{min-width:0;flex:1 1 auto;padding:8px;background:#f1eadb;border-top:2px solid #877961}
-#segments .hashField{flex:2 1 370px;background:#deeee8;border-color:var(--teal)}
+#segments>div{min-width:0;flex:1 1 auto;padding:8px;background:#f7f7f2;border-top:2px solid #877961}
+#segments .hashField{flex:2 1 370px;background:#efefe9;border-color:var(--teal)}
 #segments small{display:block;font-size:11px;margin-bottom:7px}
 #segments code{display:block;max-width:72ch;font:14px/1.6 var(--mono);overflow-wrap:anywhere}
 .digestBytes{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
-.digestBytes button{min-height:31px;font:14px/1 var(--mono);padding:4px 0;border:none;background:#fffefa}
+.digestBytes button{min-height:31px;font:14px/1 var(--mono);padding:4px 0;border:none;background:#f9faf6}
 .digestBytes button[aria-pressed=true]{background:var(--text);color:white}
 .digestBytes button:hover{box-shadow:inset 0 -3px var(--orange)}
 #fieldNote{font-size:13px;color:var(--muted);margin:10px 0 0}
 @media(max-width:540px){
- .serialized{padding:14px 10px;margin-inline:-4px}
+ .serialized{padding:14px 10px;margin-inline:0}
  .digestBytes{grid-template-columns:repeat(5,minmax(0,1fr))}
  .digestBytes button{min-height:35px}
 }
 
 /* A wiring view on the left, a byte register and the serialized script on paper. */
-header{border-top:5px solid #dd5c0c}
+header{border-top:none}
 .heading{margin:20px 0}
-.heading h1{font-family:Georgia,serif;font-weight:normal;letter-spacing:-.045em}
-.plot{color:#fffcf4}
+.heading h1{font-family:var(--text-face);font-weight:700;letter-spacing:-.055em}
+.plot{color:#f7f6ee}
 .plot .axis,.plot .legend,.plot .guide{color:#d2dce1}
-.plot .plotHead{border-color:#45535e}
-.plot .direct{color:#81e6d4}
-.plot .derived{color:#ffab5e}
-.plot .old{color:#cac2ff}
-.wire{stroke:#81e6d4}
-.wire.alt{stroke:#ffab5e}
-.wire.existing{stroke:#cac2ff}
-.plot .map button,.plot .port{border-radius:0;background:#182229;color:#e5ecee;border-color:#778690}
-.plot .map button.exact,.plot .port.direct{border-color:#81e6d4;color:#81e6d4}
-.plot .map button.alt,.plot .port.derived{border-color:#ffab5e;color:#ffab5e}
-.plot .map button.linked{border-color:#cac2ff;color:#cac2ff}
-.plot .map button[aria-pressed=true]{color:#171e21;background:#ffcb78;outline:1px solid #ffcb78;border-color:#ffcb78}
+.plot .plotHead{border-color:#565653}
+.plot .direct{color:#f4f5ee}
+.plot .derived{color:#ffac66}
+.plot .old{color:#c3c5bd}
+.wire{stroke:#f4f5ee}
+.wire.alt{stroke:#ffac66}
+.wire.existing{stroke:#c3c5bd}
+.plot .map button,.plot .port{border-radius:0;background:#272624;color:#e5ecee;border-color:#778690}
+.plot .map button.exact,.plot .port.direct{border-color:#f4f5ee;color:#f4f5ee}
+.plot .map button.alt,.plot .port.derived{border-color:#ffac66;color:#ffac66}
+.plot .map button.linked{border-color:#c3c5bd;color:#c3c5bd}
+.plot .map button[aria-pressed=true]{color:#272624;background:#ffd2a0;outline:1px solid #ffd2a0;border-color:#ffd2a0}
 .plot .port.muted{color:#9aabb5}
-.plot .port:not(.muted)::after{background:#182229}
+.plot .port:not(.muted)::after{background:#272624}
 .pager button:hover{color:var(--text)}
-.modes button[aria-pressed=true]{color:#171e21;background:#ffcb78;box-shadow:inset 0 -3px #181e22}
-.bytes{background:#f5f2e9;padding:10px}
+.modes button[aria-pressed=true]{color:#272624;background:#ffd2a0;box-shadow:inset 0 -3px #272624}
+.bytes{background:#f7f7f2;padding:10px}
 .bitLine{display:grid;grid-template-columns:44px repeat(8,minmax(0,1fr)) 38px;gap:2px;align-items:center;font:12px var(--mono);margin-top:2px}
 .bitLine span:last-child{text-align:right;font-size:11px}
 .bitLine span:not(:first-child,:last-child){text-align:center;padding:4px 0;background:white}
-.bitLine .different:not(:first-child,:last-child){color:white;background:#a03706;font-weight:bold;text-decoration:underline;text-underline-offset:2px}
-#diagnosis .hint{line-height:1.42}
-#segments .hashField{background:#ffeac3;border-color:#be4f05}
-.serialized{border-bottom:2px dashed #c7beac}
-.serialized h2,.resultsTop strong{font:600 16px var(--mono)}
+.bitLine .different:not(:first-child,:last-child){color:white;background:#A5410B;font-weight:bold;text-decoration:underline;text-underline-offset:2px}
+#diagnosis .hint{line-height:1.5;font-size:13px;padding-bottom:8px}
+#segments .hashField{background:#ffeac3;border-color:#A5410B}
+@media(min-width:941px){
+  .work{grid-template-rows:auto 1fr}
+  #inspector{grid-column:2;grid-row:1/3}
+  .serialized{grid-row:2;padding:14px 21px}
+  .serialized .plotHead{gap:8px}
+  #segments .hashField{flex-basis:100%;order:1}
+  #segments > div{padding:6px}
+  #fieldNote{font-size:12px}
+  .digestBytes{grid-template-columns:repeat(20,minmax(0,1fr))}
+  .digestBytes button{font-size:12px}
+  .map{height:304px}
+}
+@media(min-width:941px) and (max-width:1100px){
+  .digestBytes{grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+@media(max-width:940px){.serialized{border-top:1px solid var(--line)}}
+.serialized h2,.resultsTop strong{font:700 17px var(--text-face)}
 @media(max-width:480px){
  .bytes{padding:7px}
  .bitLine{grid-template-columns:40px repeat(8,minmax(0,1fr)) 34px;font-size:11px}
  .bitLine span:last-child{font-size:10px}
  #diagnosis h3{font-size:20px}
 }
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+.wire.existing{stroke-dasharray:2 5;stroke-linecap:round}
+.plot .axis{font:700 13px var(--text-face);letter-spacing:0}
+.distance{display:flex;font-size:13px;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:3px 10px;padding:7px 0;border-top:1px solid #ced0c6}
+.distance span{font:12px/1.55 var(--mono)}
+#diagnosis .distance button{margin:0;padding:5px 0;border:0;text-decoration:underline;text-underline-offset:4px;font-size:13px;min-height:34px;color:#84380f}
+#diagnosis .distance button:hover{color:#272624;background:none}
+.byteLabel{font-weight:400}
+#diagnosis p{max-width:62ch}
+.plot .map button:focus-visible,.plot .pager button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.bitLine .different:not(:first-child,:last-child){text-decoration:none}
+#segments .hashField{background:#fce3ca}
+#segments .digestBytes button[aria-pressed=true]{background:#272624;color:white}

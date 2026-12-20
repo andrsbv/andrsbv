@@ -31,6 +31,7 @@ def lab(browser,width):
     assert '20 / 20' in page.locator('.byteLabel').inner_text()
     assert page.locator('.bitLine').count()==3
     assert page.locator('.bitLine').last.locator('.different').count()==0
+    changes=[]
     for i in range(20):
         page.locator('#segments button').nth(i).click()
         rows=page.locator('.bitLine').evaluate_all('''els => els.map(el => [
@@ -40,6 +41,17 @@ def lab(browser,width):
         for bits,changed in rows:
             assert changed==sum(a!=b for a,b in zip(bits,rows[0][0]))
         assert rows[2][1]==0
+        changes.append(rows[1][1])
+    assert str(sum(changes))+' of 160 bits differ' in page.locator('.distance').first.inner_text()
+    assert 'Full match' in page.locator('.distance').last.inner_text()
+    assert page.locator('.tracks .supplied .changed').count()==sum(changes)==79
+    assert page.locator('.tracks .other .changed').count()==0
+    assert page.locator('.tracks .other i span').count()==160
+    page.locator('.tracks .other i span').nth(12).click()
+    assert page.locator('#offset').input_value()=='2'
+    page.locator('.distance button').first.click()
+    assert int(page.locator('#offset').input_value())==1+changes.index(max(changes))
+    page.locator('#offset').press('End')
     assert page.locator('#segments button').count()==20
     assert 'Script offset 22 ' in page.locator('#fieldNote').inner_text()
     page.locator('#segments button').first.click()
@@ -54,17 +66,18 @@ def lab(browser,width):
     page.locator('#diagram [data-row="4"]').press('ArrowUp')
     assert page.locator('#rowNumber').inner_text().startswith('03')
     assert page.locator('#diagram path.existing').count()==1
-    assert page.locator('#diagram path:not(.existing)').count()==3
+    assert page.locator('#diagram path.wire:not(.existing)').count()==3
     page.click('button[data-mode=none]')
-    assert page.locator('#diagram path').count()==1
+    assert page.locator('#diagram .wire').count()==1
     assert page.locator('#bits .bitLine').count()==1
+    assert page.locator('.distance').count()==0
     assert page.locator('#count').inner_text().startswith('0 new')
     page.click('button[data-mode=exact]')
     assert page.locator('#count').inner_text().startswith('2 new')
-    page.locator('#diagnosis button').click()
+    page.locator('#diagnosis > button').click()
     assert page.locator('#count').inner_text().startswith('3 new')
     page.locator('#diagram [data-row="7"]').click()
-    page.locator('#diagnosis button').click()
+    page.locator('#diagnosis > button').click()
     assert page.locator('#rowNumber').inner_text().startswith('06')
     page.click('#only')
     assert page.locator('#records tr').count()==3
@@ -102,7 +115,7 @@ def lab(browser,width):
     page.wait_for_selector('#workspace')
     page.locator('#diagram [data-row="3"]').click()
     assert page.locator('#diagram path.existing').count()==2
-    assert page.locator('#diagnosis button').count()==2
+    assert page.locator('#diagnosis > button').count()==2
     page.get_by_role('button',name='Inspect source #02').click()
     assert page.locator('#rowNumber').inner_text().startswith('02')
     page.click('#edit')
@@ -112,6 +125,10 @@ def lab(browser,width):
     page.click('#example')
     page.wait_for_selector('#workspace')
     assert page.locator('#count').inner_text().startswith('3 new')
+    for value,expected in [('3','3'),('20','20'),('21','1'),('0','1'),('5junk','1')]:
+        page.goto((project/'docs/key-reveal-lab.html').as_uri()+'?byte='+value)
+        page.wait_for_selector('#offset')
+        assert page.locator('#offset').input_value()==expected
     capture()
     page.close()
     print('Lab OK',width)

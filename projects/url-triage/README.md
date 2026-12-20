@@ -6,7 +6,7 @@ Offline URL analysis for defenders, students and developers. The CLI and Python 
 
 Python 3.11+ · MIT · Early release: 0.1.0
 
-[**Open the offline review**](https://andrsbv.github.io/andrsbv/projects/url-triage/docs/review.html) · Expand the second record to see what contributes to 70 points. Filter by indicator or priority. The report contains defanged text and no active links. It retains hostnames, so review it before sharing.
+[**Open the offline review**](https://andrsbv.github.io/andrsbv/projects/url-triage/docs/review.html) · Choose **Highlight hosts** to see which part of each redacted address is the destination. Select **Highest score first** to rank valid rows, preserve input order for ties and leave invalid records last. Select it again to restore the original order. The filters and open rows stay in place. The report contains defanged text and no active links. It retains hostnames, so review it before sharing.
 
 ## Quick start
 

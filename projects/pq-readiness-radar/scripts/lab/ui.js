@@ -49,6 +49,10 @@
     svg.setAttribute('viewBox','0 0 1000 300');
     svg.setAttribute('preserveAspectRatio','none');
     svg.setAttribute('aria-hidden','true');
+    const contacts = document.createElementNS(svg.namespaceURI,'path');
+    contacts.setAttribute('d',Array.from({length:13},(_,i)=>'M0 '+i*25+'h1000').join(' '));
+    contacts.setAttribute('class','contacts');
+    svg.append(contacts);
     map.append(svg);
     const activeOther = mode === 'equivalent';
     function port(y, title, hash, width, active, color) {
@@ -115,7 +119,7 @@
     root.replaceChildren();
     const script=input.scripts.trim().split(/\r?\n/)[row.id-1].trim().toLowerCase();
     const parts=KeyLab.layout(script);
-    $('byteMeta').textContent='#'+number(row.id)+' · '+row.type.toUpperCase()+' · '+script.length/2+' B';
+    $('byteMeta').textContent='Output '+number(row.id)+' ('+row.type.toUpperCase()+', '+script.length/2+' B)';
     $('fieldNote').textContent=parts.length ?
       (row.target?'Select a hash byte to see the same position in the comparison. Script offsets start at zero.':
         'No direct public-key hash in this template. Script offsets start at zero.') :
@@ -166,8 +170,13 @@
         const value=hash.slice(i,i+2);
         const same=value===row.target.slice(i,i+2);
         const cell=elem('i',undefined,same?'equal':'');
-        // Height encodes value, including a minimum stub for 0x00.
-        cell.style.height=(4+22*parseInt(value,16)/255)+'px';
+        // One column per byte, with the most significant bit at the top.
+        const v=parseInt(value,16), expected=parseInt(row.target.slice(i,i+2),16);
+        for(let bit=7;bit>=0;bit--){
+          const punched=(v>>bit)&1, differs=((v^expected)>>bit)&1;
+          cell.append(elem('span',undefined,(punched?'one':'zero')+(differs?' changed':'')));
+        }
+        cell.title='Byte '+(1+i/2)+' / 0x'+value;
         line.append(cell);
       }
       tracks.append(line);
@@ -215,11 +224,11 @@
       });
       if(slots.length){
         const slot=slots[i-1];
-        $('fieldNote').textContent='Script offset '+slot.dataset.offset+' (zero-based) · HASH160 byte '+value+
-          ' · 0x'+slot.textContent+' · Select any hash byte to compare it above.';
+        $('fieldNote').textContent='Script offset '+slot.dataset.offset+' (zero-based), HASH160 byte '+value+
+          ', 0x'+slot.textContent+'. Select a byte to compare its bits.';
       }
-      caption.textContent='HASH160 · byte '+value;
-      out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  ·  ');
+      caption.textContent='HASH160 byte '+value;
+      out.textContent=candidates.map(([label,hash])=>label+' '+hash.slice(start,start+2)).join('  /  ');
       slider.setAttribute('aria-valuetext','Byte '+value+' '+out.textContent);
       for(const line of tracks.children){
         for(const cell of line.children)cell.classList.remove('selectedByte');
@@ -228,14 +237,38 @@
     }
     slider.oninput=reveal;
     tracks.onclick=e=>{
-      if(e.target.localName!=='i')return;
-      slider.value=Array.from(e.target.parentNode.children).indexOf(e.target);
+      const cell=e.target.closest('i');
+      if(!cell)return;
+      slider.value=Array.from(cell.parentNode.children).indexOf(cell);
       reveal();
       slider.focus({preventScroll:true});
     };
     group.append(caption,tracks,slider,out,bits,elem('p',candidates.length>1 ?
-      'Bits run from 7 to 0. Marked bits differ from this output byte. A match requires all 20 bytes.' :
-      'Bits run from 7 to 0. Choose an encoding to compare its hash.','hint'));
+      'Each column is one byte, high bit first. Orange marks a difference. A match requires all 160 bits.' :
+      'Each column is one byte. Choose an encoding to compare its bits.','hint'));
+    // Compare complete public hashes. Distance describes this pair of
+    // strings only. It does not measure key strength or ownership.
+    for(const [label,hash] of candidates.slice(1)){
+      const changes=Array.from({length:20},(_,i)=>{
+        const at=i*2;
+        const delta=parseInt(row.target.slice(at,at+2),16)^parseInt(hash.slice(at,at+2),16);
+        return delta.toString(2).replace(/0/g,'').length;
+      });
+      const total=changes.reduce((sum,count)=>sum+count,0);
+      const note=elem('div',undefined,'distance');
+      note.append(elem('span',label+' / '+total+' of 160 bits differ'));
+      if(total){
+        const peak=Math.max(...changes), first=changes.indexOf(peak)+1;
+        const jump=button('Inspect byte '+first+' ('+peak+(peak===1?' bit)':' bits)'),()=>{
+          slider.value=first;
+          reveal();
+          slider.focus({preventScroll:true});
+        });
+        jump.setAttribute('aria-label','Inspect the byte with the most differing bits for '+label+', byte '+first);
+        note.append(jump);
+      } else note.append(elem('strong','Full match'));
+      group.append(note);
+    }
     reveal();
     return group;
   }
@@ -257,7 +290,7 @@
         mode === 'none' ? 'No matching key was visible in the inventory. Select a disclosure mode to test this key.' :
         'The selected encoding set has no match for this key hash. Historical disclosures remain unknown.'
     };
-    const headline = isNew(row) ? (alt ? 'Same point, different bytes' : 'Exact key match') : labels[row.base];
+    const headline = isNew(row) ? (alt ? 'Only the '+data.otherWidth+'-byte encoding matches' : 'Exact key match') : labels[row.base];
     panel.replaceChildren(elem('h3',headline),elem('p',description[row.base]));
     const fields = elem('dl');
     function pair(label, val, highlight = false) {
@@ -269,13 +302,13 @@
     pair('Output template',kind);
     if (row.target) {
       pair('Committed key hash',row.target,Boolean(row.match));
-      if (mode !== 'none') pair('HASH160 · supplied '+data.providedWidth+'-byte encoding', data.exact, row.match==='exact_sec');
-      if (mode === 'equivalent') pair('HASH160 · alternate '+data.otherWidth+'-byte encoding',data.equivalent,alt);
+      if (mode !== 'none') pair('HASH160 for supplied '+data.providedWidth+'-byte encoding', data.exact, row.match==='exact_sec');
+      if (mode === 'equivalent') pair('HASH160 for alternate '+data.otherWidth+'-byte encoding',data.equivalent,alt);
     }
     if(row.target){
       panel.append(bytes(row));
       const hashes=elem('details');
-      hashes.append(elem('summary',kind+' · Full hashes'),fields);
+      hashes.append(elem('summary','Full hashes for '+kind),fields);
       panel.append(hashes);
     }else panel.append(fields);
     if (row.sources.length) {
@@ -345,7 +378,7 @@
     $('run').disabled = false;
     editor(true);
   }
-  async function calculate(key, scripts, sample) {
+  async function calculate(key, scripts, sample, initialByte=1) {
     const request = ++epoch;
     $('run').disabled = true;
     $('error').textContent = '';
@@ -354,7 +387,7 @@
       if (request !== epoch) return;
       data = next;
       input = {key,scripts,sample};
-      offset=1;
+      offset=initialByte;
       selected = sample ? 3 : 1;
       $('only').checked = false;
       switchMode(sample ? 'equivalent' : mode);
@@ -373,14 +406,14 @@
       if (request === epoch) $('run').disabled = false;
     }
   }
-  function restore() {
+  function restore(initialByte=1) {
     $('key').value = fixture.key;
     $('scripts').value = fixture.scripts;
-    calculate(fixture.key,fixture.scripts,true);
+    calculate(fixture.key,fixture.scripts,true,initialByte);
   }
   modeButtons.forEach(b => b.addEventListener('click',()=>switchMode(b.dataset.mode)));
   $('only').addEventListener('change',ledger);
-  $('example').addEventListener('click',restore);
+  $('example').addEventListener('click',()=>restore());
   $('edit').addEventListener('click',()=>editor(true));
   $('run').addEventListener('click',()=>calculate($('key').value,$('scripts').value,false));
   $('clear').addEventListener('click',clearAll);
@@ -409,5 +442,7 @@
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   });
-  restore();
+  // Deep links may only select a byte of the built-in public fixture.
+  const first=new URLSearchParams(location.search).get('byte');
+  restore(/^(?:[1-9]|1\d|20)$/.test(first)?Number(first):1);
 })();

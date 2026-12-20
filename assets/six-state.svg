@@ -1,34 +1,50 @@
-
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
-<title id="title">Six-State Boundary · constant mean slice</title>
-<desc id="desc">A and B share 28% mean error. D changes from −0.008 to +0.019 moving from A to B, across the hatched triangle.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="440" viewBox="0 0 1000 440" role="img" aria-labelledby="title desc">
+<title id="title">Six-State Boundary</title><desc id="desc">The margin changes sign 1.68858 percentage points from A. Both channels have a mean error of 28 percent.</desc>
+<rect width="1000" height="440" fill="#eff4f6"/>
+<g transform="translate(761 220) scale(1.10)">
 <defs>
-  <pattern id="grid" patternUnits="userSpaceOnUse" width="54" height="93.53">
-    <path d="M0 0H54L0 93.53M0 0L54 93.53H0M0 46.765H54" fill="none" stroke="#cbdefc" stroke-width="1" opacity=".45"/>
-  </pattern>
-  <pattern id="h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
-    <rect width="7" height="7" fill="#8b482e"/><path d="M0 0V7" stroke="#ffbc74" stroke-width="2"/>
-  </pattern>
+ <clipPath id="glass"><circle r="140"/></clipPath>
+ <pattern id="etch" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)"><path d="M0 0V4" stroke="#ff9cb1" stroke-width="1.5"/></pattern>
 </defs>
-<path fill="#101e36" d="M0 0H800V360H0z"/>
-<path fill="#244a92" d="M0 0H446V360H0z"/>
-<path d="M239 72L332.5 234H145.5Z" fill="url(#h)" stroke="#ffc985" stroke-width="2.5"/>
-<path fill="url(#grid)" d="M0 0H446V360H0z"/>
-<g fill="none" stroke="#f7f5e1">
-  <path stroke-dasharray="6 6" stroke-opacity=".74" d="M0 180H446M135 360L343 0M135 0L343 360"/>
-  <path d="M239 180H54.4m17 -8 -17 8 17 8" stroke-width="2.5"/>
-  <circle cx="239" cy="180" r="10" stroke-width="4" fill="#a6380c"/>
-  <circle cx="54.4" cy="180" r="10" stroke-width="4" fill="#007466"/>
+<circle cy="3" r="185" fill="#c8d5da"/>
+<circle r="184" fill="#fbfdfe" stroke="#6a8793"/>
+<circle r="181" fill="none" stroke="#849da8" stroke-width="4" stroke-dasharray=".9 1.2"/>
+<circle r="176" fill="#e2ebed" stroke="#577481" stroke-width=".8"/>
+<circle r="156" fill="none" stroke="#fbfdfe" stroke-width="24"/>
+<path d="M-139.15 101.10L-127.02 92.28M-143.46 94.88L-138.46 91.57M-147.49 88.48L-142.35 85.40M-151.24 81.91L-145.97 79.06M-154.70 75.18L-149.30 72.56M-157.85 68.31L-148.68 64.34M-160.70 61.30L-155.10 59.16M-163.24 54.18L-157.55 52.29M-165.47 46.95L-159.70 45.31M-167.37 39.63L-161.53 38.24M-168.95 32.23L-159.13 30.36M-170.21 24.77L-164.27 23.91M-171.13 17.26L-165.16 16.66M-171.73 9.72L-165.73 9.38M-171.99 2.16L-165.99 2.09M-171.92 -5.40L-161.92 -5.09M-171.51 -12.96L-165.53 -12.50M-170.78 -20.48L-164.82 -19.77M-169.71 -27.97L-163.79 -27.00M-168.32 -35.41L-162.44 -34.17M-166.60 -42.77L-152.07 -39.04M-164.55 -50.06L-158.81 -48.31M-162.19 -57.24L-156.54 -55.25M-159.52 -64.32L-153.96 -62.08M-156.54 -71.27L-151.08 -68.79M-153.25 -78.09L-144.34 -73.55M-149.67 -84.75L-144.45 -81.79M-145.80 -91.25L-140.71 -88.06M-141.65 -97.57L-136.71 -94.17M-137.22 -103.70L-132.43 -100.09M-132.53 -109.64L-124.82 -103.26M-127.58 -115.36L-123.13 -111.33M-122.38 -120.86L-118.11 -116.64M-116.95 -126.12L-112.87 -121.72M-111.29 -131.14L-107.41 -126.57M-105.42 -135.91L-99.29 -128.01M-99.34 -140.41L-95.88 -135.51M-93.07 -144.64L-89.83 -139.60M-86.62 -148.59L-83.60 -143.41M-80.01 -152.26L-77.22 -146.95M-73.23 -155.63L-66.85 -142.06M-66.32 -158.70L-64.01 -153.16M-59.28 -161.46L-57.21 -155.83M-52.12 -163.91L-50.30 -158.19M-44.86 -166.05L-43.30 -160.25M-37.52 -167.86L-35.34 -158.10M-30.10 -169.35L-29.05 -163.44M-22.63 -170.50L-21.84 -164.56M-15.11 -171.33L-14.58 -165.36M-7.56 -171.83L-7.30 -165.84M0.00 -172.00L0.00 -162.00M7.56 -171.83L7.30 -165.84M15.11 -171.33L14.58 -165.36M22.63 -170.50L21.84 -164.56M30.10 -169.35L29.05 -163.44M37.52 -167.86L35.34 -158.10M44.86 -166.05L43.30 -160.25M52.12 -163.91L50.30 -158.19M59.28 -161.46L57.21 -155.83M66.32 -158.70L64.01 -153.16M73.23 -155.63L66.85 -142.06M80.01 -152.26L77.22 -146.95M86.62 -148.59L83.60 -143.41M93.07 -144.64L89.83 -139.60M99.34 -140.41L95.88 -135.51M105.42 -135.91L99.29 -128.01M111.29 -131.14L107.41 -126.57M116.95 -126.12L112.87 -121.72M122.38 -120.86L118.11 -116.64M127.58 -115.36L123.13 -111.33M132.53 -109.64L124.82 -103.26M137.22 -103.70L132.43 -100.09M141.65 -97.57L136.71 -94.17M145.80 -91.25L140.71 -88.06M149.67 -84.75L144.45 -81.79M153.25 -78.09L144.34 -73.55M156.54 -71.27L151.08 -68.79M159.52 -64.32L153.96 -62.08M162.19 -57.24L156.54 -55.25M164.55 -50.06L158.81 -48.31M166.60 -42.77L152.07 -39.04M168.32 -35.41L162.44 -34.17M169.71 -27.97L163.79 -27.00M170.78 -20.48L164.82 -19.77M171.51 -12.96L165.53 -12.50M171.92 -5.40L161.92 -5.09M171.99 2.16L165.99 2.09M171.73 9.72L165.73 9.38M171.13 17.26L165.16 16.66M170.21 24.77L164.27 23.91M168.95 32.23L159.13 30.36M167.37 39.63L161.53 38.24M165.47 46.95L159.70 45.31M163.24 54.18L157.55 52.29M160.70 61.30L155.10 59.16M157.85 68.31L148.68 64.34M154.70 75.18L149.30 72.56M151.24 81.91L145.97 79.06M147.49 88.48L142.35 85.40M143.46 94.88L138.46 91.57M139.15 101.10L127.02 92.28" fill="none" stroke="#142d39" stroke-width="1.15"/>
+<g fill="#142d39" font-family="sans-serif" font-weight="700" text-anchor="middle" font-size="13"><text x="-124.59" y="94.92">0</text><text x="-149.16" y="-33.90">1</text><text x="-65.57" y="-134.94">2</text><text x="65.57" y="-134.94">3</text><text x="149.16" y="-33.90">4</text><text x="124.59" y="94.92">5</text>
+ <text id="setting" y="166" font-size="17">1.68858 pp</text>
 </g>
-<g font-family="monospace" fill="#fff9e4" font-size="21">
-  <text x="202" y="55">D = 0</text>
-  <text x="19" y="337">X ↙</text><text x="385" y="337">Z ↘</text>
-  <text x="23" y="38">Y ↑</text>
-  <g font-size="29" font-weight="bold"><text x="230" y="156">A</text><text x="46" y="156">B</text></g>
-  <text x="484" y="53" fill="#c0d6f6" letter-spacing="2">MEAN ERROR</text>
-  <text x="478" y="138" font-size="89" font-family="Arial,sans-serif" font-weight="bold" letter-spacing="-4">28%</text>
-  <path d="M484 168H760M484 245H760" stroke="#4b6287"/>
-  <text x="484" y="203">A  28 / 28 / 28</text><text x="484" y="231" fill="#ffba85">D   −0.008</text>
-  <text x="484" y="282">B  23 / 28 / 33</text><text x="484" y="311" fill="#82e6c1">D   +0.019</text>
+<g id="mark" transform="rotate(-40.89569)"><path d="M-5 -181H5L0 -174Z M0 -178V-159" fill="#b31d42" stroke="#b31d42" stroke-width="2.5"/></g>
+<circle r="142" fill="#0e2530" stroke="#53727f" stroke-width="2"/>
+<g clip-path="url(#glass)">
+ <circle r="135" fill="#163443"/>
+ <path d="M0 -19.399L16.800 9.699H-16.800ZM0 -38.798L33.600 19.399H-33.600ZM0 -77.596L67.200 38.798H-67.200ZM0 -96.995L84.000 48.497H-84.000ZM0 -116.394L100.800 58.197H-100.800ZM0 -135.793L117.600 67.896H-117.600ZM0 -155.192L134.400 77.596H-134.400ZM0 -174.591L151.200 87.295H-151.200ZM0 -193.990L168.000 96.995H-168.000ZM0 -213.389L184.800 106.694H-184.800ZM0 -232.788L201.600 116.394H-201.600ZM0 -252.187L218.400 126.093H-218.400ZM0 -271.586L235.200 135.793H-235.200ZM0 -290.985L252.000 145.492H-252.000Z" stroke="#94b4c0" stroke-opacity=".59" stroke-width=".7" fill="none"/>
+ <path d="M0-141V141M-122 70L122-70M-122-70L122 70" stroke="#dceaf0" stroke-dasharray="1 4" opacity=".52"/>
+ <path d="M0 -58.494L50.657 29.247H-50.657Z" fill="#bb173c" stroke="#ffc1d1" stroke-width="1.5"/>
+ <path d="M0 -58.494L50.657 29.247H-50.657Z" fill="url(#etch)"/>
+ <path d="M-154-91 Q-63-26 133-80L80-152H-135Z" fill="#ffffff" opacity=".06"/>
+ <path d="M-140 0H140" stroke="#eff4f6" opacity=".65" stroke-width=".8"/>
+ <path d="M0 0H100" stroke="#ff7999" stroke-width="2"/>
+ <g fill="none" stroke="#c9dfe8" stroke-width=".8" opacity=".65"><circle r="132"/><circle r="137"/><path d="M0-136v9M0 136v-9M-136 0h9M136 0h-9" stroke-width="1.7"/></g>
+ <path d="M-16.88 -29.25L-42 -52H-76" fill="none" stroke="#e3eff4" stroke-width="1"/>
+ <circle cx="-16.88" cy="-29.25" r="2.3" fill="#fff"/>
+ <g fill="#fff" text-anchor="middle" font-size="14" font-family="sans-serif" font-weight="700" paint-order="stroke" stroke="#102734" stroke-width="3">
+  <text x="-59" y="-58">D = 0</text><text y="-13">A</text><text x="100" y="-13">B</text>
+  <text id="sign" y="105">D = 0</text>
+ </g>
+ <g stroke="#fff" stroke-width="1.6" fill="#142d39"><circle r="4.3"/><circle cx="100" r="4.3"/></g>
+ <g id="pointer" transform="translate(33.77155,0)"><circle r="13" fill="#ee174d" opacity=".31"/><circle r="8.4" fill="#d1123f" stroke="white" stroke-width="1.8"/><circle r="2.8" fill="white"/></g>
+</g></g>
+<g font-family="DejaVu Sans,sans-serif" fill="#142d39">
+<text x="48" y="75" font-size="39" font-weight="700">Six-State Boundary</text>
+<text x="48" y="121" font-size="24">Mean error held at 28%</text>
+<g font-size="19" fill="#445e6b" text-anchor="middle">
+ <text x="135" y="197">X</text><text x="218" y="197">Y</text><text x="301" y="197">Z</text><text x="448" y="197">Margin D</text>
 </g>
-</svg>
+<g font-size="24" text-anchor="middle">
+ <text x="62" y="247" font-weight="700">A</text><text x="135" y="247">28%</text><text x="218" y="247">28%</text><text x="301" y="247">28%</text><text x="448" y="247" font-weight="700">−0.008</text>
+ <text x="62" y="300" font-weight="700">B</text><text x="135" y="300">23%</text><text x="218" y="300">28%</text><text x="301" y="300">33%</text><text x="448" y="300" font-weight="700">+0.019</text>
+</g>
+<text x="48" y="387" font-weight="700" font-size="23" fill="#b31d42">D = 0 at a shift of 1.68858 pp</text>
+</g></svg>

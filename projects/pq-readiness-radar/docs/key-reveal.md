@@ -1,5 +1,11 @@
 # Bitcoin Key-Reveal Lab
 
+## Reading the bit matrix
+
+[Inspect byte 3 of output 03](https://andrsbv.github.io/andrsbv/projects/pq-readiness-radar/docs/key-reveal-lab.html?byte=3). Each of the 20 columns shows eight bits from high to low. Dark marks are ones. Orange marks a difference from the output. The full row for the supplied 33-byte encoding differs in **79 of 160 bits**. The 65-byte encoding matches all 160. These distances describe the example hashes only. They say nothing about the difficulty of recovering a key.
+
+Select a column, move the slider with the arrow keys, or jump to the first byte with the most differences. The numbered byte runs from 1 to 20. The script offset starts at 0 and includes the opcodes that precede the hash. The optional `byte` parameter selects only the bundled example. The page never serializes edited inputs into a link.
+
 ## Inspect a public script
 
 In the browser, select output **03** and choose a byte under **Inside the output script**. The linked HASH160 chart follows the selection. Arrow keys, Home and End move the cursor. Offsets start at zero in the output script, and hash bytes are numbered 1 through 20. Compare outputs **01** and **02**. The same public-key hash starts at offsets 2 and 3 respectively.

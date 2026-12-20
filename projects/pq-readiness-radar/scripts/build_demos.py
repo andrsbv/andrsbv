@@ -29,7 +29,7 @@ def casebook(inventory, keys):
     script += '})();'
     digest = base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
     return ((lab / 'index.html').read_text()
-            .replace('@STYLE@', (lab / 'style.css').read_text())
+            .replace('@STYLE@', (lab / 'type.css').read_text() + '\n' + (lab / 'style.css').read_text())
             .replace('@VERSION@', __version__).replace('@DIGEST@', digest)
             .replace('@SCRIPT@', script))
 
