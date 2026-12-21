@@ -6,13 +6,16 @@ I build **Linux systems, security tools and scientific software**. I study compu
 
 ## Can reordering a JSON file change a quantum state estimate?
 
-I replayed two published tables through KwiatLab’s tomography software. Changing only the order of the records pushed **104 of 112 fits** past a matrix entry tolerance of 0.0001. With the proposed detector sort in [KwiatLab PR 71](https://github.com/KwiatLab/Quantum-Tomography/pull/71), all 112 matched their references.
+I [tested KwiatLab’s two-detector importer](https://github.com/KwiatLab/Quantum-Tomography/pull/71#issuecomment-7900875827) with two published photon-count tables. Shuffling the records pushed **104 of 112 fits** outside a 0.0001 tolerance. After KwiatLab merged [Timur Javid’s ordering fix](https://github.com/KwiatLab/Quantum-Tomography/pull/71), all 112 stayed within tolerance.
 
-[![Four photon counts routed to detector pairs. The base exceeded the 0.0001 tolerance in 104 of 112 files. The proposed revision exceeded it in none.](assets/detector-order.svg)](https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231)
+[![Four photon counts routed to detector pairs. The base exceeded the 0.0001 tolerance in 104 of 112 files. With the merged ordering fix, all 112 stayed within tolerance.](assets/detector-order.svg)](https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231)
 
-I also found a separate case where two outcomes claim the same detector IDs. My [validation patch and regression tests](https://github.com/andrsbv/six-state-boundary/blob/main/experiments/detectors/unique-detectors.patch) catch both file orders.
+I submitted two follow-up changes to **KwiatLab/Quantum-Tomography**.
 
-[Replay a file](https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231) · [Reproduce the results](https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md) · [Explorar en español](https://andrsbv.github.io/six-state-boundary/detectors.html?lang=es)
+- [#91 · Reject ambiguous detector IDs](https://github.com/KwiatLab/Quantum-Tomography/pull/91). A duplicate detector pair let two records trade places. The patch rejects all four malformed examples and preserves the 112 valid replay results.
+- [#90 · Restore the NumPy scoring function](https://github.com/KwiatLab/Quantum-Tomography/pull/90). Three tests cover fractional predictions and both zero-count limits. I compared the function with exact arithmetic in [136 optical cases](https://github.com/andrsbv/six-state-boundary/blob/main/docs/residuals.md).
+
+[Replay a file](https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231) · [Reproduce the results](https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md) · [Remove one measurement](https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY) · [Explorar en español](https://andrsbv.github.io/six-state-boundary/detectors.html?lang=es)
 
 ## Selected projects
 
