@@ -311,18 +311,46 @@ details .actions{margin-top:10px}
  #rates b{font-size:14px}
 }
 #probe .lens:active{cursor:grabbing}
+#contributions{grid-column:1/-1;display:grid;grid-template-columns:26% minmax(0,1fr);gap:5.2%;margin-top:clamp(58px,6.2vw,100px);border-top:2px solid var(--ink);padding-top:38px;scroll-margin-top:24px}
+#openSource{font-size:clamp(29px,3vw,42px)}
+.sectionCaption p{max-width:27ch;color:var(--muted);font-size:16px;margin-top:14px}
+.contribList,.contribList section{min-width:0}
+.contribList section+section{margin-top:30px;padding-top:24px;border-top:1px solid #a4b8c1}
+.contribList h3{font-size:clamp(23px,2.3vw,32px);line-height:1.13;max-width:33ch;letter-spacing:-.03em}
+.contribList p{font-size:17px;line-height:1.55;margin-top:12px;color:var(--muted);max-width:72ch}
+.contribList p a{color:var(--ink)}
+.contribList p a:hover{color:var(--red)}
+.statusline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 15px}
+.statusline h3{font-size:24px}
+.statusline span{font-weight:700;font-size:14px;color:var(--muted)}
+.detectorFigure{display:block;margin:20px 0 16px}
+.detectorFigure img{width:100%;height:auto;display:block}
+#about{margin-top:clamp(60px,6vw,100px)}
+@media(max-width:1060px){#contributions{grid-template-columns:25% minmax(0,1fr);gap:4%}}
+@media(max-width:880px){
+ #contributions{display:block;padding-top:26px}
+ .sectionCaption{margin-bottom:23px}
+ .sectionCaption p{max-width:56ch;font-size:15px;margin-top:8px}
+ .contribList p{font-size:16px}
+}
+@media(max-width:600px){
+ .contribList h3{font-size:22px}
+ .contribList .actions{gap:10px 17px}
+ .statusline span{font-size:13px}
+ .contribList p{font-size:15px}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 <header>
   <a href="https://andrsbv.github.io/" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M0 28 10 4h5l-4.8 12H16V4h7c8 0 10 8 5 12 6 4 3 12-4 12h-8v-7H8L5 28ZM21 9v5h2a2.5 2.5 0 0 0 0-5Zm0 10v4h3a2 2 0 0 0 0-4Z" fill-rule="evenodd" fill="currentColor"/></svg>andrsbv</a>
-  <nav class="links" aria-label="Main"><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
+  <nav class="links" aria-label="Main"><a href="#contributions">Open source</a><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
 </header>
 <main>
   <div class="bio">
     <h1>Andrés <br>Bohórquez</h1>
-    <p>I study computer science at ESPOL. I build tools for cryptography, software security and Linux.</p>
+    <p>I build Linux systems and scientific software. I study computer science at ESPOL and work in C++ and Python.</p>
     <span class="loc">Guayaquil, Ecuador</span>
     <nav class="index" aria-label="Selected work">
       <a href="#six"><svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 29 19 3 35 29Z M11 16H27L19 29Z M3 29 23 10 M35 29 15 10"/></svg><span>Six-State<span class="long"> Boundary</span></span></a>
@@ -380,7 +408,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="detectorExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay detector order</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -422,9 +450,9 @@ details .actions{margin-top:10px}
           <g id="cursor"><path stroke="#415f6d" d="M0 5V175" stroke-width="1.8"/><circle id="dot4" r="5" fill="#142d39"/><rect id="dot24" x="-5" width="10" height="10" fill="#b31d42"/></g>
         </svg>
         <label class="track" id="deadlineLabel"><input type="range" id="deadline" min="0" max="25000" step="1" value="10000" aria-label="Request deadline"><output id="duration" for="deadline"></output></label>
-        <div class="runbuttons"><button id="largest" class="command">Find widest gap</button><a class="try" href="demos/boundary-latency.html?v=70cdff3f08">Open both runs</a></div>
+        <div class="runbuttons"><button id="largest" class="command">Find widest gap</button><a class="try" href="demos/boundary-latency.html?v=16683f26bc">Open both runs</a></div>
       </div>
-      <div class="actions"><a id="orderExample" href="https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=10000#order">Compare streak lengths</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
+      <div class="actions"><a id="orderExample" href="https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?us=10000#order">Compare streak lengths</a><a id="replicas" href="https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?pair=3&amp;us=10000#order">Replay six more pairs</a><a href="https://github.com/andrsbv/boundary-http/blob/main/docs/architecture.md">Reactor design</a><a href="https://github.com/andrsbv/boundary-http">Source</a></div>
     </article>
     <article id="triage">
       <h2>URL Triage</h2>
@@ -445,6 +473,28 @@ details .actions{margin-top:10px}
       </div>
       <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/url-triage">Source and CLI</a></div>
     </article>
+  </section>
+  <section id="contributions" aria-labelledby="openSource">
+    <div class="sectionCaption">
+      <h2 id="openSource">Open source</h2>
+      <p>Research code, regression tests and changes merged into team projects.</p>
+    </div>
+    <div class="contribList">
+      <section aria-labelledby="orderHeading">
+        <h3 id="orderHeading">What happens when the same counts arrive in a different order?</h3>
+        <p>I tested <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">KwiatLab’s proposed detector sort</a> on 112 permutations of two published tables. On the older revision, 104 fits moved beyond tolerance. All 112 stayed within tolerance with the proposed sort.</p>
+        <a class="detectorFigure" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231"><img width="960" height="268" src="assets/detector-order.svg?v=90d7d11f40" alt="Replay the Illinois detector order. Each mark represents one tested file."></a>
+        <div class="actions"><a href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md">Methods and measurements</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/experiments/detectors/unique-detectors.patch">My duplicate ID patch</a></div>
+      </section>
+      <section aria-labelledby="apiHeading">
+        <div class="statusline"><h3 id="apiHeading">Suplaier Baier API</h3><span>Two merged changes</span></div>
+        <p>I added MySQL tables, integrity constraints and stored procedures for <a href="https://github.com/emjorome/suplaier-baier-api/pull/3">reward levels and reporting</a> and <a href="https://github.com/emjorome/suplaier-baier-api/pull/5">turning points into discounts</a>.</p>
+      </section>
+      <section aria-labelledby="oddsHeading">
+        <div class="statusline"><h3 id="oddsHeading">SciPy sample odds ratio</h3><span>Patch awaiting human review</span></div>
+        <p>A signed 64-bit product overflowed and turned a sample odds ratio of 4 negative. The <a href="https://github.com/andrsbv/six-state-boundary/tree/main/experiments/upstream">reproducer, fix and regression tests</a> are available in my repository.</p>
+      </section>
+    </div>
   </section>
   <section id="about" aria-labelledby="experience">
     <div><h2 id="experience">Experience</h2>

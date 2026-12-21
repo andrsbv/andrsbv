@@ -21,7 +21,9 @@ def stamp(match):
 def previews(page):
     """Keep the two numerical previews tied to the bundled fixtures."""
     viewer = (ROOT / "demos/boundary-latency.html").read_text(encoding="utf-8")
-    recordings = json.loads(re.search(r"^const recordings = (.+);$", viewer, re.M)[1])
+    pairs = json.loads(re.search(r"^const pairs = (.+);$", viewer, re.M)[1])
+    assert len(pairs) == 7 and all(len(pair) == 2 for pair in pairs)
+    recordings = pairs[0]
     assert [r["concurrency"] for r in recordings] == [4, 24]
     samples = [sorted(r["samples"]["values"]) for r in recordings]
     assert all(len(run) == 1000 and all(type(v) is int and v >= 0 for v in run) for run in samples)
