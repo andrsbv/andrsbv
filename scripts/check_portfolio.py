@@ -79,6 +79,10 @@ def exercise(browser, width):
     page.click("#boundaryPoint")
     expect(page.locator("#six .try")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
+    expect(page.locator("#detectorExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231")
+    expect(page.locator("#contributions .statusline")).to_have_count(2)
+    assert page.locator(".detectorFigure img").evaluate("el => el.complete && el.naturalWidth === 960")
     expect(page.locator("#marginalExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&lang=en#marginals")
     expect(page.locator("#precisionExample")).to_have_attribute(
@@ -155,6 +159,20 @@ def exercise(browser, width):
     assert [row["longest"] for row in orders] == [1, 15]
     share = orders[1]["reference"]
     assert abs(int(share["at_least"]) / int(share["all"]) - .00334022316272) < 1e-13
+    assert [row["bursts"] for row in orders] == [3, 224]
+    fixed = orders[1]["fixed_bursts"]
+    assert abs(int(fixed["at_least"]) / int(fixed["all"]) - 0.0133789624984) < 1e-13
+    expect(page.locator("#pairs button")).to_have_count(7)
+    for pair, longest in ((3, 14), (6, 7)):
+        page.locator("#pairs button").nth(pair).click()
+        expect(page.locator("#lane1 button")).to_contain_text(str(longest))
+        link = page.locator("#readingLink").get_attribute("href")
+        assert parse_qs(urlsplit(link).query)["pair"] == [str(pair)]
+        page.goto(link)
+        expect(page.locator("#pairs [aria-pressed=true]")).to_contain_text(f"Pair {pair}")
+        fits()
+    page.click("#reset")
+    expect(page.locator("#orderStats")).to_contain_text("1.3379%")
     page.press("#orderSlider", "Home")
     expect(page.locator("#ms")).to_have_value("0")
     expect(page.locator("#orderStats")).to_contain_text("100%")
