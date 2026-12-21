@@ -482,9 +482,15 @@ details .actions{margin-top:10px}
     <div class="contribList">
       <section aria-labelledby="orderHeading">
         <h3 id="orderHeading">What happens when the same counts arrive in a different order?</h3>
-        <p>I tested <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">KwiatLab’s proposed detector sort</a> on 112 permutations of two published tables. On the older revision, 104 fits moved beyond tolerance. All 112 stayed within tolerance with the proposed sort.</p>
+        <p>I <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71#issuecomment-7900875827">replayed 112 files</a> through KwiatLab’s tomography library. Changing the order of the counts moved 104 fits outside tolerance. After KwiatLab merged <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">Timur Javid’s fix</a>, all 112 stayed within tolerance.</p>
         <a class="detectorFigure" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231"><img width="960" height="268" src="assets/detector-order.svg?v=90d7d11f40" alt="Replay the Illinois detector order. Each mark represents one tested file."></a>
-        <div class="actions"><a href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md">Methods and measurements</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/experiments/detectors/unique-detectors.patch">My duplicate ID patch</a></div>
+        <div class="actions"><a href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md">Methods and measurements</a></div>
+      </section>
+      <section aria-labelledby="kwiatHeading">
+        <div class="statusline"><h3 id="kwiatHeading">KwiatLab / Quantum-Tomography</h3><span>Two pull requests submitted</span></div>
+        <p><a id="duplicatePR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/91">#91 · Duplicate detector IDs</a>. Two outcomes could claim the same detector pair. The patch catches both file orders and preserves every valid replay result.</p>
+        <p><a id="numpyPR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/90">#90 · NumPy compatibility</a>. I fixed a scoring function that failed on the supported NumPy version and tested both cases for zero predictions.</p>
+        <div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/residuals.md">Check 136 optical cases</a></div>
       </section>
       <section aria-labelledby="apiHeading">
         <div class="statusline"><h3 id="apiHeading">Suplaier Baier API</h3><span>Two merged changes</span></div>

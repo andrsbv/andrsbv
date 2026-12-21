@@ -1,7 +1,7 @@
 """Render the GitHub README figure from the public detector replay CSVs.
 
 Use the experiments/detectors directory of andrsbv/six-state-boundary
-revision 06015c399a461d8aa3664b0a555709ad5459dca4. No network or packages.
+revision f864e1b765562fd3f8e7d4cb33e6a77200c33489. No network or packages.
 """
 import argparse
 import csv

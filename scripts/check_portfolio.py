@@ -81,7 +81,12 @@ def exercise(browser, width):
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
     expect(page.locator("#detectorExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231")
-    expect(page.locator("#contributions .statusline")).to_have_count(2)
+    expect(page.locator("#contributions .statusline")).to_have_count(3)
+    for element, number in [("duplicatePR", 91), ("numpyPR", 90)]:
+        expect(page.locator("#"+element)).to_have_attribute(
+            "href", f"https://github.com/KwiatLab/Quantum-Tomography/pull/{number}")
+    expect(page.locator("#residualExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY")
     assert page.locator(".detectorFigure img").evaluate("el => el.complete && el.naturalWidth === 960")
     expect(page.locator("#marginalExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&lang=en#marginals")
