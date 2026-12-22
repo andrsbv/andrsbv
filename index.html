@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Andrés Bohórquez studies computer science at ESPOL. Explore his work on six-state QKD, Bitcoin public keys, workflow review and Linux performance.">
+<meta name="description" content="Andrés Bohórquez builds Linux systems and scientific software. Explore photon-count data, interactive experiments and open-source contributions.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-Yjzg1ZY4bhGhLS2NUVGK0rMkoMUb0T45kTauabXLQ4E='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-P0g6cy8fefJbdiTtGc9f/+j3AJxnd6Www4TDO6aqZzw='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -339,6 +339,48 @@ details .actions{margin-top:10px}
  .statusline span{font-size:13px}
  .contribList p{font-size:15px}
 }
+#photonTest>.actions{margin-top:16px}
+#copyLab{background:var(--ink);color:var(--white);margin:22px 0;padding:clamp(16px,2.3vw,34px);font-size:15px}
+.copyTools,.trialControls,.trialKey{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
+#copyLab label{display:flex;gap:8px;align-items:center}
+#copyLab select{background:#244552;border:1px solid #819eac;color:var(--white);font:700 15px "DM Sans",sans-serif;padding:7px;min-height:38px}
+#reversePair{padding:10px 18px;background:#fbfdfe;color:var(--ink);margin-left:auto}
+#reversePair:hover{background:#ffb4c4}
+#copyLab :focus-visible{outline:3px solid #ffb4c4;outline-offset:3px}
+#trialResults{border-block:1px solid #476771;margin-block:20px 16px;padding:16px 0}
+.trialRow{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;color:#c5d8df}
+.trialRow+.trialRow{margin-top:6px}
+.trialRow>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.trialRow b{display:block;font:700 clamp(19px,2.15vw,31px)/1.55 var(--heading);color:var(--white);text-align:center;background:#234451;letter-spacing:-.02em}
+.trialRow .changed{color:#ffd0d9;background:#6c2b43}
+#caseOutcome{margin-top:12px;font-size:15px}
+.trialControls{justify-content:space-between}
+#trialStrip{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin:17px 0 10px}
+#trialStrip i{height:18px;background:#ff9eb4;cursor:pointer}
+#trialStrip i:hover{outline:1px solid white;outline-offset:1px}
+#trialStrip .same{background:#a4cddf}
+#trialStrip .current{outline:2px solid white;outline-offset:2px}
+.trialKey{color:#c9dce3;font-size:13px;gap:8px 16px}
+.trialKey span:last-child{margin-left:auto}
+.trialKey span:not(:last-child):before{display:inline-block;content:"";width:9px;height:9px;background:#ff9eb4;margin-right:7px}
+.trialKey span:first-child:before{background:#a4cddf}
+@media(max-width:620px){
+ .trialRow{grid-template-columns:1fr;gap:4px;font-size:14px}
+ #copyLab{font-size:14px}
+ #reversePair{width:100%;margin:4px 0 0}
+ #copyLab label{gap:6px}
+ .copyTools{gap:9px}
+ #trialStrip{gap:3px}
+ #trialStrip .current{outline-offset:1px}
+ #matchTotal{font-size:14px}
+ .trialKey{gap:6px 14px;font-size:12px}
+ .trialKey span:last-child{width:100%;margin-left:0}
+}
+@media(max-width:375px){
+ .trialRow b{font-size:17px}
+ #copyLab select{font-size:13px;padding:5px}
+ .copyTools{justify-content:space-between;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -350,7 +392,7 @@ details .actions{margin-top:10px}
 <main>
   <div class="bio">
     <h1>Andrés <br>Bohórquez</h1>
-    <p>I build Linux systems and scientific software. I study computer science at ESPOL and work in C++ and Python.</p>
+    <p>I build Linux systems in C++ and scientific tools in Python. I study computer science at ESPOL.</p>
     <span class="loc">Guayaquil, Ecuador</span>
     <nav class="index" aria-label="Selected work">
       <a href="#six"><svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 29 19 3 35 29Z M11 16H27L19 29Z M3 29 23 10 M35 29 15 10"/></svg><span>Six-State<span class="long"> Boundary</span></span></a>
@@ -408,7 +450,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="detectorExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay detector order</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#contributions">Test duplicate detector IDs</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="detectorExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay detector order</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -477,18 +519,41 @@ details .actions{margin-top:10px}
   <section id="contributions" aria-labelledby="openSource">
     <div class="sectionCaption">
       <h2 id="openSource">Open source</h2>
-      <p>Research code, regression tests and changes merged into team projects.</p>
+      <p>Experiments you can repeat, patches I’ve submitted and changes merged by other teams.</p>
     </div>
     <div class="contribList">
+      <section aria-labelledby="copyHeading" id="photonTest">
+        <h3 id="copyHeading">When does a bad file return the right counts?</h3>
+        <p>I found that KwiatLab’s importer accepted two outcomes with the same detector pair. The importer sorted by that ID and kept tied rows in file order. Change the copied ID or swap the two rows to see when the error becomes visible.</p>
+        <div id="copyLab" hidden>
+          <div class="copyTools">
+            <label>Copy ID from <select id="donor"><option>HH</option><option>HV</option><option>VH</option><option>VV</option></select></label>
+            <label>to <select id="recipient"></select></label>
+            <button id="reversePair">Swap tied rows</button>
+          </div>
+          <div id="trialResults" aria-live="polite">
+            <div class="trialRow"><span>Reference</span><div id="referenceCounts"></div></div>
+            <div class="trialRow"><span>Imported</span><div id="importedCounts"></div></div>
+            <div id="caseOutcome"></div>
+          </div>
+          <div class="trialControls">
+            <label>File order <select id="fileOrder"></select></label>
+            <span id="matchTotal"></span>
+          </div>
+          <div id="trialStrip" aria-hidden="true"></div>
+          <div class="trialKey"><span>Counts match</span><span>Counts change</span><span>Illinois · ZZ</span></div>
+        </div>
+        <p>Only neighboring columns can tie and still land in the right order. That happens in half the orders for those neighbors. Across two published tables and all 12 ways to copy an ID, <strong>1,296 of 5,184 trials</strong> still matched. <a id="duplicatePR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/91">My proposed check in #91</a> caught all 5,184 duplicates and kept all 432 valid controls.</p>
+        <div class="actions"><a id="collisionExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate">Try the HH and HV example</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md#checking-for-duplicate-detector-ids">Reproduce the trials</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/sixstate/detector_audit.py">Python audit</a></div>
+      </section>
       <section aria-labelledby="orderHeading">
-        <h3 id="orderHeading">What happens when the same counts arrive in a different order?</h3>
-        <p>I <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71#issuecomment-7900875827">replayed 112 files</a> through KwiatLab’s tomography library. Changing the order of the counts moved 104 fits outside tolerance. After KwiatLab merged <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">Timur Javid’s fix</a>, all 112 stayed within tolerance.</p>
+        <h3 id="orderHeading">Testing the ordering fix on valid files</h3>
+        <p>I <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71#issuecomment-7900875827">tested 112 valid files</a> in KwiatLab’s tomography library. Changing the order of the counts moved 104 fits outside tolerance. After KwiatLab merged <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">Timur Javid’s fix</a>, all 112 stayed within tolerance.</p>
         <a class="detectorFigure" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231"><img width="960" height="268" src="assets/detector-order.svg?v=90d7d11f40" alt="Replay the Illinois detector order. Each mark represents one tested file."></a>
         <div class="actions"><a href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md">Methods and measurements</a></div>
       </section>
       <section aria-labelledby="kwiatHeading">
-        <div class="statusline"><h3 id="kwiatHeading">KwiatLab / Quantum-Tomography</h3><span>Two pull requests submitted</span></div>
-        <p><a id="duplicatePR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/91">#91 · Duplicate detector IDs</a>. Two outcomes could claim the same detector pair. The patch catches both file orders and preserves every valid replay result.</p>
+        <div class="statusline"><h3 id="kwiatHeading">KwiatLab / Quantum-Tomography</h3><span>NumPy fix submitted</span></div>
         <p><a id="numpyPR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/90">#90 · NumPy compatibility</a>. I fixed a scoring function that failed on the supported NumPy version and tested both cases for zero predictions.</p>
         <div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/residuals.md">Check 136 optical cases</a></div>
       </section>
@@ -497,7 +562,7 @@ details .actions{margin-top:10px}
         <p>I added MySQL tables, integrity constraints and stored procedures for <a href="https://github.com/emjorome/suplaier-baier-api/pull/3">reward levels and reporting</a> and <a href="https://github.com/emjorome/suplaier-baier-api/pull/5">turning points into discounts</a>.</p>
       </section>
       <section aria-labelledby="oddsHeading">
-        <div class="statusline"><h3 id="oddsHeading">SciPy sample odds ratio</h3><span>Patch awaiting human review</span></div>
+        <div class="statusline"><h3 id="oddsHeading">SciPy sample odds ratio</h3><span>Local patch</span></div>
         <p>A signed 64-bit product overflowed and turned a sample odds ratio of 4 negative. The <a href="https://github.com/andrsbv/six-state-boundary/tree/main/experiments/upstream">reproducer, fix and regression tests</a> are available in my repository.</p>
       </section>
     </div>
@@ -518,6 +583,71 @@ details .actions{margin-top:10px}
 <script>
 (() => {
   "use strict";
+  function detectorExample() {
+    // Illinois ZZ in canonical detector order. Equal ranks preserve file order.
+    const labels = ["HH","HV","VH","VV"], counts = [40230,150,220,39094];
+    const byId = id => document.getElementById(id);
+    const from = byId("donor"), to = byId("recipient"), picker = byId("fileOrder");
+    function permutations(list) {
+      if (!list.length) return [[]];
+      return list.flatMap(x => permutations(list.filter(y => y !== x)).map(rest => [x,...rest]));
+    }
+    const orders = permutations([0,1,2,3]);
+    orders.forEach((order,i) => picker.add(new Option(
+      (i+1)+" · "+order.map(j => labels[j]).join(" "),String(i))));
+    function fill(id,values) {
+      byId(id).replaceChildren(...values.map((value,i) => {
+        const cell=document.createElement("b");
+        cell.textContent=value.toLocaleString("en-US");
+        cell.classList.toggle("changed",value!==counts[i]);
+        return cell;
+      }));
+    }
+    function render() {
+      const src=labels.indexOf(from.value), dst=labels.indexOf(to.value);
+      const rank=i => i===dst ? src : i;
+      const rows=orders.map(order => order.slice().sort((a,b) => rank(a)-rank(b)).map(i => counts[i]));
+      const matches=rows.map(row => row.every((n,i) => counts[i]===n));
+      const active=picker.selectedIndex;
+      fill("importedCounts",rows[active]);
+      byId("caseOutcome").textContent=matches[active]
+        ? "All four counts match despite the duplicate. Swap the tied rows."
+        : "The duplicate changed the count order. The total is still "+
+          counts.reduce((a,b) => a+b,0).toLocaleString("en-US")+".";
+      byId("matchTotal").textContent=matches.filter(Boolean).length+" of 24 orders match";
+      byId("trialStrip").replaceChildren(...matches.map((same,i) => {
+        const mark=document.createElement("i");
+        mark.classList.toggle("same",same);
+        mark.classList.toggle("current",i===active);
+        mark.title=picker.options[i].text+(same?" · counts match":" · counts change");
+        mark.onclick=() => {picker.selectedIndex=i;render()};
+        return mark;
+      }));
+      byId("collisionExample").href="https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate"+
+        (src===0&&dst===1&&orders[active].indexOf(1)<orders[active].indexOf(0)?"&swap=1":"");
+    }
+    function recipients() {
+      const previous=to.value;
+      const choices=labels.filter(label => label!==from.value);
+      to.replaceChildren(...choices.map(label => new Option(label)));
+      if (choices.includes(previous)) to.value=previous;
+      render();
+    }
+    byId("reversePair").onclick=() => {
+      const order=orders[picker.selectedIndex].slice();
+      const a=order.indexOf(labels.indexOf(from.value)), b=order.indexOf(labels.indexOf(to.value));
+      [order[a],order[b]]=[order[b],order[a]];
+      picker.selectedIndex=orders.findIndex(test => test.every((v,i) => v===order[i]));
+      render();
+    };
+    from.onchange=recipients;
+    to.onchange=picker.onchange=render;
+    fill("referenceCounts",counts);
+    recipients();
+    byId("copyLab").hidden=false;
+  }
+  detectorExample();
+
   const links = [...document.querySelectorAll(".index a")];
   const projects = links.map(link => document.getElementById(link.hash.slice(1)));
   function select(link) {

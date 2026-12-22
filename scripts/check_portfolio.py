@@ -11,6 +11,43 @@ from playwright.sync_api import sync_playwright, expect
 HOME = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
 
 
+def check_detector_example(page, width):
+    expect(page.locator("#copyLab")).to_be_visible()
+    expect(page.locator("#fileOrder option")).to_have_count(24)
+    expect(page.locator("#importedCounts b")).to_have_text(["40,230", "150", "220", "39,094"])
+    expect(page.locator("#matchTotal")).to_have_text("12 of 24 orders match")
+    page.click("#reversePair")
+    expect(page.locator("#importedCounts b")).to_have_text(["150", "40,230", "220", "39,094"])
+    expect(page.locator("#collisionExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate&swap=1")
+    page.locator("#trialStrip i").first.click()
+    expect(page.locator("#importedCounts .changed")).to_have_count(0)
+    page.select_option("#recipient", "VV")
+    expect(page.locator("#matchTotal")).to_have_text("0 of 24 orders match")
+    page.select_option("#fileOrder", "23")
+    expect(page.locator("#importedCounts b")).to_have_text(["39,094", "40,230", "150", "220"])
+    if width == 1366:
+        # Count every directed copy once. Only neighboring columns can tie
+        # without forcing a reordering, and then only in half the orders.
+        labels = ["HH", "HV", "VH", "VV"]
+        matches = 0
+        for i, source in enumerate(labels):
+            page.select_option("#donor", source)
+            options = page.locator("#recipient option").all_text_contents()
+            assert options == [s for s in labels if s != source]
+            for target in options:
+                page.select_option("#recipient", target)
+                count = page.locator("#trialStrip .same").count()
+                assert count == (12 if abs(i - labels.index(target)) == 1 else 0)
+                matches += count
+        assert matches == 72
+    page.select_option("#donor", "HH")
+    page.select_option("#recipient", "HV")
+    page.select_option("#fileOrder", "0")
+    expect(page.locator("#collisionExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate")
+
+
 def exercise(browser, width):
     page = browser.new_page(viewport={"width": width, "height": 900}, accept_downloads=True)
     errors = []
@@ -88,6 +125,8 @@ def exercise(browser, width):
     expect(page.locator("#residualExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY")
     assert page.locator(".detectorFigure img").evaluate("el => el.complete && el.naturalWidth === 960")
+    check_detector_example(page, width)
+    fits()
     expect(page.locator("#marginalExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&lang=en#marginals")
     expect(page.locator("#precisionExample")).to_have_attribute(
