@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 248" width="960" height="248" role="img">
+<title>Two rows with one detector ID</title>
+<desc>Exchanging HH and HV changes which of the two counts appears first in the Illinois ZZ setting. Across two tables, 1,296 of 5,184 malformed trials still produced the original counts.</desc>
+<rect width="960" height="248" fill="#112a38"/>
+<path d="M465 26V222" stroke="#527384"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f5fbff">
+<g font-size="22" font-weight="700">
+<text x="28" y="44">Illinois · detector pair (0,1)</text>
+<text x="500" y="44">5,184 trials with a duplicated ID</text>
+</g>
+<g font-size="18" fill="#bdd2de">
+<text x="28" y="86">File order</text>
+<text x="218" y="86">First count</text>
+<text x="433" y="86" text-anchor="end">Second</text>
+</g>
+<path d="M28 99H433M28 159H433" stroke="#385563"/>
+<g font-size="22">
+<text x="28" y="138">HH</text><text x="105" y="138">HV</text>
+<text x="28" y="199">HV</text><text x="105" y="199">HH</text>
+</g>
+<path d="M68 130H94m-7 -7 7 7 -7 7 M68 191H94m-7 -7 7 7 -7 7" fill="none" stroke="#b7d1dd" stroke-width="2.5"/>
+<g font-size="29" font-weight="700" text-anchor="end">
+<text x="304" y="139" fill="#ffa4b7">40,230</text><text x="433" y="139">150</text>
+<text x="304" y="200">150</text><text x="433" y="200" fill="#ffa4b7">40,230</text>
+</g>
+<rect x="500" y="76" width="309" height="28" fill="#ffa4b7"/>
+<rect x="813" y="76" width="103" height="28" fill="#a4c9db"/>
+<g font-size="21">
+<rect x="500" y="135" width="14" height="14" fill="#ffa4b7"/>
+<text x="528" y="150">Counts changed</text>
+<rect x="500" y="182" width="14" height="14" fill="#a4c9db"/>
+<text x="528" y="197">Counts matched</text>
+</g>
+<g font-size="25" font-weight="700" text-anchor="end">
+<text x="916" y="151">3,888 · 75%</text>
+<text x="916" y="198">1,296 · 25%</text>
+</g></g></svg>
