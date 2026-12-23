@@ -1,6 +1,6 @@
 # Andrés Bohórquez
 
-I study computer science at **ESPOL** and build Linux servers in C++ and security tools in Python. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing reports and built dashboards in Power BI.
+I study computer science at **ESPOL** and focus on **software security**. I build Python tools to trace untrusted inputs through GitHub Actions workflows. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing.
 
 [**Interactive portfolio**](https://andrsbv.github.io/andrsbv/) · [Experience](https://andrsbv.github.io/#experience) · [LinkedIn](https://www.linkedin.com/in/andr3sbv/) · [Email](mailto:andres.bohorquez.villao23@gmail.com)
 
@@ -10,7 +10,7 @@ I study computer science at **ESPOL** and build Linux servers in C++ and securit
 | --- | --- | --- |
 | [Six-State Boundary](https://github.com/andrsbv/six-state-boundary) | Two optical channels have the same mean error. Move error between axes to see when their predictions diverge. | [Optical bench](https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge) |
 | [Boundary HTTP](https://github.com/andrsbv/boundary-http) | C++20, epoll and bounded workers. Compare two runs with similar deadline miss rates and very different streaks. | [Latency traces](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?pair=3&us=10000#order) |
-| [Workflow Trust Auditor](https://github.com/andrsbv/workflow-trust-auditor) | Trace an input across four GitHub Actions files and [replace a saved report](https://github.com/andrsbv/workflow-trust-auditor#replace-a-saved-report). | [Review the diff](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/#render/split) |
+| [Workflow Trust Auditor](https://github.com/andrsbv/workflow-trust-auditor) | Follow a pull request title across four files and check how the fix keeps it out of shell code. [Report integrity tests](https://github.com/andrsbv/workflow-trust-auditor/blob/main/tests/test_output.py). | [Review the diff](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/#render/split) |
 
 ## Open source and experiments
 
