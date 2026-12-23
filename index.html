@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Andrés Bohórquez builds Linux systems and scientific software. Explore photon-count data, interactive experiments and open-source contributions.">
+<meta name="description" content="Andrés Bohórquez builds Linux systems and scientific software. Explore optical measurements, server latency and numerical tests for D3 and SciPy.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-P0g6cy8fefJbdiTtGc9f/+j3AJxnd6Www4TDO6aqZzw='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-/bZiClG/CNCLL8ZxNW/pTRubHjKCsZ1UBkDX9utcLko='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -312,7 +312,6 @@ details .actions{margin-top:10px}
 }
 #probe .lens:active{cursor:grabbing}
 #contributions{grid-column:1/-1;display:grid;grid-template-columns:26% minmax(0,1fr);gap:5.2%;margin-top:clamp(58px,6.2vw,100px);border-top:2px solid var(--ink);padding-top:38px;scroll-margin-top:24px}
-#openSource{font-size:clamp(29px,3vw,42px)}
 .sectionCaption p{max-width:27ch;color:var(--muted);font-size:16px;margin-top:14px}
 .contribList,.contribList section{min-width:0}
 .contribList section+section{margin-top:30px;padding-top:24px;border-top:1px solid #a4b8c1}
@@ -323,8 +322,6 @@ details .actions{margin-top:10px}
 .statusline{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 15px}
 .statusline h3{font-size:24px}
 .statusline span{font-weight:700;font-size:14px;color:var(--muted)}
-.detectorFigure{display:block;margin:20px 0 16px}
-.detectorFigure img{width:100%;height:auto;display:block}
 #about{margin-top:clamp(60px,6vw,100px)}
 @media(max-width:1060px){#contributions{grid-template-columns:25% minmax(0,1fr);gap:4%}}
 @media(max-width:880px){
@@ -339,47 +336,55 @@ details .actions{margin-top:10px}
  .statusline span{font-size:13px}
  .contribList p{font-size:15px}
 }
-#photonTest>.actions{margin-top:16px}
-#copyLab{background:var(--ink);color:var(--white);margin:22px 0;padding:clamp(16px,2.3vw,34px);font-size:15px}
-.copyTools,.trialControls,.trialKey{display:flex;gap:10px 14px;align-items:center;flex-wrap:wrap}
-#copyLab label{display:flex;gap:8px;align-items:center}
-#copyLab select{background:#244552;border:1px solid #819eac;color:var(--white);font:700 15px "DM Sans",sans-serif;padding:7px;min-height:38px}
-#reversePair{padding:10px 18px;background:#fbfdfe;color:var(--ink);margin-left:auto}
-#reversePair:hover{background:#ffb4c4}
-#copyLab :focus-visible{outline:3px solid #ffb4c4;outline-offset:3px}
-#trialResults{border-block:1px solid #476771;margin-block:20px 16px;padding:16px 0}
-.trialRow{display:grid;grid-template-columns:105px minmax(0,1fr);align-items:center;color:#c5d8df}
-.trialRow+.trialRow{margin-top:6px}
-.trialRow>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-.trialRow b{display:block;font:700 clamp(19px,2.15vw,31px)/1.55 var(--heading);color:var(--white);text-align:center;background:#234451;letter-spacing:-.02em}
-.trialRow .changed{color:#ffd0d9;background:#6c2b43}
-#caseOutcome{margin-top:12px;font-size:15px}
-.trialControls{justify-content:space-between}
-#trialStrip{display:grid;grid-template-columns:repeat(24,1fr);gap:4px;margin:17px 0 10px}
-#trialStrip i{height:18px;background:#ff9eb4;cursor:pointer}
-#trialStrip i:hover{outline:1px solid white;outline-offset:1px}
-#trialStrip .same{background:#a4cddf}
-#trialStrip .current{outline:2px solid white;outline-offset:2px}
-.trialKey{color:#c9dce3;font-size:13px;gap:8px 16px}
-.trialKey span:last-child{margin-left:auto}
-.trialKey span:not(:last-child):before{display:inline-block;content:"";width:9px;height:9px;background:#ff9eb4;margin-right:7px}
-.trialKey span:first-child:before{background:#a4cddf}
-@media(max-width:620px){
- .trialRow{grid-template-columns:1fr;gap:4px;font-size:14px}
- #copyLab{font-size:14px}
- #reversePair{width:100%;margin:4px 0 0}
- #copyLab label{gap:6px}
- .copyTools{gap:9px}
- #trialStrip{gap:3px}
- #trialStrip .current{outline-offset:1px}
- #matchTotal{font-size:14px}
- .trialKey{gap:6px 14px;font-size:12px}
- .trialKey span:last-child{width:100%;margin-left:0}
+#studies{font-size:clamp(29px,3vw,42px)}
+.sectionCaption nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px;font-size:15px}
+.contribList section{scroll-margin-top:32px}
+.contribList .actions{margin-top:18px}
+.contribList strong{color:var(--ink)}
+.study{margin:21px 0 16px;padding:clamp(16px,2vw,31px);background:var(--ink);color:var(--white);font-size:16px}
+.studyControls{display:flex;flex-wrap:wrap;gap:4px}
+.studyControls button{flex:1;min-height:43px;padding:9px 8px;background:#2a4a59;line-height:1.24;font-weight:500}
+.studyControls [aria-pressed=true]{color:var(--ink);background:#f6fbfd;font-weight:700}
+.studyControls button:hover,#flip:hover{background:#ffd4df;color:var(--ink)}
+.study :focus-visible{outline:3px solid #ffabba;outline-offset:3px}
+#readingX,.legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
+#readingX{margin:20px 0 17px;color:#d3e2ea}
+#probeX{font:700 clamp(18px,2vw,25px) var(--mono);color:var(--white);letter-spacing:-.025em}
+.binRow{display:grid;grid-template-columns:18% 41% 41%;align-items:center;border-bottom:1px solid #527283}
+.binRow>div{height:56px;display:flex;align-items:center;gap:9px;justify-content:center;background:#193746}
+.binRow>:nth-child(3){border-left:1px dashed #87a9b9}
+.binHeader>span{text-align:center;font-size:14px;color:#c6dce6;padding-bottom:9px}
+.binRow i,.binRow b,.legend span:before{content:"";display:inline-block;width:19px;height:19px;background:#ff9eb4;border-radius:50%}
+.binRow b,.legend span+span:before{background:#c0e0ee;border-radius:0}
+.legend{font-size:14px;color:#d2e1e7;margin:14px 0 0}
+.legend span:before{width:10px;height:10px;margin-right:7px}
+.study>output{display:block;line-height:1.45;margin-top:18px}
+.oddsGrid{display:grid;grid-template-columns:1.3fr 1fr;gap:7%;align-items:center;margin-top:22px}
+#cells{width:100%;font-size:clamp(14px,1.35vw,19px);border-spacing:4px}
+#cells td{padding:11px 3px;text-align:center;background:#294957}
+#cells .large{background:#daebf2;color:var(--ink);font-weight:700}
+#flip{font-size:15px;text-decoration:underline;text-underline-offset:4px;min-height:40px;padding:0 6px}
+#ratioReadings{display:grid;gap:2px;font-size:14px;color:#c7d9e1}
+#ratioReadings b{font:700 clamp(25px,2.6vw,39px)/1.2 var(--heading);color:white}
+#ratioReadings .negative{color:#ffabbf}
+#exactRatio+span,#signedRatio+span{margin-top:12px}
+#ratioNote{border-top:1px solid #527283;padding-top:14px}
+@media(max-width:690px){
+ .study{font-size:15px}
+ .studyControls button{font-size:14px}
+ .oddsGrid{grid-template-columns:1fr;gap:10px}
+ #ratioReadings{grid-template-columns:1.5fr 1fr;align-items:center;gap:6px}
+ #ratioReadings b{text-align:right;overflow-wrap:anywhere;font-size:21px}
+ #signedRatio+span{margin-top:0}
+ #cells{font-size:16px}
+ .binRow{grid-template-columns:22% 39% 39%;font-size:14px}
+ #readingX{gap:6px 16px}
 }
-@media(max-width:375px){
- .trialRow b{font-size:17px}
- #copyLab select{font-size:13px;padding:5px}
- .copyTools{justify-content:space-between;gap:6px}
+@media(max-width:390px){
+ .study{padding:13px;font-size:14px}
+ .studyControls button{padding:8px 3px;font-size:13px}
+ .binRow,.binHeader>span,.legend,#ratioReadings{font-size:12px}
+ #cells{font-size:14px}
 }
 </style>
 </head>
@@ -387,12 +392,12 @@ details .actions{margin-top:10px}
 <a class="skip" href="#work">Skip to projects</a>
 <header>
   <a href="https://andrsbv.github.io/" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M0 28 10 4h5l-4.8 12H16V4h7c8 0 10 8 5 12 6 4 3 12-4 12h-8v-7H8L5 28ZM21 9v5h2a2.5 2.5 0 0 0 0-5Zm0 10v4h3a2 2 0 0 0 0-4Z" fill-rule="evenodd" fill="currentColor"/></svg>andrsbv</a>
-  <nav class="links" aria-label="Main"><a href="#contributions">Open source</a><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
+  <nav class="links" aria-label="Main"><a href="#contributions">Numerical tests</a><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
 </header>
 <main>
   <div class="bio">
     <h1>Andrés <br>Bohórquez</h1>
-    <p>I build Linux systems in C++ and scientific tools in Python. I study computer science at ESPOL.</p>
+    <p>I build Linux servers in C++ and scientific tools in Python. I study computer science at ESPOL.</p>
     <span class="loc">Guayaquil, Ecuador</span>
     <nav class="index" aria-label="Selected work">
       <a href="#six"><svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 29 19 3 35 29Z M11 16H27L19 29Z M3 29 23 10 M35 29 15 10"/></svg><span>Six-State<span class="long"> Boundary</span></span></a>
@@ -450,7 +455,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#contributions">Test duplicate detector IDs</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="detectorExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay detector order</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#contributions">Explore D3 and SciPy</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -516,54 +521,57 @@ details .actions{margin-top:10px}
       <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/url-triage">Source and CLI</a></div>
     </article>
   </section>
-  <section id="contributions" aria-labelledby="openSource">
+  <section id="contributions" aria-labelledby="studies">
     <div class="sectionCaption">
-      <h2 id="openSource">Open source</h2>
-      <p>Experiments you can repeat, patches I’ve submitted and changes merged by other teams.</p>
+      <h2 id="studies">Numerical tests</h2>
+      <p>Two ways a calculation can go wrong at a boundary. Change one value and compare the results.</p>
+      <nav aria-label="Numerical tests"><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
-      <section aria-labelledby="copyHeading" id="photonTest">
-        <h3 id="copyHeading">When does a bad file return the right counts?</h3>
-        <p>I found that KwiatLab’s importer accepted two outcomes with the same detector pair. The importer sorted by that ID and kept tied rows in file order. Change the copied ID or swap the two rows to see when the error becomes visible.</p>
-        <div id="copyLab" hidden>
-          <div class="copyTools">
-            <label>Copy ID from <select id="donor"><option>HH</option><option>HV</option><option>VH</option><option>VV</option></select></label>
-            <label>to <select id="recipient"></select></label>
-            <button id="reversePair">Swap tied rows</button>
+      <section id="histogram" aria-labelledby="histTitle">
+        <div class="statusline"><h3 id="histTitle">D3 · Which bin gets the point?</h3><span>Independent verification</span></div>
+        <p>In JavaScript, <code>0.3 * 3</code> lands one floating-point step below <code>0.9</code>. A histogram can round both values into the same bin. Move the first point one step at a time. The other stays at 0.9.</p>
+        <div class="study" id="binLab" hidden>
+          <div class="studyControls" role="group" aria-label="First point relative to 0.9">
+            <button aria-pressed="true">Just below</button>
+            <button aria-pressed="false">At 0.9</button>
+            <button aria-pressed="false">Just above</button>
           </div>
-          <div id="trialResults" aria-live="polite">
-            <div class="trialRow"><span>Reference</span><div id="referenceCounts"></div></div>
-            <div class="trialRow"><span>Imported</span><div id="importedCounts"></div></div>
-            <div id="caseOutcome"></div>
+          <div id="readingX"><span>First point</span><output id="probeX"></output></div>
+          <div id="binDisplay" aria-hidden="true">
+            <div class="binRow binHeader"><span></span><span>[0.8, 0.9)</span><span>[0.9, 1]</span></div>
+            <div class="binRow" id="rowBefore"><span>Base</span><div></div><div></div></div>
+            <div class="binRow" id="rowAfter"><span>PR 296</span><div></div><div></div></div>
           </div>
-          <div class="trialControls">
-            <label>File order <select id="fileOrder"></select></label>
-            <span id="matchTotal"></span>
-          </div>
-          <div id="trialStrip" aria-hidden="true"></div>
-          <div class="trialKey"><span>Counts match</span><span>Counts change</span><span>Illinois · ZZ</span></div>
+          <div class="legend"><span>First point</span><span>Fixed point</span></div>
+          <output id="binReport" role="status"></output>
         </div>
-        <p>Only neighboring columns can tie and still land in the right order. That happens in half the orders for those neighbors. Across two published tables and all 12 ways to copy an ID, <strong>1,296 of 5,184 trials</strong> still matched. <a id="duplicatePR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/91">My proposed check in #91</a> caught all 5,184 duplicates and kept all 432 valid controls.</p>
-        <div class="actions"><a id="collisionExample" href="https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate">Try the HH and HV example</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md#checking-for-duplicate-detector-ids">Reproduce the trials</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/sixstate/detector_audit.py">Python audit</a></div>
+        <p>I checked <strong>36,166 inputs per revision</strong> against Python’s binary search. All 2,527 differences occurred just below an edge. <a href="https://github.com/d3/d3-array/pull/296">Fil’s proposed fix</a> matched the reference throughout. This preview models the two bins around 0.9. The study ran the actual D3 source.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/numerical-checks#d3-histogram-boundaries">Run the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/numerical-checks/assignments.csv">325 configurations</a></div>
       </section>
-      <section aria-labelledby="orderHeading">
-        <h3 id="orderHeading">Testing the ordering fix on valid files</h3>
-        <p>I <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71#issuecomment-7900875827">tested 112 valid files</a> in KwiatLab’s tomography library. Changing the order of the counts moved 104 fits outside tolerance. After KwiatLab merged <a href="https://github.com/KwiatLab/Quantum-Tomography/pull/71">Timur Javid’s fix</a>, all 112 stayed within tolerance.</p>
-        <a class="detectorFigure" href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231"><img width="960" height="268" src="assets/detector-order.svg?v=90d7d11f40" alt="Replay the Illinois detector order. Each mark represents one tested file."></a>
-        <div class="actions"><a href="https://andrsbv.github.io/six-state-boundary/detectors.html?order=0231">Replay the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/detectors.md">Methods and measurements</a></div>
-      </section>
-      <section aria-labelledby="kwiatHeading">
-        <div class="statusline"><h3 id="kwiatHeading">KwiatLab / Quantum-Tomography</h3><span>NumPy fix submitted</span></div>
-        <p><a id="numpyPR" href="https://github.com/KwiatLab/Quantum-Tomography/pull/90">#90 · NumPy compatibility</a>. I fixed a scoring function that failed on the supported NumPy version and tested both cases for zero predictions.</p>
-        <div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/docs/residuals.md">Check 136 optical cases</a></div>
-      </section>
-      <section aria-labelledby="apiHeading">
-        <div class="statusline"><h3 id="apiHeading">Suplaier Baier API</h3><span>Two merged changes</span></div>
-        <p>I added MySQL tables, integrity constraints and stored procedures for <a href="https://github.com/emjorome/suplaier-baier-api/pull/3">reward levels and reporting</a> and <a href="https://github.com/emjorome/suplaier-baier-api/pull/5">turning points into discounts</a>.</p>
-      </section>
-      <section aria-labelledby="oddsHeading">
-        <div class="statusline"><h3 id="oddsHeading">SciPy sample odds ratio</h3><span>Local patch</span></div>
-        <p>A signed 64-bit product overflowed and turned a sample odds ratio of 4 negative. The <a href="https://github.com/andrsbv/six-state-boundary/tree/main/experiments/upstream">reproducer, fix and regression tests</a> are available in my repository.</p>
+      <section id="ratios" aria-labelledby="ratioHeading">
+        <div class="statusline"><h3 id="ratioHeading">SciPy · When a ratio turns negative</h3><span>Local patch</span></div>
+        <p>In this table, each diagonal count is twice the other two counts. The sample odds ratio should stay at 4 as the table grows. Increase the scale by one at the 64-bit limit. The multiplication overflows before division.</p>
+        <div class="study" id="ratioLab" hidden>
+          <div class="studyControls" role="group" aria-label="Table scale">
+            <button aria-pressed="false">Last safe</button>
+            <button aria-pressed="true">First overflow</button>
+            <button aria-pressed="false">2 billion</button>
+          </div>
+          <div class="oddsGrid">
+            <div>
+              <table aria-label="Two by two count table" id="cells"><tbody><tr><td></td><td></td></tr><tr><td></td><td></td></tr></tbody></table>
+              <button id="flip" aria-pressed="false">Swap columns</button>
+            </div>
+            <div id="ratioReadings" role="status">
+              <span>Ratio using int64</span><b id="signedRatio"></b>
+              <span>Ratio with patch</span><b id="exactRatio"></b>
+            </div>
+          </div>
+          <output id="ratioNote"></output>
+        </div>
+        <p>My patch multiplies Python integers before dividing. I tested nine scales in both column orders. The two new regression cases failed on the base, then all 107 tests in the odds ratio module passed with the patch. This preview models the arithmetic in JavaScript.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/numerical-checks#scipy-sample-odds-ratios">Reproduce the test</a><a href="https://github.com/andrsbv/six-state-boundary/blob/main/experiments/upstream/scipy-sample-odds.patch">Read the proposed patch</a></div>
       </section>
     </div>
   </section>
@@ -583,70 +591,70 @@ details .actions{margin-top:10px}
 <script>
 (() => {
   "use strict";
-  function detectorExample() {
-    // Illinois ZZ in canonical detector order. Equal ranks preserve file order.
-    const labels = ["HH","HV","VH","VV"], counts = [40230,150,220,39094];
+  function numericalExamples() {
     const byId = id => document.getElementById(id);
-    const from = byId("donor"), to = byId("recipient"), picker = byId("fileOrder");
-    function permutations(list) {
-      if (!list.length) return [[]];
-      return list.flatMap(x => permutations(list.filter(y => y !== x)).map(rest => [x,...rest]));
+    function switches(id, start, update) {
+      const buttons = [...byId(id).querySelectorAll(".studyControls button")];
+      function choose(i) {
+        buttons.forEach((b,j) => b.setAttribute("aria-pressed",String(i===j)));
+        update(i);
+      }
+      buttons.forEach((b,j) => b.onclick=()=>choose(j));
+      choose(start);
+      byId(id).hidden=false;
     }
-    const orders = permutations([0,1,2,3]);
-    orders.forEach((order,i) => picker.add(new Option(
-      (i+1)+" · "+order.map(j => labels[j]).join(" "),String(i))));
-    function fill(id,values) {
-      byId(id).replaceChildren(...values.map((value,i) => {
-        const cell=document.createElement("b");
-        cell.textContent=value.toLocaleString("en-US");
-        cell.classList.toggle("changed",value!==counts[i]);
-        return cell;
-      }));
+
+    // Adjacent binary64 values around this positive cut.
+    const view = new DataView(new ArrayBuffer(8));
+    view.setFloat64(0,0.9);
+    const center = view.getBigUint64(0);
+    switches("binLab",0,i=>{
+      view.setBigUint64(0,center+BigInt(i-1));
+      const x=view.getFloat64(0);
+      byId("probeX").textContent=String(x);
+      const base=Math.min(9,Math.floor(x*10));
+      const corrected=x<0.9?8:9;
+      for (const [id,index] of [["rowBefore",base],["rowAfter",corrected]]) {
+        const bins=byId(id).querySelectorAll("div");
+        bins.forEach(b=>b.replaceChildren());
+        bins[index-8].append(document.createElement("i"));
+        bins[1].append(document.createElement("b"));
+      }
+      byId("binReport").textContent=base===corrected?
+        "Both versions put both points in the right bin.":
+        "The base groups both points on the right. PR 296 puts one in each bin.";
+    });
+
+    let swapped=false, scale;
+    function ratios() {
+      const n=scale, other=n*n, diagonal=4n*other;
+      const limit=2n**63n-1n, wrapped=BigInt.asIntN(64,diagonal);
+      const doubled=2n*n;
+      const a=swapped?n:doubled, b=swapped?doubled:n;
+      byId("cells").querySelectorAll("td").forEach((el,i)=>{
+        const v=[a,b,b,a][i];
+        el.textContent=v.toLocaleString("en-US");
+        el.classList.toggle("large",v===doubled);
+      });
+      const value=swapped?Number(other)/Number(wrapped):Number(wrapped)/Number(other);
+      byId("signedRatio").textContent=Number(value.toFixed(7)).toString().replace("-","−");
+      byId("signedRatio").classList.toggle("negative",value<0);
+      byId("exactRatio").textContent=swapped?"0.25":"4";
+      byId("ratioNote").textContent="The larger product is "+
+        (wrapped===diagonal?limit-diagonal:diagonal-limit).toLocaleString("en-US")+
+        (wrapped===diagonal?" below":" above")+" the signed 64-bit limit.";
     }
-    function render() {
-      const src=labels.indexOf(from.value), dst=labels.indexOf(to.value);
-      const rank=i => i===dst ? src : i;
-      const rows=orders.map(order => order.slice().sort((a,b) => rank(a)-rank(b)).map(i => counts[i]));
-      const matches=rows.map(row => row.every((n,i) => counts[i]===n));
-      const active=picker.selectedIndex;
-      fill("importedCounts",rows[active]);
-      byId("caseOutcome").textContent=matches[active]
-        ? "All four counts match despite the duplicate. Swap the tied rows."
-        : "The duplicate changed the count order. The total is still "+
-          counts.reduce((a,b) => a+b,0).toLocaleString("en-US")+".";
-      byId("matchTotal").textContent=matches.filter(Boolean).length+" of 24 orders match";
-      byId("trialStrip").replaceChildren(...matches.map((same,i) => {
-        const mark=document.createElement("i");
-        mark.classList.toggle("same",same);
-        mark.classList.toggle("current",i===active);
-        mark.title=picker.options[i].text+(same?" · counts match":" · counts change");
-        mark.onclick=() => {picker.selectedIndex=i;render()};
-        return mark;
-      }));
-      byId("collisionExample").href="https://andrsbv.github.io/six-state-boundary/detectors.html?mode=duplicate"+
-        (src===0&&dst===1&&orders[active].indexOf(1)<orders[active].indexOf(0)?"&swap=1":"");
-    }
-    function recipients() {
-      const previous=to.value;
-      const choices=labels.filter(label => label!==from.value);
-      to.replaceChildren(...choices.map(label => new Option(label)));
-      if (choices.includes(previous)) to.value=previous;
-      render();
-    }
-    byId("reversePair").onclick=() => {
-      const order=orders[picker.selectedIndex].slice();
-      const a=order.indexOf(labels.indexOf(from.value)), b=order.indexOf(labels.indexOf(to.value));
-      [order[a],order[b]]=[order[b],order[a]];
-      picker.selectedIndex=orders.findIndex(test => test.every((v,i) => v===order[i]));
-      render();
+    switches("ratioLab",1,i=>{
+      scale=[1518500249n,1518500250n,2000000000n][i];
+      ratios();
+    });
+    byId("flip").onclick=()=>{
+      swapped=!swapped;
+      byId("flip").setAttribute("aria-pressed",String(swapped));
+      ratios();
     };
-    from.onchange=recipients;
-    to.onchange=picker.onchange=render;
-    fill("referenceCounts",counts);
-    recipients();
-    byId("copyLab").hidden=false;
   }
-  detectorExample();
+  numericalExamples();
 
   const links = [...document.querySelectorAll(".index a")];
   const projects = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -661,7 +669,12 @@ details .actions{margin-top:10px}
   function sync() {
     const link = links.find(item => item.hash === location.hash);
     if(link) select(link);
-    else if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
+    else {
+      if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
+      if (["#contributions","#histogram","#ratios"].includes(location.hash)) {
+        document.title = "Numerical tests — Andrés Bohórquez";
+      } else if (location.hash==="#about") document.title = "Experience — Andrés Bohórquez";
+    }
   }
   function activate(link) {
     if (location.hash !== link.hash) {
