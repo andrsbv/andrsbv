@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" width="960" height="222" viewBox="0 0 960 222">
+<title>Three experiments in numerical and systems engineering</title>
+<desc>Histogram errors across five domains and thirteen scales. Sample odds ratios for nine tables and their corrected values. Longest runs over ten milliseconds in two HTTP traces.</desc>
+<rect width="960" height="222" fill="#112a38"/>
+<path d="M320 24V198M640 24V198" stroke="#436273"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f3f9fc">
+<g font-size="21" font-weight="700">
+<text x="24" y="39">D3 histogram</text>
+<text x="344" y="39">SciPy odds ratio</text>
+<text x="664" y="39">Linux HTTP latency</text>
+</g>
+<rect x="24" y="62" width="18" height="15" fill="#bf7b91"/>
+<rect x="45" y="62" width="18" height="15" fill="#f791a7"/>
+<rect x="66" y="62" width="18" height="15" fill="#f791a7"/>
+<rect x="87" y="62" width="18" height="15" fill="#bf7b91"/>
+<rect x="108" y="62" width="18" height="15" fill="#bf7b91"/>
+<rect x="129" y="62" width="18" height="15" fill="#bf7b91"/>
+<rect x="150" y="62" width="18" height="15" fill="#f791a7"/>
+<rect x="171" y="62" width="18" height="15" fill="#bf7b91"/>
+<rect x="192" y="62" width="18" height="15" fill="#345567"/>
+<rect x="213" y="62" width="18" height="15" fill="#345567"/>
+<rect x="234" y="62" width="18" height="15" fill="#345567"/>
+<rect x="255" y="62" width="18" height="15" fill="#345567"/>
+<rect x="276" y="62" width="18" height="15" fill="#345567"/>
+<rect x="24" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="45" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="66" y="81" width="18" height="15" fill="#f791a7"/>
+<rect x="87" y="81" width="18" height="15" fill="#f791a7"/>
+<rect x="108" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="129" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="150" y="81" width="18" height="15" fill="#f791a7"/>
+<rect x="171" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="192" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="213" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="234" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="255" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="276" y="81" width="18" height="15" fill="#ffb1bf"/>
+<rect x="24" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="45" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="66" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="87" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="108" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="129" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="150" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="171" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="192" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="213" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="234" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="255" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="276" y="100" width="18" height="15" fill="#ffb1bf"/>
+<rect x="24" y="119" width="18" height="15" fill="#345567"/>
+<rect x="45" y="119" width="18" height="15" fill="#345567"/>
+<rect x="66" y="119" width="18" height="15" fill="#345567"/>
+<rect x="87" y="119" width="18" height="15" fill="#345567"/>
+<rect x="108" y="119" width="18" height="15" fill="#345567"/>
+<rect x="129" y="119" width="18" height="15" fill="#345567"/>
+<rect x="150" y="119" width="18" height="15" fill="#345567"/>
+<rect x="171" y="119" width="18" height="15" fill="#345567"/>
+<rect x="192" y="119" width="18" height="15" fill="#345567"/>
+<rect x="213" y="119" width="18" height="15" fill="#345567"/>
+<rect x="234" y="119" width="18" height="15" fill="#345567"/>
+<rect x="255" y="119" width="18" height="15" fill="#345567"/>
+<rect x="276" y="119" width="18" height="15" fill="#345567"/>
+<rect x="24" y="138" width="18" height="15" fill="#345567"/>
+<rect x="45" y="138" width="18" height="15" fill="#345567"/>
+<rect x="66" y="138" width="18" height="15" fill="#345567"/>
+<rect x="87" y="138" width="18" height="15" fill="#345567"/>
+<rect x="108" y="138" width="18" height="15" fill="#345567"/>
+<rect x="129" y="138" width="18" height="15" fill="#345567"/>
+<rect x="150" y="138" width="18" height="15" fill="#345567"/>
+<rect x="171" y="138" width="18" height="15" fill="#345567"/>
+<rect x="192" y="138" width="18" height="15" fill="#345567"/>
+<rect x="213" y="138" width="18" height="15" fill="#345567"/>
+<rect x="234" y="138" width="18" height="15" fill="#345567"/>
+<rect x="255" y="138" width="18" height="15" fill="#345567"/>
+<rect x="276" y="138" width="18" height="15" fill="#345567"/>
+<path d="M344 109H613" stroke="#7493a2" stroke-dasharray="3 4"/>
+<polyline points="348,69.00 380,69.00 412,69.00 444,69.00 476,149.00 508,149.00 540,141.06 572,129.23 604,115.12" stroke="#ff9fb3" fill="none" stroke-width="3"/>
+<circle cx="348" cy="69.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="380" cy="69.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="412" cy="69.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="444" cy="69.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="476" cy="149.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="508" cy="149.00" r="4.7" fill="#ff9fb3"/>
+<circle cx="540" cy="141.06" r="4.7" fill="#ff9fb3"/>
+<circle cx="572" cy="129.23" r="4.7" fill="#ff9fb3"/>
+<circle cx="604" cy="115.12" r="4.7" fill="#ff9fb3"/>
+<polyline points="348,69.00 380,69.00 412,69.00 444,69.00 476,69.00 508,69.00 540,69.00 572,69.00 604,69.00" stroke="#a3dcea" fill="none" stroke-width="3"/>
+<circle cx="348" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="380" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="412" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="444" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="476" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="508" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="540" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="572" cy="69.00" r="4.7" fill="#a3dcea"/>
+<circle cx="604" cy="69.00" r="4.7" fill="#a3dcea"/>
+<rect x="664" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="681" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="698" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="715" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="732" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="749" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="766" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="783" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="800" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="817" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="834" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="851" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="868" y="71" width="13" height="26" fill="#ff9fb3"/>
+<rect x="885" y="71" width="13" height="26" fill="#ff9fb3"/>
+<text x="935" y="91" text-anchor="end" font-size="20">14</text>
+<rect x="664" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="681" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="698" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="715" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="732" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="749" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="766" y="120" width="13" height="26" fill="#ff9fb3"/>
+<rect x="783" y="120" width="13" height="26" fill="#345567"/>
+<rect x="800" y="120" width="13" height="26" fill="#345567"/>
+<rect x="817" y="120" width="13" height="26" fill="#345567"/>
+<rect x="834" y="120" width="13" height="26" fill="#345567"/>
+<rect x="851" y="120" width="13" height="26" fill="#345567"/>
+<rect x="868" y="120" width="13" height="26" fill="#345567"/>
+<rect x="885" y="120" width="13" height="26" fill="#345567"/>
+<text x="935" y="140" text-anchor="end" font-size="20">7</text>
+<g font-size="17" fill="#c7dce6">
+<text x="24" y="193">149 / 325 layouts affected</text>
+<text x="344" y="193">9 scales · exact ratio 4</text>
+<text x="664" y="193">Longest streaks over 10 ms</text>
+</g></g></svg>

@@ -8,6 +8,8 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
+from profile_figure import draw
+
 ROOT = Path(__file__).resolve().parents[1]
 LINKS = re.compile(r'(src|href)="((?:assets|demos|projects)/[^"?]+\.(?:svg|html))(?:\?v=[a-f0-9]+)?"')
 
@@ -50,11 +52,17 @@ def main():
     digest = base64.b64encode(sha256(script.encode()).digest()).decode()
     current, n = re.subn(r"script-src 'sha256-[^']+'", f"script-src 'sha256-{digest}'", current)
     assert n == 1
+    chart = ROOT / "assets/measurements.svg"
+    expected = draw()
     if parser.parse_args().check:
+        if chart.read_text(encoding="utf-8") != expected:
+            raise SystemExit("Rebuild the profile plot with python scripts/update_links.py")
         if current != original:
             raise SystemExit("Run python scripts/update_links.py after rebuilding the demos.")
-    elif original != current:
-        page.write_text(current, encoding="utf-8")
+    else:
+        if original != current:
+            page.write_text(current, encoding="utf-8")
+        chart.write_text(expected, encoding="utf-8")
 
 
 if __name__ == "__main__":
