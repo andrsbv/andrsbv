@@ -32,19 +32,24 @@ def run(tree, cases):
     return json.loads(result.stdout)
 
 
-def probe(case, cuts):
+def probe(case, cuts, *, inward=False):
     lo, hi = case["domain"]
     values = [v for x in cuts for v in
               (math.nextafter(x, -math.inf), x, math.nextafter(x, math.inf))]
-    values.extend([math.nextafter(lo, -math.inf), lo, hi, math.nextafter(hi, math.inf)])
+    values.extend([math.nextafter(lo, hi if inward else -math.inf), lo, hi,
+                   math.nextafter(hi, lo if inward else math.inf)])
     return dict(case, values=values)
 
 
-def evaluate(base, proposal):
+def check_sources(base, proposal):
     for tree, blob in zip((base, proposal), BLOBS):
         data = (tree / "src/bin.js").read_bytes().replace(b"\r\n", b"\n")
         if hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest() != blob:
             raise ValueError(f"unexpected bin.js at {tree}")
+
+
+def evaluate(base, proposal):
+    check_sources(base, proposal)
     cases = list(designs())
     partitions = run(base, cases)
     if partitions != run(proposal, cases):
@@ -66,26 +71,29 @@ def evaluate(base, proposal):
         yield row
 
 
+def report(rows, filename, check):
+    buf = io.StringIO()
+    writer = csv.DictWriter(buf, fieldnames=rows[0], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(rows)
+    target = HERE / filename
+    if check:
+        if target.read_text(encoding="ascii") != buf.getvalue():
+            raise SystemExit(f"results changed in {filename}")
+    else:
+        target.write_bytes(buf.getvalue().encode("ascii"))
+    print(len(rows), "histogram configurations per revision")
+    for name in list(rows[0])[3:]:
+        print(name, sum(row[name] for row in rows))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("base", type=Path)
     parser.add_argument("proposal", type=Path)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
-    rows = list(evaluate(args.base, args.proposal))
-    buf = io.StringIO()
-    writer = csv.DictWriter(buf, fieldnames=rows[0], lineterminator="\n")
-    writer.writeheader()
-    writer.writerows(rows)
-    target = HERE / "assignments.csv"
-    if args.check:
-        if target.read_text(encoding="ascii") != buf.getvalue():
-            raise SystemExit("results changed")
-    else:
-        target.write_bytes(buf.getvalue().encode("ascii"))
-    print(len(rows), "histogram configurations per revision")
-    for name in list(rows[0])[3:]:
-        print(name, sum(row[name] for row in rows))
+    report(list(evaluate(args.base, args.proposal)), "assignments.csv", args.check)
 
 
 if __name__ == "__main__":
