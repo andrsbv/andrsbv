@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Linux systems and scientific software. Explore optical measurements, server latency and numerical tests for D3 and SciPy.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-/bZiClG/CNCLL8ZxNW/pTRubHjKCsZ1UBkDX9utcLko='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-UWW4WqblaNhnB+KOBdBAPAfoOiyfAsQxOkWeqVKS7co='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -347,6 +347,11 @@ details .actions{margin-top:10px}
 .studyControls [aria-pressed=true]{color:var(--ink);background:#f6fbfd;font-weight:700}
 .studyControls button:hover,#flip:hover{background:#ffd4df;color:var(--ink)}
 .study :focus-visible{outline:3px solid #ffabba;outline-offset:3px}
+#domains{margin-top:17px;scroll-margin-top:28px}
+#domains summary{font-size:17px;font-weight:700;line-height:1.45;padding:6px 0}
+#domains summary::marker{color:var(--red)}
+#domains code{overflow-wrap:anywhere}
+#domainDisplay{margin-top:24px}
 #readingX,.legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
 #readingX{margin:20px 0 17px;color:#d3e2ea}
 #probeX{font:700 clamp(18px,2vw,25px) var(--mono);color:var(--white);letter-spacing:-.025em}
@@ -546,8 +551,26 @@ details .actions{margin-top:10px}
           <div class="legend"><span>First point</span><span>Fixed point</span></div>
           <output id="binReport" role="status"></output>
         </div>
-        <p>I checked <strong>36,166 inputs per revision</strong> against Python’s binary search. All 2,527 differences occurred just below an edge. <a href="https://github.com/d3/d3-array/pull/296">Fil’s proposed fix</a> matched the reference throughout. This preview models the two bins around 0.9. The study ran the actual D3 source.</p>
-        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/numerical-checks#d3-histogram-boundaries">Run the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/numerical-checks/assignments.csv">325 configurations</a></div>
+        <p>In my <a href="https://github.com/d3/d3-array/pull/296#issuecomment-7979121829">initial check on D3</a>, all 2,527 errors fell just below a bin edge. <a href="https://github.com/d3/d3-array/pull/296">Fil’s proposed fix</a> matched Python’s binary search on all 36,166 probes. This preview models two bins. The tests ran both versions of D3.</p>
+        <details id="domains">
+          <summary>What if D3 chooses the limits?</summary>
+          <p>Start with <code>−1</code>, <code>0.9999999999999999</code> and <code>1</code>. Ask D3 for ten thresholds. Watch the two largest values as you change the limits.</p>
+          <div class="study" id="domainLab" hidden>
+            <div class="studyControls" role="group" aria-label="Histogram domain">
+              <button aria-pressed="false">Fixed [−1, 1]</button>
+              <button aria-pressed="true">Automatic</button>
+            </div>
+            <div id="domainDisplay" aria-hidden="true">
+              <div class="binRow binHeader"><span></span><span id="leftRange"></span><span id="rightRange"></span></div>
+              <div class="binRow" id="baseDomain"><span>Base</span><div></div><div></div></div>
+              <div class="binRow" id="prDomain"><span>PR 296</span><div></div><div></div></div>
+            </div>
+            <div class="legend"><span>Just below 1</span><span>Exactly 1</span></div>
+            <output id="domainReport" role="status"></output>
+          </div>
+          <p>With the same 36,166 probes in each mode, the base misplaced <strong>2,527</strong> with fixed limits and <strong>2,810</strong> with automatic limits. Of the 283 extra misses, 125 were one step below the maximum. The other 158 came from scaled copies of [0.013, 1.013]. The proposed fix matched the reference in both modes.</p>
+        </details>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/numerical-checks#when-the-maximum-becomes-a-cut">Run the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/numerical-checks/domains.csv">325 paired configurations</a></div>
       </section>
       <section id="ratios" aria-labelledby="ratioHeading">
         <div class="statusline"><h3 id="ratioHeading">SciPy · When a ratio turns negative</h3><span>Local patch</span></div>
@@ -604,6 +627,13 @@ details .actions{margin-top:10px}
       byId(id).hidden=false;
     }
 
+    function plotBins(id, firstIndex) {
+      const bins=byId(id).querySelectorAll("div");
+      bins.forEach(b=>b.replaceChildren());
+      bins[firstIndex].append(document.createElement("i"));
+      bins[1].append(document.createElement("b"));
+    }
+
     // Adjacent binary64 values around this positive cut.
     const view = new DataView(new ArrayBuffer(8));
     view.setFloat64(0,0.9);
@@ -614,15 +644,22 @@ details .actions{margin-top:10px}
       byId("probeX").textContent=String(x);
       const base=Math.min(9,Math.floor(x*10));
       const corrected=x<0.9?8:9;
-      for (const [id,index] of [["rowBefore",base],["rowAfter",corrected]]) {
-        const bins=byId(id).querySelectorAll("div");
-        bins.forEach(b=>b.replaceChildren());
-        bins[index-8].append(document.createElement("i"));
-        bins[1].append(document.createElement("b"));
-      }
+      plotBins("rowBefore",base-8);
+      plotBins("rowAfter",corrected-8);
       byId("binReport").textContent=base===corrected?
         "Both versions put both points in the right bin.":
         "The base groups both points on the right. PR 296 puts one in each bin.";
+    });
+
+    // Recorded last two bins for [-1, nextDown(1), 1] in domains.py.
+    switches("domainLab",1,automatic=>{
+      byId("leftRange").textContent=automatic?"[0.8, 1)":"[0.6, 0.8)";
+      byId("rightRange").textContent=automatic?"[1, 1.2]":"[0.8, 1]";
+      plotBins("baseDomain",1);
+      plotBins("prDomain",automatic?0:1);
+      byId("domainReport").textContent=automatic?
+        "D3 extends the range to 1.2. The base puts both points in the new bin starting at 1. PR 296 keeps the smaller point to its left.":
+        "The last bin includes 1. Both versions correctly place both points in [0.8, 1].";
     });
 
     let swapped=false, scale;
@@ -671,7 +708,8 @@ details .actions{margin-top:10px}
     if(link) select(link);
     else {
       if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
-      if (["#contributions","#histogram","#ratios"].includes(location.hash)) {
+      if (location.hash==="#domains") document.getElementById("domains").open=true;
+      if (["#contributions","#histogram","#ratios","#domains"].includes(location.hash)) {
         document.title = "Numerical tests — Andrés Bohórquez";
       } else if (location.hash==="#about") document.title = "Experience — Andrés Bohórquez";
     }

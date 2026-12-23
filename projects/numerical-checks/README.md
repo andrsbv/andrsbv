@@ -1,6 +1,6 @@
 # Numerical checks for D3 and SciPy
 
-[Interactive examples](https://andrsbv.github.io/andrsbv/#contributions) · [D3 results](assignments.csv) · [SciPy results](odds.csv)
+[Interactive examples](https://andrsbv.github.io/andrsbv/#contributions) · [D3 fixed limits](assignments.csv) · [D3 paired limits](domains.csv) · [SciPy results](odds.csv)
 
 ## D3 histogram boundaries
 
@@ -42,6 +42,49 @@ python3 study.py "$work/base" "$work/proposal" --check
 ```
 
 Recorded with Node.js 24.24.0 and Python 3.12. The script checks the Git blob IDs of both `src/bin.js` files. Omit `--check` to regenerate the CSV. The implementation change belongs to Fil. My contribution is the independent test and analysis.
+
+## When the maximum becomes a cut
+
+[Try the three-point example](https://andrsbv.github.io/andrsbv/#domains) · [Paired data](domains.csv) · [Code](domains.py) · [Original fixed-domain report on D3](https://github.com/d3/d3-array/pull/296#issuecomment-7979121829)
+
+In a second experiment I kept the **same observations** in both modes and let D3 choose the domain in one of them. The test distinguishes a legitimate change of bin from a rounding error. The maximum moved to a new bin in 260 of the 325 configurations. Each mode must agree with binary search on **its own** boundaries.
+
+| Base behavior on a tagged observation | Observations | Mismatches with PR 296 |
+| --- | ---: | ---: |
+| Correct in both modes | 33,356 | 0 |
+| Incorrect in both | 2,527 | 0 |
+| Incorrect only with automatic limits | 283 | 0 |
+| Incorrect only with fixed limits | 0 | 0 |
+
+The 283 additional errors split into two groups. **125** were immediately below the observed maximum, which became a cut. The other **158** occurred inside scaled copies of [0.013, 1.013]. For those intervals the fixed lower bound misses the first tick. Automatic limits align it to a tick and activate the fast indexing path. Passing the returned boundaries explicitly agreed with binary search throughout.
+
+### Minimal example
+
+From either D3 checkout, run the following with `node --input-type=module`.
+
+```js
+import bin from "./src/bin.js";
+
+const data = [-1, 1 - Number.EPSILON / 2, 1];
+for (const automatic of [false, true]) {
+  const histogram = bin().thresholds(10);
+  if (!automatic) histogram.domain([-1, 1]);
+  const lastTwo = histogram(data).slice(-2);
+  console.log(lastTwo.map(b => [b.x0, b.x1, b.length]));
+}
+```
+
+With fixed limits, the final bin [0.8, 1] contains both positive values. With automatic limits, D3 extends the upper limit to 1.2 and splits those values at 1. The correct counts in [0.8, 1) and [1, 1.2] are **1 and 1**. The base gives **0 and 2**. The proposal gives **1 and 1**.
+
+### Reproduce the paired experiment
+
+After the [checkout steps above](#reproduce-the-d3-experiment), run from this folder in the same shell.
+
+```sh
+python3 domains.py "$work/base" "$work/proposal" --check
+```
+
+The script also checks the three-point example. In the sweep it keeps both extrema and moves the two outside probes from the original test **inside** by one floating-point step. This preserves the data range in automatic mode. Each mode runs 36,166 probes per revision. The two experiments share most of their inputs and should be reported separately. The results describe these boundary cases only.
 
 ## SciPy sample odds ratios
 

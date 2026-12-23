@@ -16,7 +16,7 @@ I build **scientific software in Python** and **Linux systems in C++**. I study 
 
 [![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#contributions)
 
-**D3** · I compared 36,166 histogram inputs per revision against Python’s binary search. All 2,527 mismatches were just below a bin edge. [Fil’s proposed fix](https://github.com/d3/d3-array/pull/296) matched the reference on every probe. [Reproduce the comparison](projects/numerical-checks#d3-histogram-boundaries).
+**D3** · I [verified Fil’s histogram fix](https://github.com/d3/d3-array/pull/296#issuecomment-7979121829) against Python’s binary search. In a follow-up with 36,166 inputs, the base misplaced 2,527 points with fixed limits and 2,810 when D3 chose the limits. The proposed fix matched both reference runs. [Try three numbers](https://andrsbv.github.io/andrsbv/#domains) · [Reproduce the comparison](projects/numerical-checks#when-the-maximum-becomes-a-cut).
 
 **SciPy** · Increasing a table’s scale by one can turn an odds ratio of 4 into nearly −4. My local patch passed all 107 tests in the affected module. [Find the first overflow](https://andrsbv.github.io/andrsbv/#ratios) · [Check the source and data](projects/numerical-checks#scipy-sample-odds-ratios).
 

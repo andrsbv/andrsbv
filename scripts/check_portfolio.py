@@ -9,6 +9,28 @@ import shutil
 from playwright.sync_api import sync_playwright, expect
 
 HOME = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
+STUDIES = Path(__file__).resolve().parents[1] / "projects/numerical-checks"
+
+
+def check_pairs():
+    with (STUDIES / "domains.csv").open(encoding="ascii") as stream:
+        pairs = list(csv.DictReader(stream))
+    with (STUDIES / "assignments.csv").open(encoding="ascii") as stream:
+        original = list(csv.DictReader(stream))
+    assert len(pairs) == 325
+    for pair, fixed in zip(pairs, original, strict=True):
+        for key in ("family", "exponent", "count", "probes"):
+            assert pair[key] == fixed[key]
+        assert pair["shared"] == pair["fixed_base"] == fixed["main_below"]
+        assert int(pair["auto_base"]) == int(pair["shared"]) + int(pair["auto_only"])
+        assert pair["fixed_only"] == pair["fixed_pr296"] == pair["auto_pr296"] == "0"
+        if pair["family"] != "off_grid":
+            assert pair["auto_only"] == pair["just_below_max"]
+        else:
+            assert pair["just_below_max"] == "0"
+    for key, total in (("probes", 36166), ("max_is_cut", 260), ("fixed_base", 2527),
+                       ("auto_base", 2810), ("auto_only", 283), ("just_below_max", 125)):
+        assert sum(int(r[key]) for r in pairs) == total, key
 
 
 def check_studies(page):
@@ -23,8 +45,21 @@ def check_studies(page):
             assert values == counts
     page.locator("#binLab button").first.click()
 
-    data = Path(__file__).resolve().parents[1] / "projects/numerical-checks/odds.csv"
-    with data.open(encoding="ascii") as stream:
+    expect(page.locator("#histogram a[href$='#issuecomment-7979121829']")).to_be_visible()
+    page.locator("#domains summary").press("Enter")
+    controls = page.locator("#domainLab button")
+    for mode in (1, 0, 1):
+        controls.nth(mode).click()
+        expect(controls.nth(mode)).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#rightRange")).to_have_text("[1, 1.2]" if mode else "[0.8, 1]")
+        expect(page.locator("#leftRange")).to_have_text("[0.8, 1)" if mode else "[0.6, 0.8)")
+        for row, expected in (("#baseDomain", [0, 2]), ("#prDomain", [mode, 2-mode])):
+            counts = page.locator(row+" div").evaluate_all("els => els.map(e=>e.childElementCount)")
+            assert counts == expected
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    page.locator("#domains summary").press("Enter")
+
+    with (STUDIES / "odds.csv").open(encoding="ascii") as stream:
         rows = {(int(r["n"]), int(r["swapped"])): r for r in csv.DictReader(stream)}
     for i, n in enumerate([1518500249, 1518500250, 2_000_000_000]):
         page.locator("#ratioLab .studyControls button").nth(i).click()
@@ -362,6 +397,7 @@ def exercise(browser, width):
 
 
 if __name__ == "__main__":
+    check_pairs()
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
         for width in (1366, 768, 390, 320):
