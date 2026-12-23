@@ -14,9 +14,9 @@ I study computer science at **ESPOL** and focus on **software security**. I buil
 
 ## Open source and experiments
 
-[![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#contributions)
+[![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#histogram)
 
-**Metasploit** · I [proposed a fix for the documentation menu](https://github.com/rapid7/metasploit-framework/pull/22458). Closing a child folder could leave its contents hidden the next time the parent opened. The PR includes a small HTML example to reproduce it.
+**Metasploit** · I [proposed a fix for the documentation menu](https://github.com/rapid7/metasploit-framework/pull/22458). Closing a child folder could leave its contents hidden the next time the parent opened. [Replay the six failing sequences](https://andrsbv.github.io/andrsbv/#navigation) from a 217-case browser test.
 
 **D3** · I [verified Fil’s proposed histogram fix](https://github.com/d3/d3-array/pull/296#issuecomment-7979121829) against Python’s binary search. The base misplaced 2,810 of 36,166 points with automatic limits. The proposed fix matched every reference result. [Try three numbers](https://andrsbv.github.io/andrsbv/#domains) · [Reproduce the comparison](projects/numerical-checks#when-the-maximum-becomes-a-cut).
 

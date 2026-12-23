@@ -3,6 +3,7 @@
 
 import argparse
 import base64
+import csv
 import json
 from hashlib import sha256
 from pathlib import Path
@@ -21,7 +22,20 @@ def stamp(match):
 
 
 def previews(page):
-    """Keep the two numerical previews tied to the bundled fixtures."""
+    """Keep the previews tied to the bundled fixtures."""
+    with (ROOT / "projects/docs-navigation/paths.csv").open(encoding="ascii") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len({r["path"] for r in rows}) == len(rows) == 217
+    assert all(re.fullmatch("[PCGEX]{4}", r["path"]) for r in rows)
+    assert all(re.fullmatch("0[0-3]{4}", r[k]) for r in rows for k in ("base", "patch"))
+    assert all(r["patch"] == r["expected"] for r in rows)
+    assert sum(r["base"] != r["patch"] for r in rows) == 6
+    rows.sort(key=lambda r: r["base"] == r["patch"])
+    paths = [[r["path"], r["base"], r["patch"]] for r in rows]
+    value = json.dumps(paths, separators=(",", ":"))
+    page, n = re.subn(r"^    const menuPaths = .+;$", f"    const menuPaths = {value};",
+                      page, flags=re.M)
+    assert n == 1
     viewer = (ROOT / "demos/boundary-latency.html").read_text(encoding="utf-8")
     pairs = json.loads(re.search(r"^const pairs = (.+);$", viewer, re.M)[1])
     assert len(pairs) == 7 and all(len(pair) == 2 for pair in pairs)
