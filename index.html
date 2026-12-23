@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-UWW4WqblaNhnB+KOBdBAPAfoOiyfAsQxOkWeqVKS7co='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-0+dz1jYhzOyi9opaAvZRmW3Tq29/PjY8j1p9mikuWjU='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -391,13 +391,39 @@ details .actions{margin-top:10px}
  .binRow,.binHeader>span,.legend,#ratioReadings{font-size:12px}
  #cells{font-size:14px}
 }
+.pathBar{display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;margin-bottom:16px}
+.pathBar label{font-weight:700}
+#pathChoice{flex:1;min-width:0;max-width:100%;padding:10px;border:1px solid #77a0b4;border-radius:0;background:#193746;color:#fff;font:inherit;font-size:15px}
+#menuLab .studyControls{display:grid;grid-template-columns:repeat(4,1fr)}
+#menuLab button{font-size:15px;padding:10px 5px}
+#menuLab button small{display:block;opacity:.85;font-size:12px;margin-bottom:3px}
+.menuPair{display:grid;grid-template-columns:1fr 1fr;margin-top:19px;border-block:1px solid #527283}
+.menuPair>div{padding:13px 8px 11px 2%}
+.menuPair>div+div{border-left:1px solid #527283;padding-left:9%}
+#menuLab strong{color:#c0e0ee;font-size:14px;letter-spacing:.025em}
+.menuPair ol{list-style:none;padding:0;margin:8px 0 0;line-height:1.85;height:7.4em}
+.menuPair li{display:flex;align-items:center;gap:.6em;margin-left:calc(var(--level)*1.1em)}
+.menuPair li:before{content:"";width:.85em;height:.58em;background:#c0e0ee;border-radius:1px;box-shadow:-.12em -.26em 0 -.13em #c0e0ee}
+.menuPair li:nth-child(4){color:#ffb1bf;font-weight:700}
+.menuPair li:nth-child(4):before{height:.94em;width:.72em;background:transparent;box-shadow:none;border:1.5px solid currentColor}
+@media(max-width:600px){
+ #menuLab .studyControls{grid-template-columns:1fr 1fr}
+ .pathBar{display:block}
+ #pathChoice{display:block;width:100%;font-size:14px;margin-top:7px}
+ #menuLab button{font-size:14px;padding:8px 3px}
+ #menuLab button small{display:inline;margin-right:.55em}
+ .menuPair>div,.menuPair>div+div{padding:12px 2%}
+ .menuPair>div+div{padding-left:6%}
+ .menuPair li{gap:.35em;margin-left:calc(var(--level)*.6em)}
+}
+@media(max-width:365px){.menuPair ol{font-size:12px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#work">Skip to projects</a>
 <header>
   <a href="https://andrsbv.github.io/" class="identity"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M0 28 10 4h5l-4.8 12H16V4h7c8 0 10 8 5 12 6 4 3 12-4 12h-8v-7H8L5 28ZM21 9v5h2a2.5 2.5 0 0 0 0-5Zm0 10v4h3a2 2 0 0 0 0-4Z" fill-rule="evenodd" fill="currentColor"/></svg>andrsbv</a>
-  <nav class="links" aria-label="Main"><a href="#contributions">Numerical tests</a><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
+  <nav class="links" aria-label="Main"><a href="#contributions">Open source</a><a href="#about">Experience</a><a href="https://github.com/andrsbv">GitHub</a><a href="https://www.linkedin.com/in/andr3sbv/">LinkedIn</a><a href="mailto:andres.bohorquez.villao23@gmail.com">Email</a></nav>
 </header>
 <main>
   <div class="bio">
@@ -460,7 +486,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#contributions">Explore D3 and SciPy</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#histogram">Explore D3 and SciPy</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -528,11 +554,31 @@ details .actions{margin-top:10px}
   </section>
   <section id="contributions" aria-labelledby="studies">
     <div class="sectionCaption">
-      <h2 id="studies">Numerical tests</h2>
-      <p>Two ways a calculation can go wrong at a boundary. Change one value and compare the results.</p>
-      <nav aria-label="Numerical tests"><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <h2 id="studies">Open source</h2>
+      <p>Reproduce a menu bug and test two numerical edge cases. Each example links to the code and measurements.</p>
+      <nav aria-label="Open source"><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
+      <section id="navigation" aria-labelledby="menuTitle">
+        <div class="statusline"><h3 id="menuTitle">Metasploit · A missing menu entry</h3><span>Documentation PR 22458</span></div>
+        <p>Open Parent, close Child, then close and reopen Parent. The last click should reveal the whole chain. Compare the recorded menu after each click or choose a different sequence.</p>
+        <div class="study" id="menuLab" hidden>
+          <div class="pathBar">
+            <label for="pathChoice">Four clicks</label>
+            <select id="pathChoice"></select>
+          </div>
+          <div class="studyControls" role="group" aria-label="Show state after click">
+            <button></button><button></button><button></button><button></button>
+          </div>
+          <div class="menuPair" aria-hidden="true">
+            <div><strong>Base</strong><ol id="baseTree"></ol></div>
+            <div><strong>Patch</strong><ol id="patchTree"></ol></div>
+          </div>
+          <output id="menuSummary" role="status"></output>
+        </div>
+        <p>I tested all <strong>217 four-click sequences</strong> available in a three-folder example. The base unexpectedly hid the entry in six cases. My patch matched the expected menu on every path at 390 and 1280 pixels. These results cover a reduced page using the documentation script and styles.</p>
+        <div class="actions"><a href="https://github.com/rapid7/metasploit-framework/pull/22458">Read the PR</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/docs-navigation">Run the browser test</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/docs-navigation/paths.csv">Full results</a></div>
+      </section>
       <section id="histogram" aria-labelledby="histTitle">
         <div class="statusline"><h3 id="histTitle">D3 · Which bin gets the point?</h3><span>Independent verification</span></div>
         <p>In JavaScript, <code>0.3 * 3</code> lands one floating-point step below <code>0.9</code>. A histogram can round both values into the same bin. Move the first point one step at a time. The other stays at 0.9.</p>
@@ -614,7 +660,7 @@ details .actions{margin-top:10px}
 <script>
 (() => {
   "use strict";
-  function numericalExamples() {
+  function openSourceExamples() {
     const byId = id => document.getElementById(id);
     function switches(id, start, update) {
       const buttons = [...byId(id).querySelectorAll(".studyControls button")];
@@ -626,6 +672,50 @@ details .actions{margin-top:10px}
       choose(start);
       byId(id).hidden=false;
     }
+
+    const menuPaths = [["PCPP","03101","03103"],["PGPP","03202","03203"],["PGCC","03212","03213"],["ECPP","03101","03103"],["EGPP","03202","03203"],["EGCC","03212","03213"],["PPPP","03030","03030"],["PPPC","03031","03031"],["PPPG","03032","03032"],["PPPE","03033","03033"],["PPPX","03030","03030"],["PPEP","03030","03030"],["PPEC","03031","03031"],["PPEG","03032","03032"],["PPEE","03033","03033"],["PPEX","03030","03030"],["PPXP","03003","03003"],["PPXE","03003","03003"],["PPXX","03000","03000"],["PCPE","03103","03103"],["PCPX","03100","03100"],["PCCP","03130","03130"],["PCCC","03131","03131"],["PCCG","03132","03132"],["PCCE","03133","03133"],["PCCX","03130","03130"],["PCEP","03130","03130"],["PCEC","03131","03131"],["PCEG","03132","03132"],["PCEE","03133","03133"],["PCEX","03130","03130"],["PCXP","03103","03103"],["PCXE","03103","03103"],["PCXX","03100","03100"],["PGPE","03203","03203"],["PGPX","03200","03200"],["PGCP","03210","03210"],["PGCE","03213","03213"],["PGCX","03210","03210"],["PGGP","03230","03230"],["PGGC","03231","03231"],["PGGG","03232","03232"],["PGGE","03233","03233"],["PGGX","03230","03230"],["PGEP","03230","03230"],["PGEC","03231","03231"],["PGEG","03232","03232"],["PGEE","03233","03233"],["PGEX","03230","03230"],["PGXP","03203","03203"],["PGXE","03203","03203"],["PGXX","03200","03200"],["PEPP","03303","03303"],["PEPE","03303","03303"],["PEPX","03300","03300"],["PECP","03310","03310"],["PECC","03313","03313"],["PECE","03313","03313"],["PECX","03310","03310"],["PEGP","03320","03320"],["PEGC","03321","03321"],["PEGG","03323","03323"],["PEGE","03323","03323"],["PEGX","03320","03320"],["PEEP","03330","03330"],["PEEC","03331","03331"],["PEEG","03332","03332"],["PEEE","03333","03333"],["PEEX","03330","03330"],["PEXP","03303","03303"],["PEXE","03303","03303"],["PEXX","03300","03300"],["PXPP","03030","03030"],["PXPC","03031","03031"],["PXPG","03032","03032"],["PXPE","03033","03033"],["PXPX","03030","03030"],["PXEP","03030","03030"],["PXEC","03031","03031"],["PXEG","03032","03032"],["PXEE","03033","03033"],["PXEX","03030","03030"],["PXXP","03003","03003"],["PXXE","03003","03003"],["PXXX","03000","03000"],["EPPP","03030","03030"],["EPPC","03031","03031"],["EPPG","03032","03032"],["EPPE","03033","03033"],["EPPX","03030","03030"],["EPEP","03030","03030"],["EPEC","03031","03031"],["EPEG","03032","03032"],["EPEE","03033","03033"],["EPEX","03030","03030"],["EPXP","03003","03003"],["EPXE","03003","03003"],["EPXX","03000","03000"],["ECPE","03103","03103"],["ECPX","03100","03100"],["ECCP","03130","03130"],["ECCC","03131","03131"],["ECCG","03132","03132"],["ECCE","03133","03133"],["ECCX","03130","03130"],["ECEP","03130","03130"],["ECEC","03131","03131"],["ECEG","03132","03132"],["ECEE","03133","03133"],["ECEX","03130","03130"],["ECXP","03103","03103"],["ECXE","03103","03103"],["ECXX","03100","03100"],["EGPE","03203","03203"],["EGPX","03200","03200"],["EGCP","03210","03210"],["EGCE","03213","03213"],["EGCX","03210","03210"],["EGGP","03230","03230"],["EGGC","03231","03231"],["EGGG","03232","03232"],["EGGE","03233","03233"],["EGGX","03230","03230"],["EGEP","03230","03230"],["EGEC","03231","03231"],["EGEG","03232","03232"],["EGEE","03233","03233"],["EGEX","03230","03230"],["EGXP","03203","03203"],["EGXE","03203","03203"],["EGXX","03200","03200"],["EEPP","03303","03303"],["EEPE","03303","03303"],["EEPX","03300","03300"],["EECP","03310","03310"],["EECC","03313","03313"],["EECE","03313","03313"],["EECX","03310","03310"],["EEGP","03320","03320"],["EEGC","03321","03321"],["EEGG","03323","03323"],["EEGE","03323","03323"],["EEGX","03320","03320"],["EEEP","03330","03330"],["EEEC","03331","03331"],["EEEG","03332","03332"],["EEEE","03333","03333"],["EEEX","03330","03330"],["EEXP","03303","03303"],["EEXE","03303","03303"],["EEXX","03300","03300"],["EXPP","03030","03030"],["EXPC","03031","03031"],["EXPG","03032","03032"],["EXPE","03033","03033"],["EXPX","03030","03030"],["EXEP","03030","03030"],["EXEC","03031","03031"],["EXEG","03032","03032"],["EXEE","03033","03033"],["EXEX","03030","03030"],["EXXP","03003","03003"],["EXXE","03003","03003"],["EXXX","03000","03000"],["XPPP","00303","00303"],["XPPE","00303","00303"],["XPPX","00300","00300"],["XPCP","00310","00310"],["XPCC","00313","00313"],["XPCE","00313","00313"],["XPCX","00310","00310"],["XPGP","00320","00320"],["XPGC","00321","00321"],["XPGG","00323","00323"],["XPGE","00323","00323"],["XPGX","00320","00320"],["XPEP","00330","00330"],["XPEC","00331","00331"],["XPEG","00332","00332"],["XPEE","00333","00333"],["XPEX","00330","00330"],["XPXP","00303","00303"],["XPXE","00303","00303"],["XPXX","00300","00300"],["XEPP","00303","00303"],["XEPE","00303","00303"],["XEPX","00300","00300"],["XECP","00310","00310"],["XECC","00313","00313"],["XECE","00313","00313"],["XECX","00310","00310"],["XEGP","00320","00320"],["XEGC","00321","00321"],["XEGG","00323","00323"],["XEGE","00323","00323"],["XEGX","00320","00320"],["XEEP","00330","00330"],["XEEC","00331","00331"],["XEEG","00332","00332"],["XEEE","00333","00333"],["XEEX","00330","00330"],["XEXP","00303","00303"],["XEXE","00303","00303"],["XEXX","00300","00300"],["XXPP","00030","00030"],["XXPC","00031","00031"],["XXPG","00032","00032"],["XXPE","00033","00033"],["XXPX","00030","00030"],["XXEP","00030","00030"],["XXEC","00031","00031"],["XXEG","00032","00032"],["XXEE","00033","00033"],["XXEX","00030","00030"],["XXXP","00003","00003"],["XXXE","00003","00003"],["XXXX","00000","00000"]];
+    const menuNames = {P:"Parent", C:"Child", G:"Grandchild", E:"Expand all", X:"Collapse all"};
+    const levels = ["Parent","Child","Grandchild","Entry"];
+    const choice = byId("pathChoice");
+    const groups = ["Different outcomes","Matching outcomes"].map(label=>{
+      const group=document.createElement("optgroup");
+      group.label=label;
+      choice.append(group);
+      return group;
+    });
+    menuPaths.forEach(([path,base,patch],i)=>{
+      const sequence=Array.from(path, key=>menuNames[key]).join(" → ");
+      groups[base===patch?1:0].append(new Option(sequence,String(i)));
+    });
+
+    function renderTree(id,depth) {
+      const rows=levels.slice(0,depth+1).map((label,i)=>{
+        const row=document.createElement("li");
+        row.style.setProperty("--level",i);
+        row.textContent=label;
+        return row;
+      });
+      byId(id).replaceChildren(...rows);
+    }
+    function showPath() {
+      const [path,base,patch]=menuPaths[Number(choice.value)];
+      byId("menuLab").querySelectorAll("button").forEach((button,i)=>{
+        const marker=document.createElement("small");
+        marker.textContent="0"+(i+1);
+        button.replaceChildren(marker,menuNames[path[i]]);
+      });
+      switches("menuLab",3,i=>{
+        const left=Number(base[i+1]), right=Number(patch[i+1]);
+        renderTree("baseTree",left);
+        renderTree("patchTree",right);
+        const prefix="Click "+(i+1)+" · "+menuNames[path[i]]+". ";
+        byId("menuSummary").textContent=prefix+(left===right?
+          "Both menus show "+levels.slice(0,right+1).join(" → ")+".":
+          "The base stops at "+levels[left]+". The patch shows "+levels.slice(0,right+1).join(" → ")+".");
+      });
+    }
+    choice.onchange=showPath;
+    showPath();
 
     function plotBins(id, firstIndex) {
       const bins=byId(id).querySelectorAll("div");
@@ -691,7 +781,7 @@ details .actions{margin-top:10px}
       ratios();
     };
   }
-  numericalExamples();
+  openSourceExamples();
 
   const links = [...document.querySelectorAll(".index a")];
   const projects = links.map(link => document.getElementById(link.hash.slice(1)));
@@ -709,7 +799,9 @@ details .actions{margin-top:10px}
     else {
       if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
       if (location.hash==="#domains") document.getElementById("domains").open=true;
-      if (["#contributions","#histogram","#ratios","#domains"].includes(location.hash)) {
+      if (["#contributions","#navigation"].includes(location.hash)) {
+        document.title = "Open source — Andrés Bohórquez";
+      } else if (["#histogram","#ratios","#domains"].includes(location.hash)) {
         document.title = "Numerical tests — Andrés Bohórquez";
       } else if (location.hash==="#about") document.title = "Experience — Andrés Bohórquez";
     }

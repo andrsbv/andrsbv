@@ -33,6 +33,38 @@ def check_pairs():
         assert sum(int(r[key]) for r in pairs) == total, key
 
 
+def check_navigation(page):
+    expect(page.locator("#pathChoice option")).to_have_count(217)
+    expect(page.locator("#pathChoice optgroup").first.locator("option")).to_have_count(6)
+    expect(page.locator("#baseTree li")).to_have_count(2)
+    expect(page.locator("#patchTree li")).to_have_count(4)
+    page.locator("#menuLab button").nth(2).press("Enter")
+    expect(page.locator("#menuSummary")).to_contain_text("Both menus show Parent.")
+    with (STUDIES.parent / "docs-navigation/paths.csv").open(encoding="ascii") as stream:
+        expected = {r["path"]: [r["base"], r["patch"]] for r in csv.DictReader(stream)}
+    # Compare every displayed step to the recorded output, independent of list order.
+    actual = page.evaluate("""() => {
+      const picker = document.getElementById("pathChoice");
+      const actions = {Parent:"P", Child:"C", Grandchild:"G", "Expand all":"E", "Collapse all":"X"};
+      const paths = {};
+      for (const option of picker.options) {
+        picker.value = option.value;
+        picker.dispatchEvent(new Event("change"));
+        let path = "", base = "0", patch = "0";
+        for (const button of document.querySelectorAll("#menuLab button")) {
+          button.click();
+          path += actions[button.lastChild.textContent];
+          base += document.querySelectorAll("#baseTree li").length - 1;
+          patch += document.querySelectorAll("#patchTree li").length - 1;
+        }
+        paths[path] = [base, patch];
+      }
+      return paths;
+    }""")
+    assert actual == expected
+    page.select_option("#pathChoice", "0")
+
+
 def check_studies(page):
     from math import inf, nextafter
 
@@ -144,6 +176,7 @@ def exercise(browser, width):
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
     expect(page.locator("#residualExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY")
+    check_navigation(page)
     check_studies(page)
     fits()
     expect(page.locator("#marginalExample")).to_have_attribute(
