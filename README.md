@@ -1,6 +1,6 @@
 # Andrés Bohórquez
 
-I study computer science at **ESPOL** and focus on **software security**. I build Python tools to trace untrusted inputs through GitHub Actions workflows. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing.
+I study computer science at **ESPOL** and focus on **software security**. I test TLS connections, check post-quantum interoperability and build tools to audit GitHub Actions workflows. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing.
 
 [**Interactive portfolio**](https://andrsbv.github.io/andrsbv/) · [Experience](https://andrsbv.github.io/#experience) · [LinkedIn](https://www.linkedin.com/in/andr3sbv/) · [Email](mailto:andres.bohorquez.villao23@gmail.com)
 
@@ -13,6 +13,10 @@ I study computer science at **ESPOL** and focus on **software security**. I buil
 | [Workflow Trust Auditor](https://github.com/andrsbv/workflow-trust-auditor) | Follow a pull request title across four files and check how the fix keeps it out of shell code. [Report integrity tests](https://github.com/andrsbv/workflow-trust-auditor/blob/main/tests/test_output.py). | [Review the diff](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/#render/split) |
 
 ## Open source and experiments
+
+**Netflix Zuul** · All 20 local TLS handshakes succeeded, but Zuul counted only 15. I [proposed a fix](https://github.com/Netflix/zuul/pull/2250) that records all 20, including the five with an optional client certificate missing. [Compare the two runs](https://andrsbv.github.io/andrsbv/#tls) · [Java test and data](projects/security-interop#tls-handshake-accounting).
+
+**PQCrypto** · I [submitted interoperability tests](https://github.com/backbone-hq/pqcrypto/pull/26) for ML-DSA and ML-KEM. A [separate experiment](projects/security-interop#post-quantum-interoperability) verified 1,200 signatures and compared 400 shared secrets between PQCrypto and OpenSSL. [Explore the byte counts](https://andrsbv.github.io/andrsbv/#interop).
 
 [![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#histogram)
 

@@ -21,6 +21,48 @@ def stamp(match):
     return f'{attribute}="{filename}?v={version}"'
 
 
+def security_previews(page):
+    """Embed measured counts and sizes in the offline page, in display order."""
+    root = ROOT / "projects/security-interop"
+    providers = [
+        ("JDK", "TLSv1.2", "default"), ("JDK", "TLSv1.3", "default"),
+        ("OPENSSL", "TLSv1.2", "default"), ("OPENSSL", "TLSv1.3", "default"),
+        ("OPENSSL", "TLSv1.3", "X25519MLKEM768"),
+    ]
+    auth = [("NONE", "false"), ("OPTIONAL", "false"), ("OPTIONAL", "true"), ("REQUIRE", "true")]
+    counts = []
+    for revision in ("before", "after"):
+        with (root / f"{revision}.csv").open(encoding="ascii") as stream:
+            rows = list(csv.DictReader(stream))
+        fields = ("provider", "tls", "groups", "auth", "client_cert")
+        indexed = {tuple(r[f] for f in fields): r for r in rows}
+        assert len(rows) == len(indexed) == len(providers) * len(auth)
+        for row in rows:
+            assert row["connected"] == "true"
+            assert (row["metadata"], row["events"]) in {("false", "0"), ("true", "1")}
+        counts.append([[int(indexed[p + a]["events"]) for a in auth] for p in providers])
+
+    with (root / "interop.csv").open(encoding="ascii") as stream:
+        trials = list(csv.DictReader(stream))
+    sizes = []
+    for name in ("ML-DSA-44", "ML-DSA-65", "ML-DSA-87", "ML-KEM-768", "ML-KEM-1024"):
+        records = [r for r in trials if r["algorithm"] == name]
+        dimensions = {(r["message_bytes"], r["context_bytes"]) for r in records}
+        expected = {(str(n), str(c)) for n in (0, 1, 1024, 16384) for c in (0, 16)}
+        assert dimensions == (expected if "DSA" in name else {("", "")})
+        assert len(records) == len(dimensions)
+        (key, body), = {(int(r["public_key_bytes"]), int(r["signature_or_ciphertext_bytes"])) for r in records}
+        passed = [sum(int(r[field]) for r in records) for field in ("openssl_to_pqcrypto", "pqcrypto_to_openssl")]
+        assert key > 0 and body > 0 and passed == ([200, 200] if "DSA" in name else [100, 100])
+        sizes.append([name, key, body, *passed])
+    assert len(trials) == 26
+    for name, data in (("tlsCounts", counts), ("pqCases", sizes)):
+        line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
+        page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
+        assert number == 1
+    return page
+
+
 def previews(page):
     """Keep the previews tied to the bundled fixtures."""
     with (ROOT / "projects/docs-navigation/paths.csv").open(encoding="ascii") as stream:
@@ -61,7 +103,7 @@ def main():
     parser.add_argument("--check", action="store_true")
     page = ROOT / "index.html"
     original = page.read_text(encoding="utf-8")
-    current = previews(LINKS.sub(stamp, original))
+    current = security_previews(previews(LINKS.sub(stamp, original)))
     script, = re.findall(r"<script>(.*?)</script>", current, flags=re.S)
     digest = base64.b64encode(sha256(script.encode()).digest()).decode()
     current, n = re.subn(r"script-src 'sha256-[^']+'", f"script-src 'sha256-{digest}'", current)

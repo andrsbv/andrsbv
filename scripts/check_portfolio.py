@@ -33,6 +33,53 @@ def check_pairs():
         assert sum(int(r[key]) for r in pairs) == total, key
 
 
+def check_security(page):
+    root = STUDIES.parent / "security-interop"
+    buttons = page.locator("#tlsLab .studyControls button")
+    for revision, expected in (("before", 15), ("after", 20)):
+        with (root / f"{revision}.csv").open(encoding="ascii") as stream:
+            rows = list(csv.DictReader(stream))
+        assert len(rows) == 20
+        assert all(r["connected"] == "true" for r in rows)
+        assert sum(r["groups"] == "X25519MLKEM768" for r in rows) == 4
+        for r in rows:
+            absent = r["auth"] == "OPTIONAL" and r["client_cert"] == "false"
+            counted = revision == "after" or not absent
+            assert r["events"] == str(int(counted))
+            assert r["metadata"] == str(counted).lower()
+        button = buttons.nth(int(revision == "after"))
+        button.press("Enter")
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#tlsScore")).to_have_text(f"{expected} of 20 counted")
+        cells = page.locator("#tlsTable td")
+        assert cells.evaluate_all("els => els.map(e => e.dataset.count)") == [
+            r["events"] for i in range(4) for r in rows[i::4]
+        ]
+        expect(page.locator('#tlsTable td[aria-label="Missing"]')).to_have_count(20 - expected)
+    buttons.first.click()
+
+    with (root / "interop.csv").open(encoding="ascii") as stream:
+        measurements = list(csv.DictReader(stream))
+    assert len(measurements) == 26
+    assert sum(int(r["openssl_to_pqcrypto"]) + int(r["pqcrypto_to_openssl"]) for r in measurements) == 1600
+    variants = list(dict.fromkeys(r["algorithm"] for r in measurements))
+    assert len(variants) == 5
+    for name in variants:
+        page.select_option("#pqVariant", name)
+        records = [r for r in measurements if r["algorithm"] == name]
+        total = 200 if "DSA" in name else 100
+        for direction in ("openssl_to_pqcrypto", "pqcrypto_to_openssl"):
+            assert sum(int(r[direction]) for r in records) == total
+        expect(page.locator("#wireKind")).to_have_text("Signature" if "DSA" in name else "Ciphertext")
+        expect(page.locator("#pqScore")).to_contain_text(f"{total} passed")
+        fields = ("public_key_bytes", "signature_or_ciphertext_bytes")
+        sizes = [int(records[0][field]) for field in fields]
+        expect(page.locator("#bytePlot b")).to_have_text([f"{n:,} B" for n in sizes])
+        bars = page.locator("#bytePlot i").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
+        assert all(bars) and abs(bars[0] / bars[1] - sizes[0] / sizes[1]) < 0.01
+    page.select_option("#pqVariant", variants[0])
+
+
 def check_navigation(page):
     expect(page.locator("#pathChoice option")).to_have_count(217)
     expect(page.locator("#pathChoice optgroup").first.locator("option")).to_have_count(6)
@@ -176,6 +223,7 @@ def exercise(browser, width):
         "href", "https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge")
     expect(page.locator("#residualExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY")
+    check_security(page)
     check_navigation(page)
     check_studies(page)
     fits()
