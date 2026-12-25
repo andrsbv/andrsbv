@@ -12,6 +12,8 @@ I study computer science at **ESPOL**. My security work covers signature verific
 | [Netflix · Zuul](https://github.com/Netflix/zuul/pull/2250) | Count successful TLS handshakes when an optional client certificate is absent. In a local replay, the handler recorded **20/20** successes, up from **15/20**. | [Replay TLS](https://andrsbv.github.io/andrsbv/#tls) · [Java](projects/security-interop#tls-handshake-accounting) |
 | [PQCrypto](https://github.com/backbone-hq/pqcrypto/pull/26) | Test ML-DSA and ML-KEM against OpenSSL in both directions. A separate run checked **1,200 signatures** and **400 shared secrets**. | [Compare sizes](https://andrsbv.github.io/andrsbv/#interop) · [Python](projects/security-interop#post-quantum-interoperability) |
 
+**NVIDIA** · I [reproduced an order-dependent label in NVFlare](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500). Reversing two sites changed the label in 32 of 64 comparisons and preserved every sample. I also [tested two proposed TLS parser changes](https://andrsbv.github.io/andrsbv/#nvidia) in Auto-Ontology. [Replay the site swap](https://andrsbv.github.io/andrsbv/#nvflare) · [Code and results](projects/nvidia-checks)
+
 ## Selected work
 
 | Project | What you can test | Demo |

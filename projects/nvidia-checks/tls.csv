@@ -1,0 +1,95 @@
+connector,group,input,expected,base,review
+clickhouse,default,absent,true,true,true
+clickhouse,default,empty,true,true,true
+clickhouse,boolean,'1',true,true,true
+clickhouse,boolean,' 1 ',true,true,true
+clickhouse,boolean,'true',true,true,true
+clickhouse,boolean,' true ',true,true,true
+clickhouse,boolean,'TRUE',true,true,true
+clickhouse,boolean,' TRUE ',true,true,true
+clickhouse,boolean,'True',true,true,true
+clickhouse,boolean,' True ',true,true,true
+clickhouse,boolean,'yes',true,true,true
+clickhouse,boolean,' yes ',true,true,true
+clickhouse,boolean,'YES',true,true,true
+clickhouse,boolean,' YES ',true,true,true
+clickhouse,boolean,'Yes',true,true,true
+clickhouse,boolean,' Yes ',true,true,true
+clickhouse,boolean,'on',true,true,true
+clickhouse,boolean,' on ',true,true,true
+clickhouse,boolean,'ON',true,true,true
+clickhouse,boolean,' ON ',true,true,true
+clickhouse,boolean,'On',true,true,true
+clickhouse,boolean,' On ',true,true,true
+clickhouse,boolean,'0',false,false,false
+clickhouse,boolean,' 0 ',false,false,false
+clickhouse,boolean,'false',false,false,false
+clickhouse,boolean,' false ',false,false,false
+clickhouse,boolean,'FALSE',false,false,false
+clickhouse,boolean,' FALSE ',false,false,false
+clickhouse,boolean,'False',false,false,false
+clickhouse,boolean,' False ',false,false,false
+clickhouse,boolean,'no',false,false,false
+clickhouse,boolean,' no ',false,false,false
+clickhouse,boolean,'NO',false,false,false
+clickhouse,boolean,' NO ',false,false,false
+clickhouse,boolean,'No',false,false,false
+clickhouse,boolean,' No ',false,false,false
+clickhouse,boolean,'off',false,false,false
+clickhouse,boolean,' off ',false,false,false
+clickhouse,boolean,'OFF',false,false,false
+clickhouse,boolean,' OFF ',false,false,false
+clickhouse,boolean,'Off',false,false,false
+clickhouse,boolean,' Off ',false,false,false
+clickhouse,invalid,'ture',reject,false,reject
+clickhouse,invalid,'enabled',reject,false,reject
+clickhouse,invalid,'required',reject,false,reject
+clickhouse,invalid,'2',reject,false,reject
+clickhouse,invalid,'   ',reject,false,reject
+heavydb,default,absent,unset,unset,unset
+heavydb,default,empty,unset,unset,unset
+heavydb,boolean,'1',true,true,true
+heavydb,boolean,' 1 ',true,false,true
+heavydb,boolean,'true',true,true,true
+heavydb,boolean,' true ',true,false,true
+heavydb,boolean,'TRUE',true,true,true
+heavydb,boolean,' TRUE ',true,false,true
+heavydb,boolean,'True',true,true,true
+heavydb,boolean,' True ',true,false,true
+heavydb,boolean,'yes',true,true,true
+heavydb,boolean,' yes ',true,false,true
+heavydb,boolean,'YES',true,true,true
+heavydb,boolean,' YES ',true,false,true
+heavydb,boolean,'Yes',true,true,true
+heavydb,boolean,' Yes ',true,false,true
+heavydb,boolean,'on',true,false,true
+heavydb,boolean,' on ',true,false,true
+heavydb,boolean,'ON',true,false,true
+heavydb,boolean,' ON ',true,false,true
+heavydb,boolean,'On',true,false,true
+heavydb,boolean,' On ',true,false,true
+heavydb,boolean,'0',false,false,false
+heavydb,boolean,' 0 ',false,false,false
+heavydb,boolean,'false',false,false,false
+heavydb,boolean,' false ',false,false,false
+heavydb,boolean,'FALSE',false,false,false
+heavydb,boolean,' FALSE ',false,false,false
+heavydb,boolean,'False',false,false,false
+heavydb,boolean,' False ',false,false,false
+heavydb,boolean,'no',false,false,false
+heavydb,boolean,' no ',false,false,false
+heavydb,boolean,'NO',false,false,false
+heavydb,boolean,' NO ',false,false,false
+heavydb,boolean,'No',false,false,false
+heavydb,boolean,' No ',false,false,false
+heavydb,boolean,'off',false,false,false
+heavydb,boolean,' off ',false,false,false
+heavydb,boolean,'OFF',false,false,false
+heavydb,boolean,' OFF ',false,false,false
+heavydb,boolean,'Off',false,false,false
+heavydb,boolean,' Off ',false,false,false
+heavydb,invalid,'ture',reject,false,reject
+heavydb,invalid,'enabled',reject,false,reject
+heavydb,invalid,'required',reject,false,reject
+heavydb,invalid,'2',reject,false,reject
+heavydb,invalid,'   ',reject,false,reject

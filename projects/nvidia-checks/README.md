@@ -1,0 +1,56 @@
+# Two independent checks on NVIDIA open source projects
+
+[Try the TLS inputs](https://andrsbv.github.io/andrsbv/#nvidia) · [Swap the sites](https://andrsbv.github.io/andrsbv/#nvflare) · [Reproduction on NVFlare #6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500)
+
+## TLS options
+
+Does the same setting mean the same thing to both connectors? I compared the [shared base](https://github.com/NVIDIA/auto-ontology/tree/6fd52f0a1b85e9a9842b9eb4d3eb76480536f51b) of two Auto-Ontology proposals by [ksaiharshavinay](https://github.com/ksaiharshavinay) with each proposal's own parser. Each cell counts results that match the proposed behavior.
+
+| Connector and option | Absent or empty | Valid booleans | Invalid inputs rejected | Total |
+| --- | ---: | ---: | ---: | ---: |
+| ClickHouse `verify_ssl` at base | 2/2 | 40/40 | 0/5 | 42/47 |
+| [ClickHouse #1207](https://github.com/NVIDIA/auto-ontology/pull/1207) at [e479875](https://github.com/ksaiharshavinay/auto-ontology/commit/e479875ce1c262daae5f72f5f73e306e851a5598) | 2/2 | 40/40 | 5/5 | 47/47 |
+| HeavyDB `bin_cert_validate` at base | 2/2 | 27/40 | 0/5 | 29/47 |
+| [HeavyDB #1213](https://github.com/NVIDIA/auto-ontology/pull/1213) at [bbd0949](https://github.com/ksaiharshavinay/auto-ontology/commit/bbd09493fe8c6b7c8461eb9bba645d2437daf60f) | 2/2 | 40/40 | 5/5 | 47/47 |
+
+The 23 differences break down into 10 invalid inputs across the two connectors and 13 valid true values for HeavyDB. Ten of those 13 had surrounding spaces. The remaining three were `on`, `ON` and `On`. Omission and an empty value preserve each parser's own default. ClickHouse returns true and HeavyDB omits the option.
+
+[The runner](tls_options.py) checks each file's SHA-256 digest, extracts the parser, constants and helper functions from its Python syntax tree, and executes those definitions locally. Each value is URL-encoded once. Strings in [tls.csv](tls.csv) use Python quotes to make spaces visible. Rejection requires a `ValueError` naming the option. The experiment covers parsing only. It does not load the registry, connect to a database or measure driver defaults or certificate validation during a handshake.
+
+## NVFlare histograms
+
+In [#6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500), the two sites both report 0.25 and 0.75. Site B also reports negative infinity. The aggregate keeps all five observations, but the first row of the per-site DataFrame depends on which site comes first.
+
+| Site order | Aggregate counts | Aggregate lower edges | Displayed lower edges |
+| --- | --- | --- | --- |
+| A then B | 3, 2 | −∞, 0.5 | 0, 0.5 |
+| B then A | 3, 2 | −∞, 0.5 | −∞, 0.5 |
+
+[The visualization](https://github.com/NVIDIA/NVFlare/blob/4a256b917b8fdcc14f34d96de84255262b0e4781/nvflare/app_opt/statistics/visualization/statistics_visualization.py#L106-L116) reads lower edges from the first series. [The aggregator](https://github.com/NVIDIA/NVFlare/blob/4a256b917b8fdcc14f34d96de84255262b0e4781/nvflare/app_common/statistics/numeric_stats.py#L164-L183) extends the outer edge when any site contributes an infinity.
+
+[The experiment](edges.py) puts one midpoint in each of 2, 3, 5 or 8 bins on [0, 1]. Each site independently adds neither infinity, negative infinity, positive infinity or both. Running both site orders gives **64 pairs**. The first label changes in the 32 pairs where exactly one site reports negative infinity. The script checks every aggregate bin, its bounds, the frame shape and the two site columns against the inputs.
+
+For these validated, nonempty grids, using the smallest first lower edge and keeping the other labels reproduced the aggregate index in all 128 runs. The [candidate column](edges.csv) records that local calculation. NVFlare itself was unchanged. This study covers two sites on a common fixed grid with synthetic values.
+
+## Reproduce
+
+Run from this directory with Python 3.12. To check the stored results offline, run `python ../../scripts/nvidia_previews.py`. It checks the expected inputs, count vectors, labels and paired comparisons using only the standard library.
+
+To generate new CSVs, [prepare.py](prepare.py) fetches ten source files at fixed commits from GitHub and checks each digest before writing it. Each destination must be new. Network access is needed for source preparation and dependency installation only.
+
+```sh
+work=$(mktemp -d)
+python3.12 -m venv "$work/env"
+. "$work/env/bin/activate"
+
+python prepare.py tls "$work/tls"
+python tls_options.py "$work/tls" > "$work/tls.csv"
+diff -u tls.csv "$work/tls.csv"
+
+python -m pip install nvflare==2.9.2 numpy==2.3.5 pandas==2.2.3 ipython==9.19.1
+python prepare.py nvflare "$work/overlay"
+PYTHONPATH="$work/overlay" python edges.py > "$work/edges.csv"
+diff -u edges.csv "$work/edges.csv"
+```
+
+The NVFlare run uses six statistics, visualization and supporting modules from [4a256b9](https://github.com/NVIDIA/NVFlare/commit/4a256b917b8fdcc14f34d96de84255262b0e4781) in a temporary copy of the 2.9.2 wheel. The remaining imports come from that wheel. This is a focused replay of the histogram path. It uses no GPU, federated server or client data.

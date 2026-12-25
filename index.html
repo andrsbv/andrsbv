@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-/cuhiBrXeiPQi/J4BseL2XBhaHF3lOy312FbYaCYcM8='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-dF5KVftzyjnksEquCxATHnWe0iLe8CRGl6wAy/2Bx6Q='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -347,9 +347,9 @@ details .actions{margin-top:10px}
 .studyControls [aria-pressed=true]{color:var(--ink);background:#f6fbfd;font-weight:700}
 .studyControls button:hover,#flip:hover{background:#ffd4df;color:var(--ink)}
 .study :focus-visible{outline:3px solid #ffabba;outline-offset:3px}
-#domains{margin-top:17px;scroll-margin-top:28px}
-#domains summary{font-size:17px;font-weight:700;line-height:1.45;padding:6px 0}
-#domains summary::marker{color:var(--red)}
+:is(#domains,#nvflare){margin-top:17px;scroll-margin-top:28px}
+:is(#domains,#nvflare) summary{font-size:17px;font-weight:700;line-height:1.45;padding:6px 0}
+:is(#domains,#nvflare) summary::marker{color:var(--red)}
 #domains code{overflow-wrap:anywhere}
 #domainDisplay{margin-top:24px}
 #readingX,.legend{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap}
@@ -433,8 +433,8 @@ details .actions{margin-top:10px}
 #tlsTable td[data-count="1"]::before,.tlsKey span:first-child b::before{content:"";display:inline-block;width:12px;height:6px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-3px) rotate(-45deg)}
 .tlsKey span:first-child b::before{margin-right:3px;transform:translateY(-2px) rotate(-45deg)}
 .tlsNote{margin-top:14px;max-width:70ch}
-#pqLab label{font-weight:700}
-#pqVariant{font:700 16px var(--mono);min-height:43px;padding:7px 30px 7px 14px;color:var(--ink);background:#f6fbfd;cursor:pointer;border:0;border-radius:0;max-width:100%}
+:is(#pqLab,#nvLab) label{font-weight:700}
+:is(#pqVariant,#nvInput){font:700 16px var(--mono);min-height:43px;padding:7px 30px 7px 14px;color:var(--ink);background:#f6fbfd;cursor:pointer;border:0;border-radius:0;max-width:100%}
 #bytePlot{margin-top:22px;display:grid;gap:14px}
 #bytePlot div{display:grid;grid-template-columns:6em 1fr 6em;align-items:center;gap:12px}
 #bytePlot i{height:19px;background:#b6f0e0;width:var(--length)}
@@ -457,21 +457,29 @@ details .actions{margin-top:10px}
  #tlsTable thead th:first-child{font-size:12px}
  #tlsTable th{overflow-wrap:anywhere}
  .tlsBar .studyControls{min-width:100%}
- #pqVariant{width:100%}
+ :is(#pqVariant,#nvInput){width:100%}
 }
-#jwsLab table{width:100%;border-spacing:4px;table-layout:fixed;font-size:15px;margin:16px 0 0}
-#jwsLab th{font-weight:500;text-align:center}
-#jwsLab th:first-child{text-align:left;width:45%;padding:6px 3px 6px 0}
-#jwsLab td{background:#274957;color:#b6f0e0;text-align:center;font:700 17px/1.3 var(--mono)}
-#jwsLab td[data-result=missed]{color:#ffb0c1;background:#593342}
+:is(#jwsLab,#nvLab,#edgeLab) table{width:100%;border-spacing:4px;table-layout:fixed;font-size:15px;margin:16px 0 0}
+:is(#jwsLab,#nvLab,#edgeLab) th{font-weight:500;text-align:center}
+:is(#jwsLab,#nvLab,#edgeLab) th:first-child{text-align:left;width:45%;padding:6px 3px 6px 0}
+:is(#jwsLab,#nvLab,#edgeLab) td{background:#274957;color:#b6f0e0;text-align:center;font:700 17px/1.3 var(--mono)}
+:is(#jwsLab,#nvLab,#edgeLab) td[data-result=missed]{color:#ffb0c1;background:#593342}
 #jwsNote{margin-top:5px}
 @media(max-width:580px){
- #jwsLab{padding:14px 10px}
- #jwsLab table{font-size:13px;border-spacing:2px}
- #jwsLab td{font-size:14px}
+ :is(#jwsLab,#nvLab,#edgeLab){padding:14px 10px}
+ :is(#jwsLab,#nvLab,#edgeLab) table{font-size:13px;border-spacing:2px}
+ :is(#jwsLab,#nvLab,#edgeLab) td{font-size:14px}
  #jwsLab .studyControls button{font-size:13px;padding:6px 3px}
  #jwsLab button:first-child{flex-basis:100%}
  #jwsScore{font-size:15px}
+}
+
+:is(#nvLab,#edgeLab) th:first-child{width:36%}
+#nvInput{min-width:13em}
+#nvGuide{margin-top:6px}
+@media(max-width:480px){
+ :is(#nvLab,#edgeLab) td{font-size:13px}
+ :is(#nvLab,#edgeLab) th{font-size:12px}
 }
 </style>
 </head>
@@ -612,7 +620,7 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="jws" aria-labelledby="jwsTitle">
@@ -658,6 +666,43 @@ details .actions{margin-top:10px}
         </div>
         <p>The <a href="https://github.com/Netflix/zuul/pull/2250">proposed fix</a> preserves the connection details when an optional certificate is absent. The same 20 cases now yield 20 events. Authentication settings stay unchanged.</p>
         <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/security-interop#tls-handshake-accounting">Run the Java experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/security-interop/before.csv">Original CSV</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/security-interop/after.csv">Patched CSV</a></div>
+      </section>
+      <section id="nvidia" aria-labelledby="nvTitle">
+        <div class="statusline"><h3 id="nvTitle">NVIDIA · Does “on” mean true?</h3><span>Independent tests</span></div>
+        <p>Two connectors in NVIDIA’s Auto-Ontology disagree on how to read “on” for TLS certificate validation. Try a typo, an empty value or one of 40 valid inputs.</p>
+        <div class="study" id="nvLab" hidden>
+          <div class="tlsBar">
+            <label for="nvInput">Certificate validation</label>
+            <select id="nvInput" aria-describedby="nvGuide"></select>
+          </div>
+          <table aria-label="TLS option parsing by connector">
+            <thead><tr><th scope="col">Connector</th><th scope="col">Base</th><th scope="col">Proposal</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ClickHouse</th><td></td><td></td></tr>
+              <tr><th scope="row">HeavyDB</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <output id="nvScore" aria-live="polite"></output>
+          <div class="tlsNote" id="nvGuide">The quotes mark string boundaries. A dot (·) stands for one space. “Unset” leaves the choice to the driver.</div>
+        </div>
+        <p>I compared the shared base with ksaiharshavinay’s <a href="https://github.com/NVIDIA/auto-ontology/pull/1207">ClickHouse</a> and <a href="https://github.com/NVIDIA/auto-ontology/pull/1213">HeavyDB</a> proposals. The base matched <strong>71 of 94</strong> expectations. The proposals matched <strong>all 94</strong>. I tested configuration parsing offline, without connecting to a database.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/nvidia-checks#tls-options">Repeat the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/nvidia-checks/tls.csv">94 results (CSV)</a></div>
+        <details id="nvflare">
+          <summary>NVFlare · Can site order change a histogram?</summary>
+          <p>Sites A and B each report 0.25 and 0.75. Site B also reports −∞. Swap the sites to see how NVFlare labels the first bin while keeping all five samples.</p>
+          <div class="study" id="edgeLab" hidden>
+            <div class="studyControls" role="group" aria-label="Site order">
+              <button>A then B</button><button>B then A</button>
+            </div>
+            <table aria-label="First lower edge in the two-bin example">
+              <thead><tr><th scope="col">Bin counts</th><th scope="col">Display</th><th scope="col">Aggregate</th></tr></thead>
+              <tbody><tr><th scope="row" id="edgeCounts"></th><td></td><td></td></tr></tbody>
+            </table>
+            <output id="edgeNote" aria-live="polite"></output>
+          </div>
+          <p>The first label changed in <strong>32 of 64</strong> paired comparisons. It changed exactly when one site alone reported −∞. Using the lowest first edge across compatible series matched the aggregate in all 128 runs.</p>
+          <div class="actions"><a href="https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500">My reproduction in NVIDIA #6081</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/nvidia-checks#nvflare-histograms">Run all 128 cases</a></div>
+        </details>
       </section>
       <section id="interop" aria-labelledby="interopTitle">
         <div class="statusline"><h3 id="interopTitle">PQCrypto · Two libraries, one format</h3><span>PR 26</span></div>
@@ -828,6 +873,51 @@ details .actions{margin-top:10px}
       byId("tlsScore").textContent = cases.filter(Boolean).length + " of " + cases.length + " counted";
     });
 
+    const nvCases = [["absent","default","true","true","unset","unset"],["empty","default","true","true","unset","unset"],["'1'","boolean","true","true","true","true"],["' 1 '","boolean","true","true","false","true"],["'true'","boolean","true","true","true","true"],["' true '","boolean","true","true","false","true"],["'TRUE'","boolean","true","true","true","true"],["' TRUE '","boolean","true","true","false","true"],["'True'","boolean","true","true","true","true"],["' True '","boolean","true","true","false","true"],["'yes'","boolean","true","true","true","true"],["' yes '","boolean","true","true","false","true"],["'YES'","boolean","true","true","true","true"],["' YES '","boolean","true","true","false","true"],["'Yes'","boolean","true","true","true","true"],["' Yes '","boolean","true","true","false","true"],["'on'","boolean","true","true","false","true"],["' on '","boolean","true","true","false","true"],["'ON'","boolean","true","true","false","true"],["' ON '","boolean","true","true","false","true"],["'On'","boolean","true","true","false","true"],["' On '","boolean","true","true","false","true"],["'0'","boolean","false","false","false","false"],["' 0 '","boolean","false","false","false","false"],["'false'","boolean","false","false","false","false"],["' false '","boolean","false","false","false","false"],["'FALSE'","boolean","false","false","false","false"],["' FALSE '","boolean","false","false","false","false"],["'False'","boolean","false","false","false","false"],["' False '","boolean","false","false","false","false"],["'no'","boolean","false","false","false","false"],["' no '","boolean","false","false","false","false"],["'NO'","boolean","false","false","false","false"],["' NO '","boolean","false","false","false","false"],["'No'","boolean","false","false","false","false"],["' No '","boolean","false","false","false","false"],["'off'","boolean","false","false","false","false"],["' off '","boolean","false","false","false","false"],["'OFF'","boolean","false","false","false","false"],["' OFF '","boolean","false","false","false","false"],["'Off'","boolean","false","false","false","false"],["' Off '","boolean","false","false","false","false"],["'ture'","invalid","false","reject","false","reject"],["'enabled'","invalid","false","reject","false","reject"],["'required'","invalid","false","reject","false","reject"],["'2'","invalid","false","reject","false","reject"],["'   '","invalid","false","reject","false","reject"]];
+    const nvInput = byId("nvInput");
+    for (const [kind, label] of [["default","Defaults"],["invalid","Invalid inputs"],["boolean","Boolean values"]]) {
+      const group = document.createElement("optgroup");
+      group.label = label;
+      nvCases.forEach(([input, category], i) => {
+        if (category === kind) group.append(new Option(input.replaceAll(" ","·"), i));
+      });
+      nvInput.append(group);
+    }
+    nvInput.value = nvCases.findIndex(row => row[0] === "'on'");
+    function showOptions() {
+      const [,kind,...results] = nvCases[nvInput.value];
+      const cells = byId("nvLab").querySelectorAll("td");
+      cells.forEach((cell,i) => {
+        cell.textContent = results[i];
+        const proposed = i < 2 ? results[1] : results[3];
+        cell.dataset.result = results[i] === proposed ? "expected" : "missed";
+      });
+      byId("nvScore").textContent = kind === "default"
+        ? "ClickHouse defaults to true. HeavyDB leaves the option unset."
+        : kind === "invalid" ? "Both proposals reject this input. Both base parsers returned false."
+        : "Both connectors should return "+results[1]+". "+(results[0] === results[2]
+          ? "All four results agree." : "Only the original HeavyDB parser disagrees.");
+    }
+    nvInput.onchange = showOptions;
+    showOptions();
+    byId("nvLab").hidden = false;
+
+    const edgePair = [["3 2","0.0","-inf"],["3 2","-inf","-inf"]];
+    switches("edgeLab", 0, order => {
+      const [counts,display,aggregate] = edgePair[order];
+      const [first,second] = counts.split(" ").map(Number);
+      byId("edgeCounts").textContent = first+" + "+second+" = "+(first+second);
+      const label = v => v === "-inf" ? "−∞" : v;
+      byId("edgeLab").querySelectorAll("td").forEach((cell,i) => {
+        const value = [display, aggregate][i];
+        cell.textContent = label(value);
+        cell.dataset.result = value === aggregate ? "expected" : "missed";
+      });
+      byId("edgeNote").textContent = display === aggregate
+        ? "B comes first. Both lower edges read −∞."
+        : "A comes first. The display starts at zero even though the first bin includes −∞.";
+    });
+
     const pqCases = [["ML-DSA-44",1312,2420,200,200],["ML-DSA-65",1952,3309,200,200],["ML-DSA-87",2592,4627,200,200],["ML-KEM-768",1184,1088,100,100],["ML-KEM-1024",1568,1568,100,100]];
     const variant = byId("pqVariant");
     const largest = Math.max(...pqCases.flatMap(row => row.slice(1,3)));
@@ -972,7 +1062,10 @@ details .actions{margin-top:10px}
     else {
       if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
       if (location.hash==="#domains") document.getElementById("domains").open=true;
-      if (location.hash==="#jws") {
+      if (location.hash==="#nvflare") document.getElementById("nvflare").open=true;
+      if (["#nvidia","#nvflare"].includes(location.hash)) {
+        document.title = "NVIDIA connector and histogram tests — Andrés Bohórquez";
+      } else if (location.hash==="#jws") {
         document.title = "Apple JWS tests — Andrés Bohórquez";
       } else if (["#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
