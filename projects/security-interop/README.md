@@ -43,7 +43,7 @@ The 20 scenarios are a deliberately balanced test matrix. The fraction of missin
 
 **Question** · Can PQCrypto and OpenSSL accept each other's output in both directions?
 
-The eight cases in [backbone-hq/pqcrypto #26](https://github.com/backbone-hq/pqcrypto/pull/26) check basic interoperability. [This separate runner](pq_interop.py) repeats the checks with fresh keys and records sizes for each parameter set. One complete run produced the following [aggregate measurements](interop.csv).
+The 11 cases in [backbone-hq/pqcrypto #26](https://github.com/backbone-hq/pqcrypto/pull/26) cover interoperability and ML-DSA context mismatches. [This separate runner](pq_interop.py) repeats the checks with fresh keys and records sizes for each parameter set. One complete run produced the following [aggregate measurements](interop.csv).
 
 | Parameter set | Public key, B | Signature or ciphertext, B | OpenSSL → PQCrypto | PQCrypto → OpenSSL |
 | --- | ---: | ---: | ---: | ---: |

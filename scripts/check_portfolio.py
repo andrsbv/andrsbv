@@ -34,6 +34,27 @@ def check_pairs():
 
 
 def check_security(page):
+    expect(page.locator("#poolingExample")).to_have_attribute(
+        "href", "https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&code=010000")
+    expect(page.locator('#jws a[href$="/pull/229"]')).to_be_visible()
+    with (STUDIES.parent / "jws-tests/results.csv").open(encoding="ascii") as stream:
+        fixtures = list(csv.DictReader(stream))
+    jws_buttons = page.locator("#jwsLab .studyControls button")
+    for i, condition in enumerate(("unchanged", "other_key", "other_audience")):
+        jws_buttons.nth(i).press("Enter")
+        expect(jws_buttons.nth(i)).to_have_attribute("aria-pressed", "true")
+        expected = []
+        for family in ("promotional", "introductory", "advanced"):
+            for rev in ("original", "proposed"):
+                cases = [r for r in fixtures if r["tests"] == rev and r["case"].startswith("test_"+family)]
+                detected = sum(r[condition] != "pass" for r in cases)
+                expected.append(f"{detected} / {len(cases)}")
+        expect(page.locator("#jwsLab td")).to_have_text(expected)
+        expect(page.locator("#jwsScore")).to_contain_text(
+            ["All seven", "2 of 7 original", "5 of 7 original"][i])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    jws_buttons.nth(1).click()
+
     root = STUDIES.parent / "security-interop"
     buttons = page.locator("#tlsLab .studyControls button")
     for revision, expected in (("before", 15), ("after", 20)):

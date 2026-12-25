@@ -56,7 +56,23 @@ def security_previews(page):
         assert key > 0 and body > 0 and passed == ([200, 200] if "DSA" in name else [100, 100])
         sizes.append([name, key, body, *passed])
     assert len(trials) == 26
-    for name, data in (("tlsCounts", counts), ("pqCases", sizes)):
+    with (ROOT / "projects/jws-tests/results.csv").open(encoding="ascii") as stream:
+        signing = list(csv.DictReader(stream))
+    families = ["test_promotional_", "test_introductory_", "test_advanced_"]
+    conditions = ["unchanged", "other_key", "other_audience"]
+    versions = ["original", "proposed"]
+    cases = {r["case"] for r in signing}
+    assert len(cases) == 7 and len(signing) == 14
+    for version in versions:
+        assert {r["case"] for r in signing if r["tests"] == version} == cases
+    assert [sum(c.startswith(prefix) for c in cases) for prefix in families] == [3, 1, 3]
+    assert all(r["unchanged"] == "pass" for r in signing)
+    assert all(r["other_key"] in {"pass", "InvalidSignatureError"} for r in signing)
+    assert all(r["other_audience"] in {"pass", "InvalidAudienceError", "AssertionError"} for r in signing)
+    results = [[[sum(r[condition] != "pass" for r in signing
+                     if r["tests"] == version and r["case"].startswith(prefix))
+                 for prefix in families] for version in versions] for condition in conditions]
+    for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results)):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1

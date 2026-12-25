@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-qx9hlI+LD4Z2iOwy8C2qm8n5JI6Bd5bAU9lkdfxKUzo='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-/cuhiBrXeiPQi/J4BseL2XBhaHF3lOy312FbYaCYcM8='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -459,6 +459,20 @@ details .actions{margin-top:10px}
  .tlsBar .studyControls{min-width:100%}
  #pqVariant{width:100%}
 }
+#jwsLab table{width:100%;border-spacing:4px;table-layout:fixed;font-size:15px;margin:16px 0 0}
+#jwsLab th{font-weight:500;text-align:center}
+#jwsLab th:first-child{text-align:left;width:45%;padding:6px 3px 6px 0}
+#jwsLab td{background:#274957;color:#b6f0e0;text-align:center;font:700 17px/1.3 var(--mono)}
+#jwsLab td[data-result=missed]{color:#ffb0c1;background:#593342}
+#jwsNote{margin-top:5px}
+@media(max-width:580px){
+ #jwsLab{padding:14px 10px}
+ #jwsLab table{font-size:13px;border-spacing:2px}
+ #jwsLab td{font-size:14px}
+ #jwsLab .studyControls button{font-size:13px;padding:6px 3px}
+ #jwsLab button:first-child{flex-basis:100%}
+ #jwsScore{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -528,7 +542,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#histogram">Explore D3 and SciPy</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="poolingExample" href="https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&amp;code=010000">Swap outcome labels</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -597,10 +611,31 @@ details .actions{margin-top:10px}
   <section id="contributions" aria-labelledby="studies">
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
-      <p>Explore results from local TLS connections, post-quantum libraries, browser tests and numerical experiments.</p>
-      <nav aria-label="Open source"><a href="#tls">Netflix Zuul</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
+      <nav aria-label="Open source"><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
+      <section id="jws" aria-labelledby="jwsTitle">
+        <div class="statusline"><h3 id="jwsTitle">Apple · What does a passing test verify?</h3><span>PR 229</span></div>
+        <p>Both versions of the App Store library’s JWS test suite pass all 14 tests. Seven cases sign a token. Change one input to see which of those tests notice.</p>
+        <div class="study" id="jwsLab" hidden>
+          <div class="studyControls" role="group" aria-label="Signing input">
+            <button>Unchanged</button><button>Other key</button><button>Other audience</button>
+          </div>
+          <table aria-label="Signing cases that detected the change">
+            <thead><tr><th>Signing cases</th><th>Original</th><th>Proposed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Promotional offer</th><td></td><td></td></tr>
+              <tr><th scope="row">Introductory offer</th><td></td><td></td></tr>
+              <tr><th scope="row">Advanced Commerce</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <output id="jwsScore" aria-live="polite"></output>
+          <div class="tlsNote" id="jwsNote"></div>
+        </div>
+        <p>These are local controls on the tests. Both runs use the same library version. The <a href="https://github.com/apple/app-store-server-library-python/pull/229">proposed tests</a> check the ES256 signature and expected audience in every signing case.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/jws-tests">Repeat the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/jws-tests/results.csv">Results by test</a></div>
+      </section>
       <section id="tls" aria-labelledby="tlsTitle">
         <div class="statusline"><h3 id="tlsTitle">Netflix Zuul · The missing TLS metrics</h3><span>PR 2250</span></div>
         <p>All 20 local TLS handshakes succeeded. Zuul counted 15. In all five missing cases, the client left out a certificate that the server had marked as optional.</p>
@@ -754,6 +789,27 @@ details .actions{margin-top:10px}
       choose(start);
       byId(id).hidden=false;
     }
+
+    const jwsResults = [[[0,0,0],[0,0,0]],[[0,0,2],[3,1,3]],[[1,1,3],[3,1,3]]];
+    const jwsRows = [...byId("jwsLab").querySelectorAll("tbody tr")];
+    switches("jwsLab", 1, control => {
+      const results = jwsResults[control];
+      const sizes = [3,1,3];
+      const totals = results.map(column => column.reduce((total,n) => total+n,0));
+      jwsRows.forEach((row,r) => results.forEach((column,c) => {
+        const cell = row.cells[c+1];
+        cell.textContent = column[r]+" / "+sizes[r];
+        cell.dataset.result = column[r] === (control ? sizes[r] : 0) ? "expected" : "missed";
+      }));
+      byId("jwsScore").textContent = control
+        ? "Detected in "+totals[0]+" of 7 original tests and "+totals[1]+" of 7 proposed tests."
+        : "All seven signing cases pass in both versions.";
+      byId("jwsNote").textContent = [
+        "The test key and audience match. A failure here would be a false alarm.",
+        "Only the signing key changes. The header and claims stay the same.",
+        "Only the intended audience changes. The original key signs the new claims."
+      ][control];
+    });
 
     const tlsCounts = [[[1,0,1,1],[1,0,1,1],[1,0,1,1],[1,0,1,1],[1,0,1,1]],[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]]];
     const tlsRows = [...byId("tlsTable").tBodies[0].rows];
@@ -916,7 +972,9 @@ details .actions{margin-top:10px}
     else {
       if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
       if (location.hash==="#domains") document.getElementById("domains").open=true;
-      if (["#tls","#interop"].includes(location.hash)) {
+      if (location.hash==="#jws") {
+        document.title = "Apple JWS tests — Andrés Bohórquez";
+      } else if (["#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
       } else if (["#contributions","#navigation"].includes(location.hash)) {
         document.title = "Open source — Andrés Bohórquez";
