@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-0+dz1jYhzOyi9opaAvZRmW3Tq29/PjY8j1p9mikuWjU='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-/cuhiBrXeiPQi/J4BseL2XBhaHF3lOy312FbYaCYcM8='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -417,6 +417,62 @@ details .actions{margin-top:10px}
  .menuPair li{gap:.35em;margin-left:calc(var(--level)*.6em)}
 }
 @media(max-width:365px){.menuPair ol{font-size:12px}}
+.tlsBar,.tlsKey{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}
+.tlsBar{justify-content:space-between}
+.tlsBar .studyControls{flex:1 1 240px;max-width:342px}
+.tlsBar button{padding-inline:10px}
+#tlsScore{font:700 23px/1.2 var(--heading);letter-spacing:-.025em}
+#tlsTable{width:100%;table-layout:fixed;border-spacing:4px;margin:20px -4px 9px;font-size:14px;line-height:1.25}
+#tlsTable th:first-child{width:26%;text-align:left}
+#tlsTable thead th{color:#c4dbe6;padding-bottom:6px;font-weight:500}
+#tlsTable td{text-align:center;background:#274957;color:#b6f0e0;height:40px;font:700 21px/1 var(--mono)}
+#tlsTable td[data-count="0"]{color:#ffb0c1;background:#593342}
+.tlsKey,.tlsNote{color:#d2e1e7;font-size:14px}
+.tlsKey b{font:700 19px/1 var(--mono);color:#b6f0e0}
+.tlsKey span+span b{color:#ffb0c1}
+#tlsTable td[data-count="1"]::before,.tlsKey span:first-child b::before{content:"";display:inline-block;width:12px;height:6px;border:solid currentColor;border-width:0 0 3px 3px;transform:translateY(-3px) rotate(-45deg)}
+.tlsKey span:first-child b::before{margin-right:3px;transform:translateY(-2px) rotate(-45deg)}
+.tlsNote{margin-top:14px;max-width:70ch}
+#pqLab label{font-weight:700}
+#pqVariant{font:700 16px var(--mono);min-height:43px;padding:7px 30px 7px 14px;color:var(--ink);background:#f6fbfd;cursor:pointer;border:0;border-radius:0;max-width:100%}
+#bytePlot{margin-top:22px;display:grid;gap:14px}
+#bytePlot div{display:grid;grid-template-columns:6em 1fr 6em;align-items:center;gap:12px}
+#bytePlot i{height:19px;background:#b6f0e0;width:var(--length)}
+#bytePlot div+div i{background:#b9d6f2}
+#bytePlot b{font:700 16px/1.3 var(--mono);text-align:right}
+#pqScore{font-size:15px;color:#d2e1e7}
+@media(max-width:650px){
+ #tlsTable{font-size:12px;border-spacing:3px;margin:14px -3px 10px;width:calc(100% + 6px)}
+ #tlsTable thead th:nth-child(4),#tlsTable thead th:nth-child(5){overflow-wrap:anywhere}
+ #tlsTable th:first-child{width:27%;padding-right:5px}
+ #tlsTable td{height:42px}
+ #tlsLab,#pqLab{padding:14px 12px}
+ .tlsNote,.tlsKey{font-size:13px}
+ #bytePlot div{font-size:14px;grid-template-columns:1fr auto;gap:6px}
+ #bytePlot i{grid-area:2/1/3/-1;height:14px}
+ #bytePlot b{font-size:14px}
+}
+@media(max-width:480px){
+ #tlsTable thead th{font-size:11px;padding-inline:0}
+ #tlsTable thead th:first-child{font-size:12px}
+ #tlsTable th{overflow-wrap:anywhere}
+ .tlsBar .studyControls{min-width:100%}
+ #pqVariant{width:100%}
+}
+#jwsLab table{width:100%;border-spacing:4px;table-layout:fixed;font-size:15px;margin:16px 0 0}
+#jwsLab th{font-weight:500;text-align:center}
+#jwsLab th:first-child{text-align:left;width:45%;padding:6px 3px 6px 0}
+#jwsLab td{background:#274957;color:#b6f0e0;text-align:center;font:700 17px/1.3 var(--mono)}
+#jwsLab td[data-result=missed]{color:#ffb0c1;background:#593342}
+#jwsNote{margin-top:5px}
+@media(max-width:580px){
+ #jwsLab{padding:14px 10px}
+ #jwsLab table{font-size:13px;border-spacing:2px}
+ #jwsLab td{font-size:14px}
+ #jwsLab .studyControls button{font-size:13px;padding:6px 3px}
+ #jwsLab button:first-child{flex-basis:100%}
+ #jwsScore{font-size:15px}
+}
 </style>
 </head>
 <body>
@@ -428,7 +484,7 @@ details .actions{margin-top:10px}
 <main>
   <div class="bio">
     <h1>Andrés <br>Bohórquez</h1>
-    <p>I build tools to audit GitHub Actions workflows. At Banco Guayaquil, I analyzed digital fraud and phishing as an operational risk intern.</p>
+    <p>I test how TLS connections are logged and build tools to audit GitHub Actions workflows. At Banco Guayaquil, I analyzed digital fraud and phishing as an operational risk intern.</p>
     <span class="loc">Guayaquil, Ecuador</span>
     <nav class="index" aria-label="Selected work">
       <a href="#six"><svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 29 19 3 35 29Z M11 16H27L19 29Z M3 29 23 10 M35 29 15 10"/></svg><span>Six-State<span class="long"> Boundary</span></span></a>
@@ -486,7 +542,7 @@ details .actions{margin-top:10px}
           <a class="try" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=0">Open optical bench</a>
         </div>
       </div>
-      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a href="#histogram">Explore D3 and SciPy</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
+      <div class="actions"><a id="compareAB" href="https://andrsbv.github.io/six-state-boundary/atlas.html?pin=0.23,0.28,0.33&amp;seed=8">Compare in atlas</a><a id="poolingExample" href="https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&amp;code=010000">Swap outcome labels</a><a href="https://github.com/andrsbv/six-state-boundary">Source</a><details><summary>Data &amp; methods</summary><div class="actions"><a id="residualExample" href="https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&amp;omit=ZY">Remove one measurement</a><a id="marginalExample" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto&amp;lang=en#marginals">Compare detector counts</a><a id="precisionExample" href="https://andrsbv.github.io/six-state-boundary/?avg=28&amp;shift=1.69&amp;tol=0.005#precision">Test rounding</a><a href="https://andrsbv.github.io/six-state-boundary/pulse.html">Pulse study</a><a id="xyPair" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=xy&amp;h=3921&amp;k=1.05095">Try the XY example</a><a id="ownCounts" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=local">Load your CSV</a><a id="otherBases" href="https://andrsbv.github.io/six-state-boundary/crossbasis.html?source=toronto">Toronto data</a><a id="note" href="https://andrsbv.github.io/six-state-boundary/basis-checks.pdf">Technical note (PDF)</a><a id="optical" href="https://andrsbv.github.io/six-state-boundary/coincidences.html">Matched counts</a><a href="https://andrsbv.github.io/six-state-boundary/atlas.html?method=projected#study">Simulation</a><a id="sensitivity" href="https://andrsbv.github.io/six-state-boundary/atlas.html?seed=8#sensitivity">Calibration</a></div></details></div>
     </article>
     <article id="bitcoin">
       <h2>Bitcoin Key-Reveal Lab</h2>
@@ -555,10 +611,71 @@ details .actions{margin-top:10px}
   <section id="contributions" aria-labelledby="studies">
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
-      <p>Reproduce a menu bug and test two numerical edge cases. Each example links to the code and measurements.</p>
-      <nav aria-label="Open source"><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
+      <nav aria-label="Open source"><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
+      <section id="jws" aria-labelledby="jwsTitle">
+        <div class="statusline"><h3 id="jwsTitle">Apple · What does a passing test verify?</h3><span>PR 229</span></div>
+        <p>Both versions of the App Store library’s JWS test suite pass all 14 tests. Seven cases sign a token. Change one input to see which of those tests notice.</p>
+        <div class="study" id="jwsLab" hidden>
+          <div class="studyControls" role="group" aria-label="Signing input">
+            <button>Unchanged</button><button>Other key</button><button>Other audience</button>
+          </div>
+          <table aria-label="Signing cases that detected the change">
+            <thead><tr><th>Signing cases</th><th>Original</th><th>Proposed</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Promotional offer</th><td></td><td></td></tr>
+              <tr><th scope="row">Introductory offer</th><td></td><td></td></tr>
+              <tr><th scope="row">Advanced Commerce</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <output id="jwsScore" aria-live="polite"></output>
+          <div class="tlsNote" id="jwsNote"></div>
+        </div>
+        <p>These are local controls on the tests. Both runs use the same library version. The <a href="https://github.com/apple/app-store-server-library-python/pull/229">proposed tests</a> check the ES256 signature and expected audience in every signing case.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/jws-tests">Repeat the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/jws-tests/results.csv">Results by test</a></div>
+      </section>
+      <section id="tls" aria-labelledby="tlsTitle">
+        <div class="statusline"><h3 id="tlsTitle">Netflix Zuul · The missing TLS metrics</h3><span>PR 2250</span></div>
+        <p>All 20 local TLS handshakes succeeded. Zuul counted 15. In all five missing cases, the client left out a certificate that the server had marked as optional.</p>
+        <div class="study" id="tlsLab" hidden>
+          <div class="tlsBar">
+            <div class="studyControls" role="group" aria-label="Zuul revision"><button>Original</button><button>Proposed fix</button></div>
+            <output id="tlsScore" aria-live="polite"></output>
+          </div>
+          <table id="tlsTable" aria-label="Successful handshakes recorded by Zuul">
+            <thead><tr><th scope="col">Client certificate</th><th scope="col">JDK<br>1.2</th><th scope="col">JDK<br>1.3</th><th scope="col">Open<wbr>SSL<br>1.2</th><th scope="col">Open<wbr>SSL<br>1.3</th><th scope="col">Hybrid<br>1.3</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">No request</th></tr>
+              <tr><th scope="row">Optional, absent</th></tr>
+              <tr><th scope="row">Optional, sent</th></tr>
+              <tr><th scope="row">Required, sent</th></tr>
+            </tbody>
+          </table>
+          <div class="tlsKey"><span><b aria-hidden="true"></b> Counted once</span><span><b>×</b> Missing</span></div>
+          <div class="tlsNote">Hybrid uses Netty’s OpenSSL provider with X25519MLKEM768 only. The other columns use each provider’s default groups. Numbers indicate TLS versions.</div>
+        </div>
+        <p>The <a href="https://github.com/Netflix/zuul/pull/2250">proposed fix</a> preserves the connection details when an optional certificate is absent. The same 20 cases now yield 20 events. Authentication settings stay unchanged.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/security-interop#tls-handshake-accounting">Run the Java experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/security-interop/before.csv">Original CSV</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/security-interop/after.csv">Patched CSV</a></div>
+      </section>
+      <section id="interop" aria-labelledby="interopTitle">
+        <div class="statusline"><h3 id="interopTitle">PQCrypto · Two libraries, one format</h3><span>PR 26</span></div>
+        <p>Can one library read what another produces? I exchanged signatures and encapsulated keys between PQCrypto and OpenSSL. All 1,200 signature checks and 400 shared-secret comparisons passed.</p>
+        <div class="study" id="pqLab" hidden>
+          <div class="tlsBar">
+            <label for="pqVariant">Parameter set</label>
+            <select id="pqVariant"></select>
+          </div>
+          <div id="bytePlot" aria-label="Raw object lengths in bytes">
+            <div><span>Public key</span><i></i><b></b></div>
+            <div><span id="wireKind"></span><i></i><b></b></div>
+          </div>
+          <output id="pqScore" aria-live="polite"></output>
+        </div>
+        <p>Each direction used fresh keys. The bars show raw object sizes on a common scale. These checks measure compatibility only.</p>
+        <div class="actions"><a href="https://github.com/backbone-hq/pqcrypto/pull/26">Read the test PR</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/security-interop#post-quantum-interoperability">Repeat the trials</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/security-interop/interop.csv">Results CSV</a></div>
+      </section>
       <section id="navigation" aria-labelledby="menuTitle">
         <div class="statusline"><h3 id="menuTitle">Metasploit · A missing menu entry</h3><span>Documentation PR 22458</span></div>
         <p>Open Parent, close Child, then close and reopen Parent. The last click should reveal the whole chain. Compare the recorded menu after each click or choose a different sequence.</p>
@@ -672,6 +789,62 @@ details .actions{margin-top:10px}
       choose(start);
       byId(id).hidden=false;
     }
+
+    const jwsResults = [[[0,0,0],[0,0,0]],[[0,0,2],[3,1,3]],[[1,1,3],[3,1,3]]];
+    const jwsRows = [...byId("jwsLab").querySelectorAll("tbody tr")];
+    switches("jwsLab", 1, control => {
+      const results = jwsResults[control];
+      const sizes = [3,1,3];
+      const totals = results.map(column => column.reduce((total,n) => total+n,0));
+      jwsRows.forEach((row,r) => results.forEach((column,c) => {
+        const cell = row.cells[c+1];
+        cell.textContent = column[r]+" / "+sizes[r];
+        cell.dataset.result = column[r] === (control ? sizes[r] : 0) ? "expected" : "missed";
+      }));
+      byId("jwsScore").textContent = control
+        ? "Detected in "+totals[0]+" of 7 original tests and "+totals[1]+" of 7 proposed tests."
+        : "All seven signing cases pass in both versions.";
+      byId("jwsNote").textContent = [
+        "The test key and audience match. A failure here would be a false alarm.",
+        "Only the signing key changes. The header and claims stay the same.",
+        "Only the intended audience changes. The original key signs the new claims."
+      ][control];
+    });
+
+    const tlsCounts = [[[1,0,1,1],[1,0,1,1],[1,0,1,1],[1,0,1,1],[1,0,1,1]],[[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1],[1,1,1,1]]];
+    const tlsRows = [...byId("tlsTable").tBodies[0].rows];
+    for (const row of tlsRows) {
+      for (let col=0; col<5; col++) row.insertCell();
+    }
+    switches("tlsLab", 0, revision => {
+      const counts = tlsCounts[revision];
+      tlsRows.forEach((row, r) => counts.forEach((column, c) => {
+        const cell = row.cells[c+1];
+        cell.dataset.count = column[r];
+        cell.textContent = column[r] ? "" : "×";
+        cell.setAttribute("aria-label", column[r] ? "Counted once" : "Missing");
+      }));
+      const cases = counts.flat();
+      byId("tlsScore").textContent = cases.filter(Boolean).length + " of " + cases.length + " counted";
+    });
+
+    const pqCases = [["ML-DSA-44",1312,2420,200,200],["ML-DSA-65",1952,3309,200,200],["ML-DSA-87",2592,4627,200,200],["ML-KEM-768",1184,1088,100,100],["ML-KEM-1024",1568,1568,100,100]];
+    const variant = byId("pqVariant");
+    const largest = Math.max(...pqCases.flatMap(row => row.slice(1,3)));
+    for (const [name] of pqCases) variant.add(new Option(name,name));
+    function showSizes() {
+      const [name,key,body,forward,reverse] = pqCases[variant.selectedIndex];
+      byId("wireKind").textContent = name.includes("DSA") ? "Signature" : "Ciphertext";
+      [key,body].forEach((size,i) => {
+        const row = byId("bytePlot").children[i];
+        row.querySelector("i").style.setProperty("--length", (100*size/largest)+"%");
+        row.querySelector("b").textContent = size.toLocaleString("en-US")+" B";
+      });
+      byId("pqScore").textContent = "OpenSSL → PQCrypto · "+forward+" passed   /   PQCrypto → OpenSSL · "+reverse+" passed";
+    }
+    variant.onchange = showSizes;
+    showSizes();
+    byId("pqLab").hidden = false;
 
     const menuPaths = [["PCPP","03101","03103"],["PGPP","03202","03203"],["PGCC","03212","03213"],["ECPP","03101","03103"],["EGPP","03202","03203"],["EGCC","03212","03213"],["PPPP","03030","03030"],["PPPC","03031","03031"],["PPPG","03032","03032"],["PPPE","03033","03033"],["PPPX","03030","03030"],["PPEP","03030","03030"],["PPEC","03031","03031"],["PPEG","03032","03032"],["PPEE","03033","03033"],["PPEX","03030","03030"],["PPXP","03003","03003"],["PPXE","03003","03003"],["PPXX","03000","03000"],["PCPE","03103","03103"],["PCPX","03100","03100"],["PCCP","03130","03130"],["PCCC","03131","03131"],["PCCG","03132","03132"],["PCCE","03133","03133"],["PCCX","03130","03130"],["PCEP","03130","03130"],["PCEC","03131","03131"],["PCEG","03132","03132"],["PCEE","03133","03133"],["PCEX","03130","03130"],["PCXP","03103","03103"],["PCXE","03103","03103"],["PCXX","03100","03100"],["PGPE","03203","03203"],["PGPX","03200","03200"],["PGCP","03210","03210"],["PGCE","03213","03213"],["PGCX","03210","03210"],["PGGP","03230","03230"],["PGGC","03231","03231"],["PGGG","03232","03232"],["PGGE","03233","03233"],["PGGX","03230","03230"],["PGEP","03230","03230"],["PGEC","03231","03231"],["PGEG","03232","03232"],["PGEE","03233","03233"],["PGEX","03230","03230"],["PGXP","03203","03203"],["PGXE","03203","03203"],["PGXX","03200","03200"],["PEPP","03303","03303"],["PEPE","03303","03303"],["PEPX","03300","03300"],["PECP","03310","03310"],["PECC","03313","03313"],["PECE","03313","03313"],["PECX","03310","03310"],["PEGP","03320","03320"],["PEGC","03321","03321"],["PEGG","03323","03323"],["PEGE","03323","03323"],["PEGX","03320","03320"],["PEEP","03330","03330"],["PEEC","03331","03331"],["PEEG","03332","03332"],["PEEE","03333","03333"],["PEEX","03330","03330"],["PEXP","03303","03303"],["PEXE","03303","03303"],["PEXX","03300","03300"],["PXPP","03030","03030"],["PXPC","03031","03031"],["PXPG","03032","03032"],["PXPE","03033","03033"],["PXPX","03030","03030"],["PXEP","03030","03030"],["PXEC","03031","03031"],["PXEG","03032","03032"],["PXEE","03033","03033"],["PXEX","03030","03030"],["PXXP","03003","03003"],["PXXE","03003","03003"],["PXXX","03000","03000"],["EPPP","03030","03030"],["EPPC","03031","03031"],["EPPG","03032","03032"],["EPPE","03033","03033"],["EPPX","03030","03030"],["EPEP","03030","03030"],["EPEC","03031","03031"],["EPEG","03032","03032"],["EPEE","03033","03033"],["EPEX","03030","03030"],["EPXP","03003","03003"],["EPXE","03003","03003"],["EPXX","03000","03000"],["ECPE","03103","03103"],["ECPX","03100","03100"],["ECCP","03130","03130"],["ECCC","03131","03131"],["ECCG","03132","03132"],["ECCE","03133","03133"],["ECCX","03130","03130"],["ECEP","03130","03130"],["ECEC","03131","03131"],["ECEG","03132","03132"],["ECEE","03133","03133"],["ECEX","03130","03130"],["ECXP","03103","03103"],["ECXE","03103","03103"],["ECXX","03100","03100"],["EGPE","03203","03203"],["EGPX","03200","03200"],["EGCP","03210","03210"],["EGCE","03213","03213"],["EGCX","03210","03210"],["EGGP","03230","03230"],["EGGC","03231","03231"],["EGGG","03232","03232"],["EGGE","03233","03233"],["EGGX","03230","03230"],["EGEP","03230","03230"],["EGEC","03231","03231"],["EGEG","03232","03232"],["EGEE","03233","03233"],["EGEX","03230","03230"],["EGXP","03203","03203"],["EGXE","03203","03203"],["EGXX","03200","03200"],["EEPP","03303","03303"],["EEPE","03303","03303"],["EEPX","03300","03300"],["EECP","03310","03310"],["EECC","03313","03313"],["EECE","03313","03313"],["EECX","03310","03310"],["EEGP","03320","03320"],["EEGC","03321","03321"],["EEGG","03323","03323"],["EEGE","03323","03323"],["EEGX","03320","03320"],["EEEP","03330","03330"],["EEEC","03331","03331"],["EEEG","03332","03332"],["EEEE","03333","03333"],["EEEX","03330","03330"],["EEXP","03303","03303"],["EEXE","03303","03303"],["EEXX","03300","03300"],["EXPP","03030","03030"],["EXPC","03031","03031"],["EXPG","03032","03032"],["EXPE","03033","03033"],["EXPX","03030","03030"],["EXEP","03030","03030"],["EXEC","03031","03031"],["EXEG","03032","03032"],["EXEE","03033","03033"],["EXEX","03030","03030"],["EXXP","03003","03003"],["EXXE","03003","03003"],["EXXX","03000","03000"],["XPPP","00303","00303"],["XPPE","00303","00303"],["XPPX","00300","00300"],["XPCP","00310","00310"],["XPCC","00313","00313"],["XPCE","00313","00313"],["XPCX","00310","00310"],["XPGP","00320","00320"],["XPGC","00321","00321"],["XPGG","00323","00323"],["XPGE","00323","00323"],["XPGX","00320","00320"],["XPEP","00330","00330"],["XPEC","00331","00331"],["XPEG","00332","00332"],["XPEE","00333","00333"],["XPEX","00330","00330"],["XPXP","00303","00303"],["XPXE","00303","00303"],["XPXX","00300","00300"],["XEPP","00303","00303"],["XEPE","00303","00303"],["XEPX","00300","00300"],["XECP","00310","00310"],["XECC","00313","00313"],["XECE","00313","00313"],["XECX","00310","00310"],["XEGP","00320","00320"],["XEGC","00321","00321"],["XEGG","00323","00323"],["XEGE","00323","00323"],["XEGX","00320","00320"],["XEEP","00330","00330"],["XEEC","00331","00331"],["XEEG","00332","00332"],["XEEE","00333","00333"],["XEEX","00330","00330"],["XEXP","00303","00303"],["XEXE","00303","00303"],["XEXX","00300","00300"],["XXPP","00030","00030"],["XXPC","00031","00031"],["XXPG","00032","00032"],["XXPE","00033","00033"],["XXPX","00030","00030"],["XXEP","00030","00030"],["XXEC","00031","00031"],["XXEG","00032","00032"],["XXEE","00033","00033"],["XXEX","00030","00030"],["XXXP","00003","00003"],["XXXE","00003","00003"],["XXXX","00000","00000"]];
     const menuNames = {P:"Parent", C:"Child", G:"Grandchild", E:"Expand all", X:"Collapse all"};
@@ -799,7 +972,11 @@ details .actions{margin-top:10px}
     else {
       if(!location.hash || !document.querySelector(".index [aria-current]")) select(links[0]);
       if (location.hash==="#domains") document.getElementById("domains").open=true;
-      if (["#contributions","#navigation"].includes(location.hash)) {
+      if (location.hash==="#jws") {
+        document.title = "Apple JWS tests — Andrés Bohórquez";
+      } else if (["#tls","#interop"].includes(location.hash)) {
+        document.title = "TLS and post-quantum tests — Andrés Bohórquez";
+      } else if (["#contributions","#navigation"].includes(location.hash)) {
         document.title = "Open source — Andrés Bohórquez";
       } else if (["#histogram","#ratios","#domains"].includes(location.hash)) {
         document.title = "Numerical tests — Andrés Bohórquez";

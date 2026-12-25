@@ -1,22 +1,30 @@
 # Andrés Bohórquez
 
-I study computer science at **ESPOL** and focus on **software security**. I build Python tools to trace untrusted inputs through GitHub Actions workflows. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing.
+I study computer science at **ESPOL**. My security work covers signature verification, TLS and GitHub Actions. I also study how optical measurements are reported. As an operational risk intern at **Banco Guayaquil**, I analyzed digital fraud and phishing.
 
 [**Interactive portfolio**](https://andrsbv.github.io/andrsbv/) · [Experience](https://andrsbv.github.io/#experience) · [LinkedIn](https://www.linkedin.com/in/andr3sbv/) · [Email](mailto:andres.bohorquez.villao23@gmail.com)
+
+## Security contributions
+
+| Project | Proposed change | Reproduce it |
+| --- | --- | --- |
+| [Apple · App Store Server Library](https://github.com/apple/app-store-server-library-python/pull/229) | Verify ES256 signatures and audiences in all seven signing cases. When a different test key signed the tokens, detection went from **2/7 to 7/7**. | [Compare the tests](https://andrsbv.github.io/andrsbv/#jws) · [Python](projects/jws-tests) |
+| [Netflix · Zuul](https://github.com/Netflix/zuul/pull/2250) | Count successful TLS handshakes when an optional client certificate is absent. In a local replay, the handler recorded **20/20** successes, up from **15/20**. | [Replay TLS](https://andrsbv.github.io/andrsbv/#tls) · [Java](projects/security-interop#tls-handshake-accounting) |
+| [PQCrypto](https://github.com/backbone-hq/pqcrypto/pull/26) | Test ML-DSA and ML-KEM against OpenSSL in both directions. A separate run checked **1,200 signatures** and **400 shared secrets**. | [Compare sizes](https://andrsbv.github.io/andrsbv/#interop) · [Python](projects/security-interop#post-quantum-interoperability) |
 
 ## Selected work
 
 | Project | What you can test | Demo |
 | --- | --- | --- |
-| [Six-State Boundary](https://github.com/andrsbv/six-state-boundary) | Two optical channels have the same mean error. Move error between axes to see when their predictions diverge. | [Optical bench](https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge) |
+| [Six-State Boundary](https://github.com/andrsbv/six-state-boundary) | [Change one outcome label](https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&code=010000) and see how combining 475,705 counts changes their apparent association. | [Optical bench](https://andrsbv.github.io/six-state-boundary/?avg=28&shift=edge) |
 | [Boundary HTTP](https://github.com/andrsbv/boundary-http) | C++20, epoll and bounded workers. Compare two runs with similar deadline miss rates and very different streaks. | [Latency traces](https://andrsbv.github.io/andrsbv/demos/boundary-latency.html?pair=3&us=10000#order) |
 | [Workflow Trust Auditor](https://github.com/andrsbv/workflow-trust-auditor) | Follow a pull request title across four files and check how the fix keeps it out of shell code. [Report integrity tests](https://github.com/andrsbv/workflow-trust-auditor/blob/main/tests/test_output.py). | [Review the diff](https://andrsbv.github.io/andrsbv/demos/workflow-trust-casebook/#render/split) |
 
-## Open source and experiments
-
-[![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#histogram)
+## More open source work
 
 **Metasploit** · I [proposed a fix for the documentation menu](https://github.com/rapid7/metasploit-framework/pull/22458). Closing a child folder could leave its contents hidden the next time the parent opened. [Replay the six failing sequences](https://andrsbv.github.io/andrsbv/#navigation) from a 217-case browser test.
+
+[![Three measurements from the D3, SciPy and HTTP studies. Histogram mismatches in 149 of 325 configurations, an odds ratio that should stay at four and deadline streaks of 14 and 7.](assets/measurements.svg)](https://andrsbv.github.io/andrsbv/#histogram)
 
 **D3** · I [verified Fil’s proposed histogram fix](https://github.com/d3/d3-array/pull/296#issuecomment-7979121829) against Python’s binary search. The base misplaced 2,810 of 36,166 points with automatic limits. The proposed fix matched every reference result. [Try three numbers](https://andrsbv.github.io/andrsbv/#domains) · [Reproduce the comparison](projects/numerical-checks#when-the-maximum-becomes-a-cut).
 
