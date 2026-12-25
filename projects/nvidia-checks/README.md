@@ -32,6 +32,22 @@ In [#6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500
 
 For these validated, nonempty grids, using the smallest first lower edge and keeping the other labels reproduced the aggregate index in all 128 runs. The [candidate column](edges.csv) records that local calculation. NVFlare itself was unchanged. This study covers two sites on a common fixed grid with synthetic values.
 
+### What happens with positive infinity?
+
+In the [follow-up on #6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8060180596), I replaced B's negative infinity with positive infinity. The aggregate has two bins with counts `[2, 3]`. Grouping by the reported endpoints creates separate keys for `(0.5, 1.0)` and `(0.5, inf)`. That gives three rows with counts `[2, 1, 2]`. The total is still five, so checking only the total misses the split.
+
+I tried three ways of matching bins by their endpoints. Each row below counts configurations where the entire ordered count vector matched the aggregate in **both** site orders.
+
+| Endpoints used for matching | Matches | Column in [edges.csv](edges.csv) |
+| --- | ---: | --- |
+| Reported endpoints | 16/64 | `raw_key_counts` |
+| Replace −∞ with the configured lower bound | 32/64 | `lower_key_counts` |
+| Replace both infinities with their respective configured bounds | 64/64 | `grid_key_counts` |
+
+The three alternatives run locally after NVFlare validates a shared grid. The bounds used for matching are separate from the labels shown to readers. For example, a first bin can match the grid at 0 while still displaying −∞.
+
+The runner also checks each site's values in `sample_count` and `percent` mode. After aligning the first label and sorting columns, it compares the two frames exactly in each mode. This test assumes a common grid and nonempty series. It does not establish how to combine histograms with different interior boundaries.
+
 ## Reproduce
 
 Run from this directory with Python 3.12. To check the stored results offline, run `python ../../scripts/nvidia_previews.py`. It checks the expected inputs, count vectors, labels and paired comparisons using only the standard library.
