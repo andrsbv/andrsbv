@@ -9,6 +9,7 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
+from nvidia_previews import connector_cases, histogram_pair
 from profile_figure import draw
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,8 @@ def security_previews(page):
     results = [[[sum(r[condition] != "pass" for r in signing
                      if r["tests"] == version and r["case"].startswith(prefix))
                  for prefix in families] for version in versions] for condition in conditions]
-    for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results)):
+    for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results),
+                       ("nvCases", connector_cases()), ("edgePair", histogram_pair())):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1

@@ -8,6 +8,8 @@ import shutil
 
 from playwright.sync_api import sync_playwright, expect
 
+from nvidia_previews import connector_cases, histogram_pair
+
 HOME = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
 STUDIES = Path(__file__).resolve().parents[1] / "projects/numerical-checks"
 
@@ -99,6 +101,38 @@ def check_security(page):
         bars = page.locator("#bytePlot i").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
         assert all(bars) and abs(bars[0] / bars[1] - sizes[0] / sizes[1]) < 0.01
     page.select_option("#pqVariant", variants[0])
+
+
+def check_nvidia(page):
+    with (STUDIES.parent / "nvidia-checks/tls.csv").open(encoding="ascii") as stream:
+        rows = list(csv.DictReader(stream))
+    indexed = {(r["connector"], r["input"]): r for r in rows}
+    assert len(rows) == len(indexed) == 94
+    select = page.locator("#nvInput")
+    expect(select.locator("option:checked")).to_have_text("'on'")
+    expect(select.locator("option")).to_have_count(47)
+    labels = list(dict.fromkeys(r["input"] for r in rows))
+    for label in labels:
+        select.select_option(label=label.replace(" ", "·"))
+        expected = []
+        for connector in ("clickhouse", "heavydb"):
+            r = indexed[connector, label]
+            expected.extend([r["base"], r["review"]])
+        expect(page.locator("#nvLab td")).to_have_text(expected)
+        expect(page.locator('#nvLab td[data-result="missed"]')).to_have_count(
+            sum(r["base"] != r["expected"] for r in rows if r["input"] == label))
+    select.select_option(label="'on'")
+    expect(page.locator("#nvScore")).to_contain_text("HeavyDB")
+    page.locator("#nvflare summary").click()
+    expect(page.locator('#nvflare a[href$="6081#issuecomment-8059488500"]')).to_be_visible()
+    for i in (1, 0):
+        button = page.locator("#edgeLab button").nth(i)
+        button.press("Enter")
+        expect(button).to_have_attribute("aria-pressed", "true")
+        expect(page.locator("#edgeLab td")).to_have_text(["−∞" if i else "0.0", "−∞"])
+        expect(page.locator("#edgeCounts")).to_have_text("3 + 2 = 5")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    page.locator("#nvflare summary").click()
 
 
 def check_navigation(page):
@@ -245,6 +279,7 @@ def exercise(browser, width):
     expect(page.locator("#residualExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/residuals.html?source=toronto&omit=ZY")
     check_security(page)
+    check_nvidia(page)
     check_navigation(page)
     check_studies(page)
     fits()
@@ -500,6 +535,8 @@ def exercise(browser, width):
 
 if __name__ == "__main__":
     check_pairs()
+    connector_cases()
+    histogram_pair()
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=shutil.which("google-chrome") or shutil.which("chromium"))
         for width in (1366, 768, 390, 320):

@@ -1,0 +1,129 @@
+bins,site_a,site_b,order,total,counts,display_first,aggregate_first,candidate_first
+2,none,none,AB,4,2 2,0.0,0.0,0.0
+2,none,none,BA,4,2 2,0.0,0.0,0.0
+2,none,neg,AB,5,3 2,0.0,-inf,-inf
+2,none,neg,BA,5,3 2,-inf,-inf,-inf
+2,none,pos,AB,5,2 3,0.0,0.0,0.0
+2,none,pos,BA,5,2 3,0.0,0.0,0.0
+2,none,both,AB,6,3 3,0.0,-inf,-inf
+2,none,both,BA,6,3 3,-inf,-inf,-inf
+2,neg,none,AB,5,3 2,-inf,-inf,-inf
+2,neg,none,BA,5,3 2,0.0,-inf,-inf
+2,neg,neg,AB,6,4 2,-inf,-inf,-inf
+2,neg,neg,BA,6,4 2,-inf,-inf,-inf
+2,neg,pos,AB,6,3 3,-inf,-inf,-inf
+2,neg,pos,BA,6,3 3,0.0,-inf,-inf
+2,neg,both,AB,7,4 3,-inf,-inf,-inf
+2,neg,both,BA,7,4 3,-inf,-inf,-inf
+2,pos,none,AB,5,2 3,0.0,0.0,0.0
+2,pos,none,BA,5,2 3,0.0,0.0,0.0
+2,pos,neg,AB,6,3 3,0.0,-inf,-inf
+2,pos,neg,BA,6,3 3,-inf,-inf,-inf
+2,pos,pos,AB,6,2 4,0.0,0.0,0.0
+2,pos,pos,BA,6,2 4,0.0,0.0,0.0
+2,pos,both,AB,7,3 4,0.0,-inf,-inf
+2,pos,both,BA,7,3 4,-inf,-inf,-inf
+2,both,none,AB,6,3 3,-inf,-inf,-inf
+2,both,none,BA,6,3 3,0.0,-inf,-inf
+2,both,neg,AB,7,4 3,-inf,-inf,-inf
+2,both,neg,BA,7,4 3,-inf,-inf,-inf
+2,both,pos,AB,7,3 4,-inf,-inf,-inf
+2,both,pos,BA,7,3 4,0.0,-inf,-inf
+2,both,both,AB,8,4 4,-inf,-inf,-inf
+2,both,both,BA,8,4 4,-inf,-inf,-inf
+3,none,none,AB,6,2 2 2,0.0,0.0,0.0
+3,none,none,BA,6,2 2 2,0.0,0.0,0.0
+3,none,neg,AB,7,3 2 2,0.0,-inf,-inf
+3,none,neg,BA,7,3 2 2,-inf,-inf,-inf
+3,none,pos,AB,7,2 2 3,0.0,0.0,0.0
+3,none,pos,BA,7,2 2 3,0.0,0.0,0.0
+3,none,both,AB,8,3 2 3,0.0,-inf,-inf
+3,none,both,BA,8,3 2 3,-inf,-inf,-inf
+3,neg,none,AB,7,3 2 2,-inf,-inf,-inf
+3,neg,none,BA,7,3 2 2,0.0,-inf,-inf
+3,neg,neg,AB,8,4 2 2,-inf,-inf,-inf
+3,neg,neg,BA,8,4 2 2,-inf,-inf,-inf
+3,neg,pos,AB,8,3 2 3,-inf,-inf,-inf
+3,neg,pos,BA,8,3 2 3,0.0,-inf,-inf
+3,neg,both,AB,9,4 2 3,-inf,-inf,-inf
+3,neg,both,BA,9,4 2 3,-inf,-inf,-inf
+3,pos,none,AB,7,2 2 3,0.0,0.0,0.0
+3,pos,none,BA,7,2 2 3,0.0,0.0,0.0
+3,pos,neg,AB,8,3 2 3,0.0,-inf,-inf
+3,pos,neg,BA,8,3 2 3,-inf,-inf,-inf
+3,pos,pos,AB,8,2 2 4,0.0,0.0,0.0
+3,pos,pos,BA,8,2 2 4,0.0,0.0,0.0
+3,pos,both,AB,9,3 2 4,0.0,-inf,-inf
+3,pos,both,BA,9,3 2 4,-inf,-inf,-inf
+3,both,none,AB,8,3 2 3,-inf,-inf,-inf
+3,both,none,BA,8,3 2 3,0.0,-inf,-inf
+3,both,neg,AB,9,4 2 3,-inf,-inf,-inf
+3,both,neg,BA,9,4 2 3,-inf,-inf,-inf
+3,both,pos,AB,9,3 2 4,-inf,-inf,-inf
+3,both,pos,BA,9,3 2 4,0.0,-inf,-inf
+3,both,both,AB,10,4 2 4,-inf,-inf,-inf
+3,both,both,BA,10,4 2 4,-inf,-inf,-inf
+5,none,none,AB,10,2 2 2 2 2,0.0,0.0,0.0
+5,none,none,BA,10,2 2 2 2 2,0.0,0.0,0.0
+5,none,neg,AB,11,3 2 2 2 2,0.0,-inf,-inf
+5,none,neg,BA,11,3 2 2 2 2,-inf,-inf,-inf
+5,none,pos,AB,11,2 2 2 2 3,0.0,0.0,0.0
+5,none,pos,BA,11,2 2 2 2 3,0.0,0.0,0.0
+5,none,both,AB,12,3 2 2 2 3,0.0,-inf,-inf
+5,none,both,BA,12,3 2 2 2 3,-inf,-inf,-inf
+5,neg,none,AB,11,3 2 2 2 2,-inf,-inf,-inf
+5,neg,none,BA,11,3 2 2 2 2,0.0,-inf,-inf
+5,neg,neg,AB,12,4 2 2 2 2,-inf,-inf,-inf
+5,neg,neg,BA,12,4 2 2 2 2,-inf,-inf,-inf
+5,neg,pos,AB,12,3 2 2 2 3,-inf,-inf,-inf
+5,neg,pos,BA,12,3 2 2 2 3,0.0,-inf,-inf
+5,neg,both,AB,13,4 2 2 2 3,-inf,-inf,-inf
+5,neg,both,BA,13,4 2 2 2 3,-inf,-inf,-inf
+5,pos,none,AB,11,2 2 2 2 3,0.0,0.0,0.0
+5,pos,none,BA,11,2 2 2 2 3,0.0,0.0,0.0
+5,pos,neg,AB,12,3 2 2 2 3,0.0,-inf,-inf
+5,pos,neg,BA,12,3 2 2 2 3,-inf,-inf,-inf
+5,pos,pos,AB,12,2 2 2 2 4,0.0,0.0,0.0
+5,pos,pos,BA,12,2 2 2 2 4,0.0,0.0,0.0
+5,pos,both,AB,13,3 2 2 2 4,0.0,-inf,-inf
+5,pos,both,BA,13,3 2 2 2 4,-inf,-inf,-inf
+5,both,none,AB,12,3 2 2 2 3,-inf,-inf,-inf
+5,both,none,BA,12,3 2 2 2 3,0.0,-inf,-inf
+5,both,neg,AB,13,4 2 2 2 3,-inf,-inf,-inf
+5,both,neg,BA,13,4 2 2 2 3,-inf,-inf,-inf
+5,both,pos,AB,13,3 2 2 2 4,-inf,-inf,-inf
+5,both,pos,BA,13,3 2 2 2 4,0.0,-inf,-inf
+5,both,both,AB,14,4 2 2 2 4,-inf,-inf,-inf
+5,both,both,BA,14,4 2 2 2 4,-inf,-inf,-inf
+8,none,none,AB,16,2 2 2 2 2 2 2 2,0.0,0.0,0.0
+8,none,none,BA,16,2 2 2 2 2 2 2 2,0.0,0.0,0.0
+8,none,neg,AB,17,3 2 2 2 2 2 2 2,0.0,-inf,-inf
+8,none,neg,BA,17,3 2 2 2 2 2 2 2,-inf,-inf,-inf
+8,none,pos,AB,17,2 2 2 2 2 2 2 3,0.0,0.0,0.0
+8,none,pos,BA,17,2 2 2 2 2 2 2 3,0.0,0.0,0.0
+8,none,both,AB,18,3 2 2 2 2 2 2 3,0.0,-inf,-inf
+8,none,both,BA,18,3 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,neg,none,AB,17,3 2 2 2 2 2 2 2,-inf,-inf,-inf
+8,neg,none,BA,17,3 2 2 2 2 2 2 2,0.0,-inf,-inf
+8,neg,neg,AB,18,4 2 2 2 2 2 2 2,-inf,-inf,-inf
+8,neg,neg,BA,18,4 2 2 2 2 2 2 2,-inf,-inf,-inf
+8,neg,pos,AB,18,3 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,neg,pos,BA,18,3 2 2 2 2 2 2 3,0.0,-inf,-inf
+8,neg,both,AB,19,4 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,neg,both,BA,19,4 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,pos,none,AB,17,2 2 2 2 2 2 2 3,0.0,0.0,0.0
+8,pos,none,BA,17,2 2 2 2 2 2 2 3,0.0,0.0,0.0
+8,pos,neg,AB,18,3 2 2 2 2 2 2 3,0.0,-inf,-inf
+8,pos,neg,BA,18,3 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,pos,pos,AB,18,2 2 2 2 2 2 2 4,0.0,0.0,0.0
+8,pos,pos,BA,18,2 2 2 2 2 2 2 4,0.0,0.0,0.0
+8,pos,both,AB,19,3 2 2 2 2 2 2 4,0.0,-inf,-inf
+8,pos,both,BA,19,3 2 2 2 2 2 2 4,-inf,-inf,-inf
+8,both,none,AB,18,3 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,both,none,BA,18,3 2 2 2 2 2 2 3,0.0,-inf,-inf
+8,both,neg,AB,19,4 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,both,neg,BA,19,4 2 2 2 2 2 2 3,-inf,-inf,-inf
+8,both,pos,AB,19,3 2 2 2 2 2 2 4,-inf,-inf,-inf
+8,both,pos,BA,19,3 2 2 2 2 2 2 4,0.0,-inf,-inf
+8,both,both,AB,20,4 2 2 2 2 2 2 4,-inf,-inf,-inf
+8,both,both,BA,20,4 2 2 2 2 2 2 4,-inf,-inf,-inf
