@@ -48,6 +48,13 @@ def histogram_pair():
         counts[-1] += sum(x in {"pos", "both"} for x in (a, b))
         assert int(r["total"]) == sum(counts)
         assert list(map(int, r["counts"].split())) == counts
+        # A lone infinity splits its outer bin into two keys. The negative
+        # infinity sorts first, while the positive infinity sorts last.
+        left = [2, 1] if counts[0] == 3 else counts[:1]
+        right = [1, 2] if counts[-1] == 3 else counts[-1:]
+        assert list(map(int, r["raw_key_counts"].split())) == left + counts[1:-1] + right
+        assert list(map(int, r["lower_key_counts"].split())) == counts[:-1] + right
+        assert list(map(int, r["grid_key_counts"].split())) == counts
         first = a if order == "AB" else b
         assert r["display_first"] == ("-inf" if first in {"neg", "both"} else "0.0")
         assert r["aggregate_first"] == r["candidate_first"] == ("-inf" if counts[0] > 2 else "0.0")
