@@ -1,0 +1,20 @@
+diff --git a/src/sessionmanagerplugin-main/main.go b/src/sessionmanagerplugin-main/main.go
+index 49a11c08..a7dd31e6 100644
+--- a/src/sessionmanagerplugin-main/main.go
++++ b/src/sessionmanagerplugin-main/main.go
+@@ -13,2 +13,5 @@
+
++// GOPATH builds otherwise use the pre-Go 1.24 key exchange defaults.
++//go:debug tlsmlkem=1
++
+ // Package main represents the entry point to session manager plugin.
+diff --git a/src/ssmcli-main/main.go b/src/ssmcli-main/main.go
+index 9cb9ac21..e8560607 100644
+--- a/src/ssmcli-main/main.go
++++ b/src/ssmcli-main/main.go
+@@ -13,2 +13,5 @@
+
++// GOPATH builds otherwise use the pre-Go 1.24 key exchange defaults.
++//go:debug tlsmlkem=1
++
+ // Package main represents the entry point of the ssm cli.
