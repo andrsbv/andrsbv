@@ -1,0 +1,15 @@
+fixture,input_bytes,expected_spki_bytes,openssl,aws-lc,go
+mldsa65Seed,54,1974,match,match,match
+mldsa65Both,4098,1974,match,match,not tested
+mldsa65Expanded,4060,1974,match,match,not tested
+mldsa65Public,1974,1974,match,match,match
+mldsa87Seed,54,2614,match,match,match
+mldsa87Both,4962,2614,match,match,not tested
+mldsa87Public,2614,2614,match,match,match
+mlkem768Seed,86,1206,match,match,match
+mlkem768Both,2498,1206,match,decode error,not tested
+mlkem768Expanded,2428,1206,match,SPKI export unavailable,not tested
+mlkem768Public,1206,1206,match,match,match
+mlkem1024Seed,86,1590,match,match,match
+mlkem1024Both,3266,1590,match,decode error,not tested
+mlkem1024Public,1590,1590,match,match,match

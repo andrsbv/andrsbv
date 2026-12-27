@@ -12,6 +12,8 @@ I study computer science at **ESPOL**. My security work covers signature verific
 | [Netflix · Zuul](https://github.com/Netflix/zuul/pull/2250) | Count successful TLS handshakes when an optional client certificate is absent. In a local replay, the handler recorded **20/20** successes, up from **15/20**. | [Replay TLS](https://andrsbv.github.io/andrsbv/#tls) · [Java](projects/security-interop#tls-handshake-accounting) |
 | [PQCrypto](https://github.com/backbone-hq/pqcrypto/pull/26) | Test ML-DSA and ML-KEM against OpenSSL in both directions. A separate run checked **1,200 signatures** and **400 shared secrets**. | [Compare sizes](https://andrsbv.github.io/andrsbv/#interop) · [Python](projects/security-interop#post-quantum-interoperability) |
 
+**Post-quantum keys** · I [checked all 14 DER examples](https://github.com/apple/swift-crypto/pull/511#issuecomment-8113631360) in d-date’s Swift Crypto proposal with OpenSSL. AWS-LC 5.15.0 decapsulated **40/40** ML-KEM-768 ciphertexts from Go and OpenSSL with the expanded key, even though it couldn’t export the matching public key. [Reproduce the comparison](projects/pq-key-interop)
+
 **NVIDIA** · I [reproduced a label that changed with site order](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500) and [tested both signs of infinity](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8060180596). The label changed in 32 of 64 comparisons on the base and in zero with [Eruditi’s proposed fix](https://github.com/NVIDIA/NVFlare/pull/6135). [Reproduce the comparison](projects/nvidia-checks#nvflare-pr-6135) · [Replay the site swap](https://andrsbv.github.io/andrsbv/#nvflare) · [TLS parser tests](https://andrsbv.github.io/andrsbv/#nvidia)
 
 ## Selected work
