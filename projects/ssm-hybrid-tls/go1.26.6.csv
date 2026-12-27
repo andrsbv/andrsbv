@@ -1,0 +1,13 @@
+go,binary,build,tlsmlkem,server,offered_hybrid,selected,first_flight_bytes,retry,trials
+go1.26.6,sessionmanagerplugin,base,0,hybrid-capable,false,X25519,273,false,5
+go1.26.6,sessionmanagerplugin,base,0,X25519-only,false,X25519,273,false,5
+go1.26.6,sessionmanagerplugin,base,0,P384-only,false,CurveP384,273,true,5
+go1.26.6,sessionmanagerplugin,patched,1,hybrid-capable,true,X25519MLKEM768,1495,false,5
+go1.26.6,sessionmanagerplugin,patched,1,X25519-only,true,X25519,1495,false,5
+go1.26.6,sessionmanagerplugin,patched,1,P384-only,true,CurveP384,1495,true,5
+go1.26.6,ssmcli,base,0,hybrid-capable,false,X25519,291,false,5
+go1.26.6,ssmcli,base,0,X25519-only,false,X25519,291,false,5
+go1.26.6,ssmcli,base,0,P384-only,false,CurveP384,291,true,5
+go1.26.6,ssmcli,patched,1,hybrid-capable,true,X25519MLKEM768,1513,false,5
+go1.26.6,ssmcli,patched,1,X25519-only,true,X25519,1513,false,5
+go1.26.6,ssmcli,patched,1,P384-only,true,CurveP384,1513,true,5

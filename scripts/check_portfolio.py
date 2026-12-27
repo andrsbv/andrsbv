@@ -35,6 +35,36 @@ def check_pairs():
         assert sum(int(r[key]) for r in pairs) == total, key
 
 
+def check_ssm(page):
+    page.goto(HOME + "#ssm")
+    page.locator("#ssm .primary").click()
+    for version in ("1.26.6", "1.27.5"):
+        path = STUDIES.parent / "ssm-hybrid-tls" / f"go{version}.csv"
+        with path.open(encoding="ascii") as stream:
+            rows = list(csv.DictReader(stream))
+        assert len(rows) == 12 and all(r["go"] == "go" + version and r["trials"] == "5" for r in rows)
+        page.locator(f'input[name=go][value="{version}"]').check()
+        for client, binary in (("plugin", "sessionmanagerplugin"), ("ssmcli", "ssmcli")):
+            page.locator(f'input[name=client][value={client}]').check()
+            for peer, server in (("hybrid", "hybrid-capable"), ("x25519", "X25519-only"), ("p384", "P384-only")):
+                page.locator(f'input[name=peer][value={peer}]').check()
+                pair = [r for r in rows if r["server"] == server and r["binary"] == binary]
+                assert [r["build"] for r in pair] == ["base", "patched"]
+                sizes = [int(r["first_flight_bytes"]) for r in pair]
+                expect(page.locator(".chart b")).to_have_text([f"{n:,} B" for n in sizes])
+                expect(page.locator("#delta")).to_have_text(f"+{sizes[1]-sizes[0]:,} B")
+                lengths = page.locator(".bar i").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
+                assert abs(lengths[0] / lengths[1] - sizes[0] / sizes[1]) < 0.002
+                expected = [r["selected"].replace("CurveP384", "P-384") for r in pair]
+                expected.extend("Yes" if r[k] == "true" else "No" for k in ("offered_hybrid", "retry") for r in pair)
+                expect(page.locator("tbody td")).to_have_text(expected + ["5 / 5", "5 / 5"])
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    page.reload()
+    expect(page.locator('input[name=peer][value=p384]')).to_be_checked()
+    expect(page.locator('input[name=client][value=ssmcli]')).to_be_checked()
+    expect(page.locator("tbody td").first).to_have_text("P-384")
+
+
 def check_security(page):
     expect(page.locator("#poolingExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&code=010000")
@@ -248,6 +278,8 @@ def exercise(browser, width):
         page.locator("#" + name + " .try").click()
         page.wait_for_load_state()
 
+    check_ssm(page)
+    fits()
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()
     expect(page.locator("#compareAB")).to_have_attribute(

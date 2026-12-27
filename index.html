@@ -492,7 +492,7 @@ details .actions{margin-top:10px}
 <main>
   <div class="bio">
     <h1>Andrés <br>Bohórquez</h1>
-    <p>I test how TLS connections are logged and build tools to audit GitHub Actions workflows. At Banco Guayaquil, I analyzed digital fraud and phishing as an operational risk intern.</p>
+    <p>I test post-quantum TLS in open source clients and build tools to audit GitHub Actions workflows. At Banco Guayaquil, I analyzed digital fraud and phishing as an operational risk intern.</p>
     <span class="loc">Guayaquil, Ecuador</span>
     <nav class="index" aria-label="Selected work">
       <a href="#six"><svg viewBox="0 0 38 33" aria-hidden="true"><path d="M3 29 19 3 35 29Z M11 16H27L19 29Z M3 29 23 10 M35 29 15 10"/></svg><span>Six-State<span class="long"> Boundary</span></span></a>
@@ -620,9 +620,14 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
+      <section id="ssm" aria-labelledby="ssmTitle">
+        <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · Which key exchange wins?</h3><span>Local study</span></div>
+        <p>I built the plugin and ssmcli twice with each Go version. With a single directive per binary, the hybrid-capable server selected X25519MLKEM768 in <strong>20 of 20</strong> TLS handshakes, up from zero. The first client flight grew by 1,222 bytes.</p>
+        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=66d46aacb4">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the Go experiment</a><a href="https://github.com/aws/session-manager-plugin/issues/168">AWS issue 168</a></div>
+      </section>
       <section id="jws" aria-labelledby="jwsTitle">
         <div class="statusline"><h3 id="jwsTitle">Apple · What does a passing test verify?</h3><span>PR 229</span></div>
         <p>Both versions of the App Store library’s JWS test suite pass all 14 tests. Seven cases sign a token. Change one input to see which of those tests notice.</p>
