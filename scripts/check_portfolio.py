@@ -69,6 +69,57 @@ def check_ssm(page):
     expect(page.locator("tbody td b").first).to_have_text("X25519")
 
 
+def check_keys(page):
+    """Compare every reader and file in the explorer with the measured rows."""
+    root = STUDIES.parent / "pq-key-interop"
+    with (root / "roundtrips.csv").open(encoding="ascii") as stream:
+        rows = list(csv.DictReader(stream))
+    assert len(rows) == 40
+    with (root / "boringssl.csv").open(encoding="ascii") as stream:
+        checks = list(csv.DictReader(stream))
+    for family in ("mldsa", "mlkem"):
+        assert sum(int(r["passed"]) for r in checks
+                   if r["algorithm"].startswith(family) and r["private_form"] == "Seed") == 240
+    page.goto(HOME + "#keys")
+    expect(page.locator('#ssm a[href$="/pull/173"]')).to_have_count(1)
+    expect(page.locator("#keyLab tbody th")).to_have_text(
+        ["Original file", "OpenSSL CLI", "Node.js", "OpenSSL seed only"])
+    sizes = page.locator("#keyLab .keyFile b")
+    expect(sizes).to_have_text(["86 B", "2,498 B", "86 B", "86 B"])
+    labels = {"Seed": "Seed only", "Both": "Seed + expanded",
+              "Expanded": "Expanded only", "no output": "No output"}
+    states = {"match": "Match", "seed required": "Seed required", "decode error": "Decode error",
+              "SPKI export unavailable": "No SPKI", "": "No file"}
+    buttons = page.locator("#keyLab .studyControls button")
+    expect(buttons).to_have_text(["BoringSSL", "AWS-LC", "OpenSSL"])
+    for algorithm in ("mlkem768", "mlkem1024", "mldsa65", "mldsa87"):
+        page.select_option("#keyAlgorithm", algorithm)
+        data = [r for r in rows if r["algorithm"] == algorithm]
+        forms = list(dict.fromkeys(r["input"] for r in data))
+        expect(page.locator("#keyForm option")).to_have_text([labels[f] for f in forms])
+        if "Expanded" not in forms:
+            expect(page.locator("#keyForm")).to_have_value("Seed")
+        for form in forms:
+            page.select_option("#keyForm", form)
+            case = [r for r in data if r["input"] == form]
+            assert [r["writer"] for r in case] == [
+                "original", "openssl-default", "node-pkcs8", "openssl-seed-only"]
+            values = [int(r["bytes"] or 0) for r in case]
+            expect(sizes).to_have_text([f"{n:,} B" if n else "" for n in values])
+            expect(page.locator("#keyLab .keyFile span")).to_have_text([labels[r["output"]] for r in case])
+            bars = page.locator("#keyLab .keyTrack").evaluate_all(
+                "els => els.map(e => e.hidden ? 0 : e.firstElementChild.offsetWidth / e.offsetWidth)")
+            for fraction, n in zip(bars, values, strict=True):
+                assert abs(fraction - n / max(values)) < .012
+            for i, lib in enumerate(("boringssl", "aws-lc", "openssl")):
+                buttons.nth(i).click()
+                expect(buttons.nth(i)).to_have_attribute("aria-pressed", "true")
+                expect(page.locator("#keyLab tbody td:last-child")).to_have_text([states[r[lib]] for r in case])
+                if case[0][lib] == "SPKI export unavailable":
+                    expect(page.locator("#keyNote")).to_contain_text("AWS-LC imported the expanded key")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def check_security(page):
     expect(page.locator("#poolingExample")).to_have_attribute(
         "href", "https://andrsbv.github.io/six-state-boundary/pooling.html?source=illinois&code=010000")
@@ -283,6 +334,8 @@ def exercise(browser, width):
         page.wait_for_load_state()
 
     check_ssm(page)
+    fits()
+    check_keys(page)
     fits()
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()

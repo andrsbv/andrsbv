@@ -23,6 +23,42 @@ def stamp(match):
     return f'{attribute}="{filename}?v={version}"'
 
 
+def key_cases():
+    """Derive each export comparison from the committed DER measurements."""
+    root = ROOT / "projects/pq-key-interop"
+    with (root / "formats.csv").open(encoding="ascii") as f:
+        sizes = {row["fixture"]: int(row["input_bytes"]) for row in csv.DictReader(f)}
+    with (root / "roundtrips.csv").open(encoding="ascii") as f:
+        rows = list(csv.DictReader(f))
+    paths = {(r["algorithm"], r["input"], r["writer"]): r for r in rows}
+    assert len(rows) == len(paths) == 40
+    cases = {}
+    for algorithm in ("mlkem768", "mlkem1024", "mldsa65", "mldsa87"):
+        forms = {}
+        for form in ("Seed", "Both", "Expanded"):
+            if algorithm + form not in sizes:
+                continue
+            outputs = []
+            for writer in ("original", "openssl-default", "node-pkcs8", "openssl-seed-only"):
+                row = paths[algorithm, form, writer]
+                output = row["output"]
+                size = int(row["bytes"]) if row["bytes"] else None
+                readers = [row[r] for r in ("boringssl", "aws-lc", "openssl")]
+                if form == "Expanded" and writer == "openssl-seed-only":
+                    assert output == "no output" and size is None and readers == [""] * 3
+                else:
+                    assert size == sizes[algorithm + output]
+                    assert output == (form if writer == "original" or form == "Expanded" else
+                                      "Both" if writer == "openssl-default" else "Seed")
+                    assert readers[0] == ("match" if output == "Seed" else "seed required")
+                    assert readers[1] in ("match", "decode error", "SPKI export unavailable")
+                    assert readers[2] == "match"
+                outputs.append([output, size, *readers])
+            forms[form] = outputs
+        cases[algorithm] = forms
+    return cases
+
+
 def security_previews(page):
     """Embed measured counts and sizes in the offline page, in display order."""
     root = ROOT / "projects/security-interop"
@@ -75,7 +111,8 @@ def security_previews(page):
                      if r["tests"] == version and r["case"].startswith(prefix))
                  for prefix in families] for version in versions] for condition in conditions]
     for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results),
-                       ("nvCases", connector_cases()), ("edgePair", histogram_pair())):
+                       ("nvCases", connector_cases()), ("edgePair", histogram_pair()),
+                       ("keyCases", key_cases())):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1
