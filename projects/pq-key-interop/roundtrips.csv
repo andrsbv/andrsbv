@@ -1,0 +1,41 @@
+algorithm,input,writer,output,bytes,openssl,aws-lc,boringssl
+mldsa65,Seed,original,Seed,54,match,match,match
+mldsa65,Seed,openssl-default,Both,4098,match,match,seed required
+mldsa65,Seed,node-pkcs8,Seed,54,match,match,match
+mldsa65,Seed,openssl-seed-only,Seed,54,match,match,match
+mldsa65,Both,original,Both,4098,match,match,seed required
+mldsa65,Both,openssl-default,Both,4098,match,match,seed required
+mldsa65,Both,node-pkcs8,Seed,54,match,match,match
+mldsa65,Both,openssl-seed-only,Seed,54,match,match,match
+mldsa65,Expanded,original,Expanded,4060,match,match,seed required
+mldsa65,Expanded,openssl-default,Expanded,4060,match,match,seed required
+mldsa65,Expanded,node-pkcs8,Expanded,4060,match,match,seed required
+mldsa65,Expanded,openssl-seed-only,no output,,,,
+mldsa87,Seed,original,Seed,54,match,match,match
+mldsa87,Seed,openssl-default,Both,4962,match,match,seed required
+mldsa87,Seed,node-pkcs8,Seed,54,match,match,match
+mldsa87,Seed,openssl-seed-only,Seed,54,match,match,match
+mldsa87,Both,original,Both,4962,match,match,seed required
+mldsa87,Both,openssl-default,Both,4962,match,match,seed required
+mldsa87,Both,node-pkcs8,Seed,54,match,match,match
+mldsa87,Both,openssl-seed-only,Seed,54,match,match,match
+mlkem768,Seed,original,Seed,86,match,match,match
+mlkem768,Seed,openssl-default,Both,2498,match,decode error,seed required
+mlkem768,Seed,node-pkcs8,Seed,86,match,match,match
+mlkem768,Seed,openssl-seed-only,Seed,86,match,match,match
+mlkem768,Both,original,Both,2498,match,decode error,seed required
+mlkem768,Both,openssl-default,Both,2498,match,decode error,seed required
+mlkem768,Both,node-pkcs8,Seed,86,match,match,match
+mlkem768,Both,openssl-seed-only,Seed,86,match,match,match
+mlkem768,Expanded,original,Expanded,2428,match,SPKI export unavailable,seed required
+mlkem768,Expanded,openssl-default,Expanded,2428,match,SPKI export unavailable,seed required
+mlkem768,Expanded,node-pkcs8,Expanded,2428,match,SPKI export unavailable,seed required
+mlkem768,Expanded,openssl-seed-only,no output,,,,
+mlkem1024,Seed,original,Seed,86,match,match,match
+mlkem1024,Seed,openssl-default,Both,3266,match,decode error,seed required
+mlkem1024,Seed,node-pkcs8,Seed,86,match,match,match
+mlkem1024,Seed,openssl-seed-only,Seed,86,match,match,match
+mlkem1024,Both,original,Both,3266,match,decode error,seed required
+mlkem1024,Both,openssl-default,Both,3266,match,decode error,seed required
+mlkem1024,Both,node-pkcs8,Seed,86,match,match,match
+mlkem1024,Both,openssl-seed-only,Seed,86,match,match,match

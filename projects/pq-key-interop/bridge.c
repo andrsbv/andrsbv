@@ -1,4 +1,4 @@
-/* Build twice, linking separately against AWS-LC and OpenSSL. Public fixtures only. */
+/* Link one library per executable. Public fixtures only. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -8,7 +8,8 @@
 #include <openssl/sha.h>
 #include <openssl/x509.h>
 
-#if defined(EXPECT_AWSLC) != defined(OPENSSL_IS_AWSLC)
+#if defined(EXPECT_AWSLC) != defined(OPENSSL_IS_AWSLC) || \
+    defined(EXPECT_BORINGSSL) != defined(OPENSSL_IS_BORINGSSL)
 #error "Check the include path for the selected library"
 #endif
 
@@ -36,6 +37,15 @@ static void emit(const unsigned char *buf, size_t n) { CHECK(fwrite(buf, 1, n, s
 static EVP_PKEY *load_key(const char *path, int is_public) {
     unsigned char der[8192];
     size_t n = read_input(path, der, sizeof(der));
+#ifdef OPENSSL_IS_BORINGSSL
+    /* These algorithms require explicit selection in BoringSSL's DER parser. */
+    const EVP_PKEY_ALG *algs[] = {EVP_pkey_ml_dsa_65(), EVP_pkey_ml_dsa_87(),
+                                  EVP_pkey_ml_kem_768(), EVP_pkey_ml_kem_1024()};
+    const size_t count = sizeof(algs) / sizeof(algs[0]);
+    EVP_PKEY *key = is_public ? EVP_PKEY_from_subject_public_key_info(der, n, algs, count)
+                              : EVP_PKEY_from_private_key_info(der, n, algs, count);
+    CHECK(key != NULL);
+#else
     const unsigned char *p = der;
     EVP_PKEY *key;
     if (is_public) {
@@ -48,6 +58,7 @@ static EVP_PKEY *load_key(const char *path, int is_public) {
         PKCS8_PRIV_KEY_INFO_free(info);
     }
     CHECK(key != NULL && p == der + n);
+#endif
     return key;
 }
 

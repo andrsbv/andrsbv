@@ -1,4 +1,35 @@
-# Post-quantum keys across OpenSSL, AWS-LC and Go
+# Post-quantum keys across BoringSSL, OpenSSL, AWS-LC and Go
+
+## Can the same test key survive a PKCS#8 export?
+
+For ML-KEM-768, the original seed-only file is **86 bytes**. OpenSSL 3.5.10 wrote **2,498 bytes** by default. Node.js 24.24.0, also reporting OpenSSL 3.5.10, wrote **86 bytes**. Both outputs yielded exactly the expected public key in OpenSSL. Only the shorter file imported in this build of Google BoringSSL.
+
+I tested four key pairs from the [examples in Swift Crypto PR 511](https://github.com/apple/swift-crypto/pull/511) on Linux. This is an independent check of published fixtures. The experiment does not run Swift or test an Apple service.
+
+| Starting with four seed-only inputs | Output matched | BoringSSL | AWS-LC | OpenSSL |
+| --- | --- | ---: | ---: | ---: |
+| Original input | Seed only | 4/4 | 4/4 | 4/4 |
+| OpenSSL pkey, default provider | Seed and expanded key | 0/4 | 2/4 | 4/4 |
+| Node.js KeyObject.export | Seed only | 4/4 | 4/4 | 4/4 |
+| OpenSSL pkey, explicit seed-only output | Seed only | 4/4 | 4/4 | 4/4 |
+
+Each fraction counts byte-for-byte public SPKI matches after importing a private file. I classified the private output by comparing the complete DER with the original fixtures. File length alone would be insufficient. The two OpenSSL builds share a version number. Their build configuration and callers may differ.
+
+The [40 recorded paths](roundtrips.csv) also cover the four combined and two expanded-only inputs. Both Node.js and explicit seed-only OpenSSL output preserved the seed from all four combined files. Neither expanded-only input contains a seed. With seed-only output requested, OpenSSL produced no file in either case. The corresponding CSV rows have empty reader results.
+
+[BoringSSL documents seed-only private encodings](https://github.com/google/boringssl/blob/f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3/include/openssl/evp.h#L189-L227). The parser returned `PRIVATE_KEY_WAS_NOT_SEED` for all 18 non-seed outputs in the table, counting the original controls. OpenSSL documents the output formats for [ML-DSA](https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-DSA/) and [ML-KEM](https://docs.openssl.org/3.5/man7/EVP_PKEY-ML-KEM/). Node.js here is a separate export path using OpenSSL. These observations apply only to these versions, fixtures and options.
+
+### Do the re-exported keys work?
+
+The 16 successful re-exports shared by all three readers reduce to four distinct private DER files. Each is identical to one original seed fixture. I used one copy per key in [operations between BoringSSL and three peers](boringssl.csv). The peers were OpenSSL, AWS-LC and Go. Every pair ran in both directions.
+
+- **240/240 signature checks** across ML-DSA-65 and ML-DSA-87, four message lengths and five trials.
+- **240/240 shared-secret comparisons** across ML-KEM-768 and ML-KEM-1024, with 20 fresh encapsulations per direction and algorithm.
+- AWS-LC also decapsulated the same 20 ML-KEM-768 ciphertexts from BoringSSL using the expanded key. This repeats the operation on existing ciphertexts.
+
+These counts are separate from the earlier three-library run below. All inputs are public examples. The CSVs contain no private material or shared secrets. Never deploy the example keys.
+
+## Earlier three-library comparison
 
 Can a library use a private key even when it cannot export the matching public key? In AWS-LC 5.15.0, the expanded ML-KEM-768 example worked for **40 of 40 decapsulations**. Calling `i2d_PUBKEY` on the imported key returned `OPERATION_NOT_SUPPORTED_FOR_THIS_KEYTYPE`. With the seed for the same key, both operations worked.
 
@@ -70,3 +101,22 @@ python3 replay.py PostQuantumDERVectors.swift --check
 ```
 
 The program prints all three versions and writes new CSVs under `build/`. The `--check` flag compares them byte for byte with the recorded files. Omit it to collect results for a different version. The driver stops on unexpected process errors, mismatched public keys, failed verifications or unequal shared-secret digests.
+
+## Reproduce the BoringSSL and Node.js comparison
+
+Start with the preceding build and the pinned fixture. Keep `AWSLC_SRC`, `AWSLC_BUILD` and `work` set in the same shell. The additional requirements are Node.js 24.24.0, Git and a C++ toolchain for BoringSSL. Run on Linux from this directory.
+
+```sh
+export BSSL_SRC="$work/boringssl"
+export BSSL_BUILD="$work/boringssl-build"
+git clone https://github.com/google/boringssl.git "$BSSL_SRC"
+git -C "$BSSL_SRC" checkout --detach f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+cmake -S "$BSSL_SRC" -B "$BSSL_BUILD" -GNinja \
+  -DBUILD_TESTING=OFF -DCMAKE_BUILD_TYPE=Release
+cmake --build "$BSSL_BUILD" --target crypto --parallel 4
+make -j3 roundtrip
+python3 -m unittest test_roundtrip -v
+python3 roundtrip.py PostQuantumDERVectors.swift --check
+```
+
+[roundtrip.py](roundtrip.py) runs the OpenSSL CLI and [Node.js exporter](reencode.cjs) on the same byte strings, then sends each resulting file to the three C readers. The explicit OpenSSL control sets `-provider default -provparam ml-kem.output_formats=seed-only` or the ML-DSA equivalent. The driver recognizes specific diagnostics from these builds and rejects unexpected errors, timeouts, partial exports and unrecognized encodings. A clean rebuild matched all four result CSVs byte for byte.
