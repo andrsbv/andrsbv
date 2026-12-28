@@ -624,9 +624,9 @@ details .actions{margin-top:10px}
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
-        <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · Which key exchange wins?</h3><span>Local study</span></div>
-        <p>I built the plugin and ssmcli twice with each Go version. With a single directive per binary, the hybrid-capable server selected X25519MLKEM768 in <strong>20 of 20</strong> TLS handshakes, up from zero. The first client flight grew by 1,222 bytes.</p>
-        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=66d46aacb4">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the Go experiment</a><a href="https://github.com/aws/session-manager-plugin/issues/168">AWS issue 168</a></div>
+        <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>Local study</span></div>
+        <p>I ran <strong>600 local TLS handshakes</strong> with the plugin and ssmcli. Swapping X25519 and P-384 changed how Google BoringSSL responded to the original clients. OpenSSL and Go kept their selections. With the patch, all three chose hybrid key exchange whenever available, without a retry.</p>
+        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/issues/168">AWS issue 168</a></div>
       </section>
       <section id="jws" aria-labelledby="jwsTitle">
         <div class="statusline"><h3 id="jwsTitle">Apple · What does a passing test verify?</h3><span>PR 229</span></div>

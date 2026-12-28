@@ -1,6 +1,6 @@
 # Does the Session Manager plugin negotiate hybrid TLS?
 
-[Compare the handshakes](https://andrsbv.github.io/andrsbv/demos/ssm-tls.html?v=66d46aacb4) · [Go harness](probe.go) · [OpenSSL and BoringSSL servers](native/peer.cc) · [Build change](hybrid.patch)
+[Compare the handshakes](https://andrsbv.github.io/andrsbv/demos/ssm-tls.html?v=2af32f5ebc) · [Go harness](probe.go) · [OpenSSL and BoringSSL servers](native/peer.cc) · [Build change](hybrid.patch)
 
 In [AWS Session Manager #168](https://github.com/aws/session-manager-plugin/issues/168), ataraxia937 traced the plugin's TLS defaults to its GOPATH build and suggested a directive in each main package. I built both AWS clients and ran them against three local TLS 1.3 servers to check which group each server selected.
 
