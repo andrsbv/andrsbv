@@ -9,6 +9,7 @@ import shutil
 from playwright.sync_api import sync_playwright, expect
 
 from nvidia_previews import connector_cases, histogram_pair
+from ssm_preview import cases as ssm_cases, sync as sync_ssm
 
 HOME = (Path(__file__).resolve().parents[1] / "index.html").as_uri()
 STUDIES = Path(__file__).resolve().parents[1] / "projects/numerical-checks"
@@ -38,31 +39,34 @@ def check_pairs():
 def check_ssm(page):
     page.goto(HOME + "#ssm")
     page.locator("#ssm .primary").click()
-    for version in ("1.26.6", "1.27.5"):
-        path = STUDIES.parent / "ssm-hybrid-tls" / f"go{version}.csv"
-        with path.open(encoding="ascii") as stream:
-            rows = list(csv.DictReader(stream))
-        assert len(rows) == 12 and all(r["go"] == "go" + version and r["trials"] == "5" for r in rows)
-        page.locator(f'input[name=go][value="{version}"]').check()
-        for client, binary in (("plugin", "sessionmanagerplugin"), ("ssmcli", "ssmcli")):
-            page.locator(f'input[name=client][value={client}]').check()
-            for peer, server in (("hybrid", "hybrid-capable"), ("x25519", "X25519-only"), ("p384", "P384-only")):
-                page.locator(f'input[name=peer][value={peer}]').check()
-                pair = [r for r in rows if r["server"] == server and r["binary"] == binary]
-                assert [r["build"] for r in pair] == ["base", "patched"]
-                sizes = [int(r["first_flight_bytes"]) for r in pair]
-                expect(page.locator(".chart b")).to_have_text([f"{n:,} B" for n in sizes])
-                expect(page.locator("#delta")).to_have_text(f"+{sizes[1]-sizes[0]:,} B")
-                lengths = page.locator(".bar i").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
-                assert abs(lengths[0] / lengths[1] - sizes[0] / sizes[1]) < 0.002
-                expected = [r["selected"].replace("CurveP384", "P-384") for r in pair]
-                expected.extend("Yes" if r[k] == "true" else "No" for k in ("offered_hybrid", "retry") for r in pair)
-                expect(page.locator("tbody td")).to_have_text(expected + ["5 / 5", "5 / 5"])
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    expect(page.locator("#note")).to_contain_text("Only BoringSSL")
+    expect(page.locator("tbody th")).to_have_text(["BoringSSL", "OpenSSL", "Go"])
+    cases = ssm_cases()
+    assert len(cases) == 20
+    for key, data in cases.items():
+        for name, value in zip(("go", "client", "peer"), key.split("/"), strict=True):
+            page.locator(f'input[name="{name}"][value="{value}"]').check()
+        sizes = data["sizes"]
+        expect(page.locator(".chart b")).to_have_text([f"{n:,} B" for n in sizes])
+        expect(page.locator("#delta")).to_have_text(f"+{sizes[1]-sizes[0]:,} B")
+        lengths = page.locator(".bar i").evaluate_all("els => els.map(e => e.getBoundingClientRect().width)")
+        assert abs(lengths[0] / lengths[1] - sizes[0] / sizes[1]) < 0.002
+        cells = [cell for lib in ("boringssl", "openssl", "go") for cell in data[lib]]
+        expect(page.locator("tbody td b")).to_have_text([group for group, _ in cells])
+        expect(page.locator("tbody td small")).to_have_text(
+            ["1 ClientHello" if n == 1 else "2 ClientHellos" for _, n in cells])
+        expect(page.locator('td[data-retry="true"]')).to_have_count(sum(n == 2 for _, n in cells))
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     page.reload()
     expect(page.locator('input[name=peer][value=p384]')).to_be_checked()
     expect(page.locator('input[name=client][value=ssmcli]')).to_be_checked()
-    expect(page.locator("tbody td").first).to_have_text("P-384")
+    expect(page.locator("tbody td b").first).to_have_text("P-384")
+    page.evaluate('location.hash = "go=1.26.6&client=plugin&peer=p-first"')
+    expect(page.locator("#note")).to_contain_text("Only BoringSSL")
+    expect(page.locator("tbody td small")).to_have_text(["2 ClientHellos"] + ["1 ClientHello"] * 5)
+    page.evaluate('location.hash = "go=unknown&client=unknown&peer=unknown"')
+    expect(page.locator('input[name=peer][value=x-first]')).to_be_checked()
+    expect(page.locator("tbody td b").first).to_have_text("X25519")
 
 
 def check_security(page):
@@ -567,6 +571,7 @@ def exercise(browser, width):
 
 if __name__ == "__main__":
     check_pairs()
+    sync_ssm(check=True)
     connector_cases()
     histogram_pair()
     with sync_playwright() as p:

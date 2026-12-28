@@ -7,6 +7,8 @@ package main
 
 import (
 	"bufio"
+	"bytes"
+	"context"
 	"crypto/ed25519"
 	"crypto/rand"
 	"crypto/tls"
@@ -14,7 +16,9 @@ import (
 	"debug/buildinfo"
 	"encoding/csv"
 	"encoding/pem"
+	"flag"
 	"fmt"
+	"io"
 	"math/big"
 	"net"
 	"net/http"
@@ -28,6 +32,19 @@ import (
 )
 
 const trials = 5
+
+var servers = []struct {
+	name   string
+	groups []tls.CurveID
+}{
+	{"hybrid-capable", []tls.CurveID{tls.X25519MLKEM768, tls.X25519}},
+	{"hybrid+P384", []tls.CurveID{tls.X25519MLKEM768, tls.X25519, tls.CurveP384}},
+	{"hybrid+P384-first", []tls.CurveID{tls.X25519MLKEM768, tls.CurveP384, tls.X25519}},
+	{"X25519-only", []tls.CurveID{tls.X25519}},
+	{"P384-only", []tls.CurveID{tls.CurveP384}},
+}
+
+var native = flag.String("native", "", "path to the local OpenSSL or BoringSSL test peer")
 
 func must[T any](v T, err error) T {
 	check(err)
@@ -45,10 +62,12 @@ func localCert(dir string) tls.Certificate {
 	public, private, err := ed25519.GenerateKey(rand.Reader)
 	check(err)
 	cert := &x509.Certificate{
-		SerialNumber: big.NewInt(1), NotBefore: time.Now().Add(-time.Minute), NotAfter: time.Now().Add(time.Hour),
-		IPAddresses: []net.IP{net.IPv4(127, 0, 0, 1)},
-		KeyUsage:    x509.KeyUsageDigitalSignature,
-		ExtKeyUsage: []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
+		SerialNumber: big.NewInt(1),
+		NotBefore:    time.Now().Add(-time.Minute),
+		NotAfter:     time.Now().Add(time.Hour),
+		IPAddresses:  []net.IP{net.IPv4(127, 0, 0, 1)},
+		KeyUsage:     x509.KeyUsageDigitalSignature,
+		ExtKeyUsage:  []x509.ExtKeyUsage{x509.ExtKeyUsageServerAuth},
 	}
 	der := must(x509.CreateCertificate(rand.Reader, cert, cert, public, private))
 	block := pem.EncodeToMemory(&pem.Block{Type: "CERTIFICATE", Bytes: der})
@@ -94,6 +113,46 @@ type measurement struct {
 	retry    bool
 }
 
+// Pass the connected loopback socket as fd 3 and the run's ephemeral key
+// through stdin. Neither the test key nor the HTTP request is logged.
+func nativeServer(conn *net.TCPConn, dir string, cert tls.Certificate, groups []tls.CurveID, deadline time.Time) (measurement, io.Reader) {
+	socket := must(conn.File())
+	defer socket.Close()
+	ctx, cancel := context.WithDeadline(context.Background(), deadline)
+	defer cancel()
+	var names []string
+	for _, group := range groups {
+		name := group.String()
+		if group == tls.CurveP384 {
+			name = "P-384"
+		}
+		names = append(names, name)
+	}
+	proc := exec.CommandContext(ctx, *native, filepath.Join(dir, "loopback.pem"), strings.Join(names, ":"))
+	proc.ExtraFiles = []*os.File{socket}
+	key := must(x509.MarshalPKCS8PrivateKey(cert.PrivateKey))
+	proc.Stdin = bytes.NewReader(pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: key}))
+	proc.Stderr = os.Stderr
+	response := bufio.NewReader(bytes.NewReader(must(proc.Output())))
+	var result measurement
+	var group string
+	var hellos int
+	_, err := fmt.Fscanln(response, &group, &result.bytes, &hellos)
+	check(err)
+	switch group {
+	case "X25519", "x25519":
+		result.selected = tls.X25519
+	case "X25519MLKEM768":
+		result.selected = tls.X25519MLKEM768
+	case "P-384", "secp384r1":
+		result.selected = tls.CurveP384
+	default:
+		panic("unexpected TLS group " + group)
+	}
+	result.retry = hellos == 2
+	return result, response
+}
+
 func measure(path, dir string, cert tls.Certificate, groups []tls.CurveID) measurement {
 	listener := must(net.ListenTCP("tcp4", &net.TCPAddr{IP: net.IPv4(127, 0, 0, 1)}))
 	defer listener.Close()
@@ -103,9 +162,29 @@ func measure(path, dir string, cert tls.Certificate, groups []tls.CurveID) measu
 	check(cmd.Start())
 	// Stop our child after the request, before a session or a retry can begin.
 	defer func() { _ = cmd.Process.Kill(); _ = cmd.Wait() }()
-	wire := &counter{Conn: must(listener.Accept())}
-	defer wire.Close()
-	check(wire.SetDeadline(deadline))
+	conn := must(listener.AcceptTCP())
+	defer conn.Close()
+	check(conn.SetDeadline(deadline))
+	var reader io.Reader
+	var result measurement
+	if *native == "" {
+		result, reader = goServer(conn, cert, groups)
+	} else {
+		result, reader = nativeServer(conn, dir, cert, groups, deadline)
+	}
+	req := must(http.ReadRequest(bufio.NewReader(reader)))
+	if filepath.Base(path) == "ssmcli" {
+		if req.Method != "POST" || req.Header.Get("X-Amz-Target") != "AmazonSSM.StartSession" {
+			panic("expected SDK StartSession")
+		}
+	} else if req.Method != "GET" || !strings.EqualFold(req.Header.Get("Upgrade"), "websocket") {
+		panic("expected WebSocket upgrade")
+	}
+	return result
+}
+
+func goServer(conn *net.TCPConn, cert tls.Certificate, groups []tls.CurveID) (measurement, io.Reader) {
+	wire := &counter{Conn: conn}
 	var m measurement
 	server := tls.Server(wire, &tls.Config{
 		Certificates: []tls.Certificate{cert}, MinVersion: tls.VersionTLS13, MaxVersion: tls.VersionTLS13,
@@ -122,15 +201,7 @@ func measure(path, dir string, cert tls.Certificate, groups []tls.CurveID) measu
 	check(server.Handshake())
 	state := server.ConnectionState()
 	m.selected, m.retry = state.CurveID, state.HelloRetryRequest
-	req := must(http.ReadRequest(bufio.NewReader(server)))
-	if filepath.Base(path) == "ssmcli" {
-		if req.Method != "POST" || req.Header.Get("X-Amz-Target") != "AmazonSSM.StartSession" {
-			panic("expected SDK StartSession")
-		}
-	} else if req.Method != "GET" || !strings.EqualFold(req.Header.Get("Upgrade"), "websocket") {
-		panic("expected WebSocket upgrade")
-	}
-	return m
+	return m, server
 }
 
 func setting(path string) (string, string) {
@@ -149,8 +220,9 @@ func setting(path string) (string, string) {
 }
 
 func main() {
-	if len(os.Args) != 3 {
-		panic("usage: go run probe.go BASE_DIR PATCHED_DIR")
+	flag.Parse()
+	if flag.NArg() != 2 {
+		panic("usage: go run probe.go [-native PEER] BASE_DIR PATCHED_DIR")
 	}
 	dir := must(os.MkdirTemp("", "ssm-loopback-"))
 	defer os.RemoveAll(dir)
@@ -159,37 +231,36 @@ func main() {
 	check(output.Write([]string{"go", "binary", "build", "tlsmlkem", "server", "offered_hybrid", "selected", "first_flight_bytes", "retry", "trials"}))
 	for _, binary := range []string{"sessionmanagerplugin", "ssmcli"} {
 		for i, variant := range []string{"base", "patched"} {
-			path := must(filepath.Abs(filepath.Join(os.Args[i+1], binary)))
+			path := must(filepath.Abs(filepath.Join(flag.Arg(i), binary)))
 			version, value := setting(path)
 			if value != strconv.Itoa(i) {
 				panic("unexpected tlsmlkem setting in " + path)
 			}
-			for _, peer := range []string{"hybrid-capable", "X25519-only", "P384-only"} {
-				groups := []tls.CurveID{tls.X25519}
-				want := tls.X25519
-				switch peer {
-				case "hybrid-capable":
-					groups = append(groups, tls.X25519MLKEM768)
-					if variant == "patched" {
-						want = tls.X25519MLKEM768
-					}
-				case "P384-only":
-					groups = []tls.CurveID{tls.CurveP384}
-					want = tls.CurveP384
-				}
+			for _, peer := range servers {
+				patched := variant == "patched"
+				wantHybrid := patched && slices.Contains(peer.groups, tls.X25519MLKEM768)
 				var first measurement
 				for sample := 0; sample < trials; sample++ {
-					got := measure(path, dir, cert, groups)
-					// A classical group can require a retry if its share wasn't sent up front.
-					if got.offered != (variant == "patched") || got.selected != want || (want == tls.X25519MLKEM768 && got.retry) || got.bytes == 0 {
-						panic(fmt.Sprintf("%s %s %s: unexpected result %+v", version, path, peer, got))
+					got := measure(path, dir, cert, peer.groups)
+					// When both classical groups are available, record the server's choice.
+					hybrid := got.selected == tls.X25519MLKEM768
+					if (*native == "" && got.offered != patched) || !slices.Contains(peer.groups, got.selected) ||
+						hybrid != wantHybrid || (hybrid && got.retry) || got.bytes == 0 {
+						panic(fmt.Sprintf("%s %s %s: unexpected result %+v", version, path, peer.name, got))
 					}
 					if sample > 0 && got != first {
 						panic("inconsistent repeated measurements")
 					}
 					first = got
 				}
-				check(output.Write([]string{version, binary, variant, value, peer, strconv.FormatBool(first.offered), first.selected.String(), strconv.Itoa(first.bytes), strconv.FormatBool(first.retry), strconv.Itoa(trials)}))
+				offered := ""
+				if *native == "" {
+					offered = strconv.FormatBool(first.offered)
+				}
+				check(output.Write([]string{
+					version, binary, variant, value, peer.name, offered, first.selected.String(),
+					strconv.Itoa(first.bytes), strconv.FormatBool(first.retry), strconv.Itoa(trials),
+				}))
 			}
 		}
 	}

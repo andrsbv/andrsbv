@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Compare 120 local TLS 1.3 handshakes from the AWS Session Manager plugin and ssmcli. Change the Go version, client and server to see the measured effect of a build directive.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-3Y6LnFE4MhJl4fRyXa9rWv0akQJl2mbzdn5wAFTv7D4='; form-action 'none'; base-uri 'none'">
+<meta name="description" content="Explore 600 local TLS 1.3 handshakes from two AWS Session Manager clients. Compare which group BoringSSL, OpenSSL and Go select and when they request a second ClientHello.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'sha256-fNMoKDU2clo7uiHwcCIiAFEdIu0qk+3TVZ5J7VeHPdk='; form-action 'none'; base-uri 'none'">
 <title>Hybrid TLS in AWS Session Manager · Andrés Bohórquez</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -140,8 +140,8 @@ label:hover span{background:#e0ebf0}
 input:checked+span{color:#fff;background:var(--ink)}
 .peers{grid-template-columns:1fr}
 .peers label+label{border-left:0;border-top:1px solid var(--rule)}
-.peers span{justify-content:flex-start;padding-left:14px}
-.peers span::before{content:"";width:10px;height:10px;border:1px solid currentColor;border-radius:50%;margin-right:10px}
+.peers span{justify-content:flex-start;padding-left:11px;font-size:14px}
+.peers span::before{content:"";width:10px;height:10px;border:1px solid currentColor;border-radius:50%;margin-right:8px;flex:none}
 .peers input:checked+span::before{background:currentColor;box-shadow:inset 0 0 0 2px var(--ink)}
 #route{font-size:14px;color:var(--muted);line-height:1.4;margin-top:9px}
 .reading{padding:24px clamp(20px,3.1vw,46px) 25px;min-width:0}
@@ -160,7 +160,9 @@ th,td{text-align:left;border-top:1px solid #c5d5dd;padding:8px 0}
 thead th{color:var(--muted);font-size:14px;border-top:1.5px solid var(--ink)}
 td,th:not(:first-child){text-align:right}
 td{font-family:var(--mono);font-size:14px}
-tbody tr:first-child td{font-weight:700}
+td small{display:block;font:14px/1.4 "DM Sans",sans-serif;color:var(--muted)}
+td[data-retry=true] small{color:#93450c;font-weight:700}
+td[data-hybrid=true] b{letter-spacing:-.015em}
 td[data-hybrid=true]{color:var(--red)}
 #note{margin-top:13px;line-height:1.43;font-size:16px;min-height:2.86em;color:var(--muted)}
 .details{margin:23px 0}
@@ -173,7 +175,9 @@ footer nav{font-size:14px;flex-wrap:wrap;gap:14px}
 @media(max-width:740px){
   header{padding:18px 0}nav{gap:15px;font-size:14px}.brand{font-size:19px}.intro{padding-bottom:20px}
   .lab{display:block}.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px;padding:17px 0;border:0}
-  fieldset+fieldset{margin:0}fieldset:last-child{grid-column:1/-1}.peers{grid-template-columns:1.4fr 1fr 1fr}
+  fieldset+fieldset{margin:0}fieldset:last-child{grid-column:1/-1}.peers{grid-template-columns:repeat(6,1fr)}
+  .peers label{grid-column:span 3}.peers label:nth-child(n+3){grid-column:span 2;border-top:1px solid var(--rule)}
+  .peers label:nth-child(3){border-left:0}
   .peers label+label{border:0;border-left:1px solid var(--rule)}.peers span{justify-content:center;padding:6px 4px}
   legend{margin-bottom:5px}#route{display:none}.reading{padding:18px 15px}.chart{grid-template-columns:63px 1fr 70px;gap:9px 7px}
   #note{min-height:0}.details{margin:17px 0}.chart b{font-size:13px}
@@ -184,13 +188,13 @@ footer nav{font-size:14px;flex-wrap:wrap;gap:14px}
   h1{font-size:35px}.tag,legend{font-size:11px}.brand svg{width:24px}.intro p{font-size:15px}
   .controls{gap:10px}.choices span{font-size:14px;min-height:44px}.peers span{font-size:13px}
   .reading{padding:17px 11px}td{font-size:12px;overflow-wrap:anywhere}th,thead th{font-size:13px}
-  th:first-child{width:32%;text-align:left}.chart,.chart b,figcaption{font-size:12px}
+  th:first-child{width:26%;text-align:left}td small{font-size:12px}.chart,.chart b,figcaption{font-size:12px}
   .chart{grid-template-columns:55px minmax(0,1fr) 60px;gap:8px 6px}
   .ruler{font-size:10px}.ruler span:nth-child(even){display:none}
   #note,summary,details p{font-size:15px}
 }
 @media(max-width:380px){.controls{column-gap:6px}label span{padding:3px}.choices span,.peers span{font-size:12px}
-h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td{font-size:11px}th,thead th{font-size:12px}.brand{font-size:17px}}
+h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td,td small{font-size:11px}th,thead th{font-size:12px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
@@ -202,7 +206,7 @@ h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td{font-size:1
 <div class="intro">
 <div class="tag">AWS Session Manager &nbsp;/&nbsp; TLS 1.3</div>
 <h1>How a Go build changes a handshake</h1>
-<p>One directive lets the client offer hybrid key exchange. Compare the bytes it sends and the group the server selects across 120 local handshakes.</p>
+<p>Compare 600 local TLS connections from two AWS clients. Swap X25519 and P-384 in the server list to see which library asks for a second ClientHello.</p>
 </div>
 <div class="lab">
 <div class="controls">
@@ -214,8 +218,10 @@ h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td{font-size:1
 <label><input type="radio" name="client" value="plugin" checked><span>Plugin</span></label>
 <label><input type="radio" name="client" value="ssmcli"><span>ssmcli</span></label>
 </div><p id="route">WebSocket upgrade request</p></fieldset>
-<fieldset><legend>Server accepts</legend><div class="choices peers">
-<label><input type="radio" name="peer" value="hybrid" checked><span>Hybrid + X25519</span></label>
+<fieldset><legend>Server group order</legend><div class="choices peers">
+<label><input type="radio" name="peer" value="x-first" checked><span>Hybrid, X25519, P-384</span></label>
+<label><input type="radio" name="peer" value="p-first"><span>Hybrid, P-384, X25519</span></label>
+<label><input type="radio" name="peer" value="hybrid"><span>Hybrid, X25519</span></label>
 <label><input type="radio" name="peer" value="x25519"><span>X25519 only</span></label>
 <label><input type="radio" name="peer" value="p384"><span>P-384 only</span></label>
 </div></fieldset>
@@ -230,13 +236,12 @@ h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td{font-size:1
 </div>
 <figcaption>Bytes read before the server responds, including TLS record headers.</figcaption>
 </figure>
-<table aria-label="Original and patched client outcomes">
-<thead><tr><th scope="col">Negotiation</th><th scope="col">Original</th><th scope="col">Patched</th></tr></thead>
+<table aria-label="Selected group and number of ClientHello messages per handshake">
+<thead><tr><th scope="col">Server</th><th scope="col">Original</th><th scope="col">Patched</th></tr></thead>
 <tbody>
-<tr><th scope="row">Group selected</th><td></td><td></td></tr>
-<tr><th scope="row">Hybrid offered</th><td></td><td></td></tr>
-<tr><th scope="row">Extra round trip</th><td></td><td></td></tr>
-<tr><th scope="row">Completed TLS</th><td></td><td></td></tr>
+<tr data-stack="boringssl"><th scope="row">BoringSSL</th><td><b></b><small></small></td><td><b></b><small></small></td></tr>
+<tr data-stack="openssl"><th scope="row">OpenSSL</th><td><b></b><small></small></td><td><b></b><small></small></td></tr>
+<tr data-stack="go"><th scope="row">Go</th><td><b></b><small></small></td><td><b></b><small></small></td></tr>
 </tbody>
 </table>
 <p id="note"></p>
@@ -245,79 +250,59 @@ h2{font-size:20px}#delta{font-size:17px}.reading{padding:14px 7px}td{font-size:1
 <noscript>Turn on JavaScript to compare the measurements, or <a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">read the tables on GitHub</a>.</noscript>
 <div class="details">
 <details><summary>How the measurements work</summary>
-<p>The builds use the same AWS source and Go toolchain. The patch adds <code>//go:debug tlsmlkem=1</code> to each main package. The hybrid group X25519MLKEM768 combines X25519 and ML-KEM-768. The server must also support that group to select it.</p>
-<p>Each row summarizes five separate connections to a local TLS server. The extra round trip indicates a HelloRetryRequest, where the server requests another key share. It counts protocol messages, independent of network speed.</p>
+<p>Each pair uses the same AWS source and Go toolchain. The patch adds <code>//go:debug tlsmlkem=1</code> to each main package. Hybrid means X25519MLKEM768, which combines X25519 and ML-KEM-768.</p>
+<p>Each cell shows the outcome of five separate local connections. A second ClientHello means the server sent a HelloRetryRequest for another key share. The chart measures bytes before the first response, excluding the retry.</p>
+<p>The server list gives the configured order. Each library decides how to select a group. The local servers use Google BoringSSL at f24cd3c, OpenSSL 3.5.10 and the selected Go version.</p>
 <p>The test checks the plugin’s WebSocket upgrade or the CLI’s StartSession request and stops before a session starts. This page reads the recorded results offline. No AWS infrastructure was contacted.</p>
 </details>
 </div>
 </main>
 <footer><span>Andrés Bohórquez · Linux x86-64</span><nav aria-label="Reproduce">
-<a href="https://github.com/andrsbv/andrsbv/blob/main/projects/ssm-hybrid-tls/probe.go">Go experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/ssm-hybrid-tls/go1.26.6.csv">1.26.6 CSV</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/ssm-hybrid-tls/go1.27.5.csv">1.27.5 CSV</a></nav></footer>
+<a href="https://github.com/andrsbv/andrsbv/blob/main/projects/ssm-hybrid-tls/probe.go">Go harness</a>
+<a href="https://github.com/andrsbv/andrsbv/blob/main/projects/ssm-hybrid-tls/native/peer.cc">C++ servers</a>
+<a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls#recorded-results">Six CSV files</a></nav></footer>
 <script>
 "use strict";
-const sample = `go1.26.6,sessionmanagerplugin,base,0,hybrid-capable,false,X25519,273,false,5
-go1.26.6,sessionmanagerplugin,base,0,X25519-only,false,X25519,273,false,5
-go1.26.6,sessionmanagerplugin,base,0,P384-only,false,CurveP384,273,true,5
-go1.26.6,sessionmanagerplugin,patched,1,hybrid-capable,true,X25519MLKEM768,1495,false,5
-go1.26.6,sessionmanagerplugin,patched,1,X25519-only,true,X25519,1495,false,5
-go1.26.6,sessionmanagerplugin,patched,1,P384-only,true,CurveP384,1495,true,5
-go1.26.6,ssmcli,base,0,hybrid-capable,false,X25519,291,false,5
-go1.26.6,ssmcli,base,0,X25519-only,false,X25519,291,false,5
-go1.26.6,ssmcli,base,0,P384-only,false,CurveP384,291,true,5
-go1.26.6,ssmcli,patched,1,hybrid-capable,true,X25519MLKEM768,1513,false,5
-go1.26.6,ssmcli,patched,1,X25519-only,true,X25519,1513,false,5
-go1.26.6,ssmcli,patched,1,P384-only,true,CurveP384,1513,true,5
-go1.27.5,sessionmanagerplugin,base,0,hybrid-capable,false,X25519,332,true,5
-go1.27.5,sessionmanagerplugin,base,0,X25519-only,false,X25519,332,true,5
-go1.27.5,sessionmanagerplugin,base,0,P384-only,false,CurveP384,332,false,5
-go1.27.5,sessionmanagerplugin,patched,1,hybrid-capable,true,X25519MLKEM768,1554,false,5
-go1.27.5,sessionmanagerplugin,patched,1,X25519-only,true,X25519,1554,true,5
-go1.27.5,sessionmanagerplugin,patched,1,P384-only,true,CurveP384,1554,false,5
-go1.27.5,ssmcli,base,0,hybrid-capable,false,X25519,350,true,5
-go1.27.5,ssmcli,base,0,X25519-only,false,X25519,350,true,5
-go1.27.5,ssmcli,base,0,P384-only,false,CurveP384,350,false,5
-go1.27.5,ssmcli,patched,1,hybrid-capable,true,X25519MLKEM768,1572,false,5
-go1.27.5,ssmcli,patched,1,X25519-only,true,X25519,1572,true,5
-go1.27.5,ssmcli,patched,1,P384-only,true,CurveP384,1572,false,5`;
-const rows = sample.split("\n").map(line => {
-  const [version, binary, build, flag, server, hybrid, selected, bytes, retry, trials] = line.split(",");
-  return {version, binary, build, server, hybrid, selected, bytes:Number(bytes), retry, trials};
-});
+// Regenerate from the recorded CSV files with python scripts/update_links.py.
+const cases = {"1.26.6/plugin/x-first":{"sizes":[273,1495],"boringssl":[["X25519",1],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/plugin/p-first":{"sizes":[273,1495],"boringssl":[["P-384",2],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/plugin/hybrid":{"sizes":[273,1495],"boringssl":[["X25519",1],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/plugin/x25519":{"sizes":[273,1495],"boringssl":[["X25519",1],["X25519",1]],"openssl":[["X25519",1],["X25519",1]],"go":[["X25519",1],["X25519",1]]},"1.26.6/plugin/p384":{"sizes":[273,1495],"boringssl":[["P-384",2],["P-384",2]],"openssl":[["P-384",2],["P-384",2]],"go":[["P-384",2],["P-384",2]]},"1.26.6/ssmcli/x-first":{"sizes":[291,1513],"boringssl":[["X25519",1],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/ssmcli/p-first":{"sizes":[291,1513],"boringssl":[["P-384",2],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/ssmcli/hybrid":{"sizes":[291,1513],"boringssl":[["X25519",1],["X25519MLKEM768",1]],"openssl":[["X25519",1],["X25519MLKEM768",1]],"go":[["X25519",1],["X25519MLKEM768",1]]},"1.26.6/ssmcli/x25519":{"sizes":[291,1513],"boringssl":[["X25519",1],["X25519",1]],"openssl":[["X25519",1],["X25519",1]],"go":[["X25519",1],["X25519",1]]},"1.26.6/ssmcli/p384":{"sizes":[291,1513],"boringssl":[["P-384",2],["P-384",2]],"openssl":[["P-384",2],["P-384",2]],"go":[["P-384",2],["P-384",2]]},"1.27.5/plugin/x-first":{"sizes":[332,1554],"boringssl":[["X25519",2],["X25519MLKEM768",1]],"openssl":[["P-384",1],["X25519MLKEM768",1]],"go":[["P-384",1],["X25519MLKEM768",1]]},"1.27.5/plugin/p-first":{"sizes":[332,1554],"boringssl":[["P-384",1],["X25519MLKEM768",1]],"openssl":[["P-384",1],["X25519MLKEM768",1]],"go":[["P-384",1],["X25519MLKEM768",1]]},"1.27.5/plugin/hybrid":{"sizes":[332,1554],"boringssl":[["X25519",2],["X25519MLKEM768",1]],"openssl":[["X25519",2],["X25519MLKEM768",1]],"go":[["X25519",2],["X25519MLKEM768",1]]},"1.27.5/plugin/x25519":{"sizes":[332,1554],"boringssl":[["X25519",2],["X25519",2]],"openssl":[["X25519",2],["X25519",2]],"go":[["X25519",2],["X25519",2]]},"1.27.5/plugin/p384":{"sizes":[332,1554],"boringssl":[["P-384",1],["P-384",1]],"openssl":[["P-384",1],["P-384",1]],"go":[["P-384",1],["P-384",1]]},"1.27.5/ssmcli/x-first":{"sizes":[350,1572],"boringssl":[["X25519",2],["X25519MLKEM768",1]],"openssl":[["P-384",1],["X25519MLKEM768",1]],"go":[["P-384",1],["X25519MLKEM768",1]]},"1.27.5/ssmcli/p-first":{"sizes":[350,1572],"boringssl":[["P-384",1],["X25519MLKEM768",1]],"openssl":[["P-384",1],["X25519MLKEM768",1]],"go":[["P-384",1],["X25519MLKEM768",1]]},"1.27.5/ssmcli/hybrid":{"sizes":[350,1572],"boringssl":[["X25519",2],["X25519MLKEM768",1]],"openssl":[["X25519",2],["X25519MLKEM768",1]],"go":[["X25519",2],["X25519MLKEM768",1]]},"1.27.5/ssmcli/x25519":{"sizes":[350,1572],"boringssl":[["X25519",2],["X25519",2]],"openssl":[["X25519",2],["X25519",2]],"go":[["X25519",2],["X25519",2]]},"1.27.5/ssmcli/p384":{"sizes":[350,1572],"boringssl":[["P-384",1],["P-384",1]],"openssl":[["P-384",1],["P-384",1]],"go":[["P-384",1],["P-384",1]]}};
 const byId = id => document.getElementById(id);
 const radios = [...document.querySelectorAll("input")];
 const selected = name => radios.find(r => r.name === name && r.checked).value;
 const fmt = n => n.toLocaleString("en-US");
-const yes = value => value === "true" ? "Yes" : "No";
 function render() {
   const version = selected("go"), client = selected("client"), peer = selected("peer");
-  const server = {hybrid:"hybrid-capable",x25519:"X25519-only",p384:"P384-only"}[peer];
-  const binary = client === "plugin" ? "sessionmanagerplugin" : "ssmcli";
+  const data = cases[[version, client, peer].join("/")];
   byId("route").textContent = client === "plugin" ? "WebSocket upgrade request" : "SDK StartSession request";
-  const pair = ["base","patched"].map(build => rows.find(r =>
-    r.version === "go"+version && r.binary === binary && r.build === build && r.server === server));
-  byId("delta").textContent = "+" + fmt(pair[1].bytes-pair[0].bytes) + " B";
+  byId("delta").textContent = "+" + fmt(data.sizes[1] - data.sizes[0]) + " B";
   const bars = document.querySelectorAll(".bar i");
   const sizes = document.querySelectorAll(".chart b");
-  const table = document.querySelector("tbody").rows;
-  pair.forEach((r, i) => {
-    sizes[i].textContent = fmt(r.bytes) + " B";
-    bars[i].style.width = (100*r.bytes/1600) + "%";
-    const name = r.selected === "CurveP384" ? "P-384" : r.selected;
-    table[0].cells[i+1].dataset.hybrid = String(r.selected === "X25519MLKEM768");
-    [name, yes(r.hybrid), yes(r.retry), r.trials + " / " + r.trials].forEach((value, j) => {
-      table[j].cells[i+1].textContent = value;
-    });
+  data.sizes.forEach((bytes, i) => {
+    sizes[i].textContent = fmt(bytes) + " B";
+    bars[i].style.width = (100 * bytes / 1600) + "%";
   });
+  for (const row of document.querySelectorAll("tbody tr")) {
+    data[row.dataset.stack].forEach(([group, count], i) => {
+      const cell = row.cells[i + 1];
+      cell.dataset.hybrid = String(group === "X25519MLKEM768");
+      cell.dataset.retry = String(count === 2);
+      cell.querySelector("b").textContent = group;
+      cell.querySelector("small").textContent = count === 1 ? "1 ClientHello" : "2 ClientHellos";
+    });
+  }
+  const [group, count] = data.boringssl[0];
   let note;
-  if (peer === "hybrid") {
-    note = "The server chose hybrid key exchange in all five patched runs. " +
-      (pair[0].retry === "true" ? "The original build needed a second ClientHello to complete X25519." :
-      "Both builds completed TLS with one ClientHello.");
+  if (peer === "x-first" || peer === "p-first") {
+    note = count === 2
+      ? "Only BoringSSL asked the original client for a second ClientHello. Swap X25519 and P-384 to remove that extra round trip."
+      : "All three servers selected " + group + " for the original client. Swap X25519 and P-384 to see BoringSSL request a second ClientHello.";
+  } else if (peer === "hybrid") {
+    note = "All three servers chose hybrid key exchange for the patched client. " + (count === 2
+      ? "The original client had to send a second ClientHello for X25519."
+      : "The original client sent its X25519 key share up front.");
   } else {
-    const group = peer === "x25519" ? "X25519" : "P-384";
-    note = "Both builds negotiated " + group + ". " + (pair[1].retry === "true"
-      ? "The server requested a second ClientHello from both clients. Switch Go versions to see the retry disappear."
-      : "Both clients sent the required key share up front. Switch Go versions to see the extra round trip.");
+    note = "Both builds negotiated " + group + " on all three servers. " + (count === 2
+      ? "Both needed a second ClientHello. Switch Go versions to see the retry disappear."
+      : "Both sent the required key share up front. Switch Go versions to see the extra round trip.");
   }
   byId("note").textContent = note;
 }

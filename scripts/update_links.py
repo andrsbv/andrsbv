@@ -11,6 +11,7 @@ import re
 
 from nvidia_previews import connector_cases, histogram_pair
 from profile_figure import draw
+from ssm_preview import sync as sync_ssm
 
 ROOT = Path(__file__).resolve().parents[1]
 LINKS = re.compile(r'(src|href)="((?:assets|demos|projects)/[^"?]+\.(?:svg|html))(?:\?v=[a-f0-9]+)?"')
@@ -119,6 +120,8 @@ def previews(page):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
+    check = parser.parse_args().check
+    sync_ssm(check)
     page = ROOT / "index.html"
     original = page.read_text(encoding="utf-8")
     current = security_previews(previews(LINKS.sub(stamp, original)))
@@ -128,7 +131,7 @@ def main():
     assert n == 1
     chart = ROOT / "assets/measurements.svg"
     expected = draw()
-    if parser.parse_args().check:
+    if check:
         if chart.read_text(encoding="utf-8") != expected:
             raise SystemExit("Rebuild the profile plot with python scripts/update_links.py")
         if current != original:
