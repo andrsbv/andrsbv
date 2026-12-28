@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-dF5KVftzyjnksEquCxATHnWe0iLe8CRGl6wAy/2Bx6Q='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-H1gM86LK0QcuxsIi8aoZimyERBvNSUywc8qW19UJpUA='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -481,6 +481,39 @@ details .actions{margin-top:10px}
  :is(#nvLab,#edgeLab) td{font-size:13px}
  :is(#nvLab,#edgeLab) th{font-size:12px}
 }
+#keyLab{padding:clamp(15px,2.2vw,27px)}
+.keyPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.keyPick label,.keyCaption{font-size:14px;color:#cee0e9}
+.keyPick select{display:block;width:100%;color:var(--ink);font:700 16px "DM Sans",sans-serif;background:#f6fbfd;border:0;border-radius:0;padding:9px 10px;min-height:43px;margin-top:5px;cursor:pointer}
+.keyCaption{display:block;margin:15px 0 5px}
+#keyLab table{border-collapse:collapse;width:100%;table-layout:fixed;text-align:left;margin-top:18px;font-size:15px}
+#keyLab th,#keyLab td{padding:10px 6px;vertical-align:middle}
+#keyLab thead th{color:#c4dbe6;font-weight:500;font-size:14px}
+#keyLab th:first-child{width:30%;padding-left:0}
+#keyLab tbody tr{border-top:1px solid #4d6977}
+#keyLab :is(th,td):last-child{width:27%;padding-right:0;text-align:right}
+#keyLab td:last-child{color:#ffb0bf;font-weight:700}
+#keyLab td[data-state="match"]{color:#b6f0e0}
+#keyLab td[data-state=""]{color:#c4dbe6}
+.keyFile{display:flex;justify-content:space-between;align-items:baseline;gap:3px 8px;flex-wrap:wrap}
+.keyFile b{font:700 14px var(--mono);white-space:nowrap}
+.keyFile span{color:#d2e1e7;font-size:14px}
+.keyTrack{margin-top:6px;height:7px;background:#345465}
+.keyTrack i{display:block;height:100%;background:#b3d9f9}
+#keyNote{color:#e3eff4;font-size:15px}
+@media(max-width:600px){
+ #keyLab{padding:14px 11px}.keyPick{gap:9px}
+ .keyPick select{font-size:14px;padding:7px 5px}
+ #keyLab table,#keyLab thead th,.keyFile span,.keyFile b{font-size:13px}
+ #keyLab td,#keyLab th{padding:9px 4px}
+ #keyLab .studyControls button,#keyNote{font-size:14px}
+ #keyLab :is(th,td):last-child{width:28%}
+ #keyLab th:first-child{width:29%}
+}
+@media(max-width:370px){
+ #keyLab .studyControls button,.keyPick select{font-size:12px}
+ #keyLab table,#keyLab thead th,.keyFile span,.keyFile b{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -620,13 +653,37 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
-        <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>Local study</span></div>
+        <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>PR 173</span></div>
         <p>I ran <strong>600 local TLS handshakes</strong> with the plugin and ssmcli. Swapping X25519 and P-384 changed how Google BoringSSL responded to the original clients. OpenSSL and Go kept their selections. With the patch, all three chose hybrid key exchange whenever available, without a retry.</p>
-        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/issues/168">AWS issue 168</a></div>
+        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/pull/173">Read the AWS PR</a></div>
+      </section>
+      <section id="keys" aria-labelledby="keysTitle">
+        <div class="statusline"><h3 id="keysTitle">Can the same key survive a file export?</h3><span>Independent study</span></div>
+        <p>OpenSSL and Node.js both reported OpenSSL 3.5.10. They wrote different files from the same ML-KEM seed. Pick an example from the Swift Crypto proposal and see which libraries can read it back.</p>
+        <div class="study" id="keyLab" hidden>
+          <div class="keyPick">
+            <label>Algorithm<select id="keyAlgorithm"><option value="mlkem768">ML-KEM-768</option><option value="mlkem1024">ML-KEM-1024</option><option value="mldsa65">ML-DSA-65</option><option value="mldsa87">ML-DSA-87</option></select></label>
+            <label>Input file<select id="keyForm"></select></label>
+          </div>
+          <span class="keyCaption" id="keyReaderLabel">Read the exported file with</span>
+          <div class="studyControls" role="group" aria-labelledby="keyReaderLabel"><button>BoringSSL</button><button>AWS-LC</button><button>OpenSSL</button></div>
+          <table aria-label="PKCS#8 output size and public-key comparison">
+            <thead><tr><th scope="col">Exporter</th><th scope="col">PKCS#8 file</th><th scope="col">Public key</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original file</th><td><div class="keyFile"><span></span><b></b></div><div class="keyTrack" aria-hidden="true"><i></i></div></td><td></td></tr>
+              <tr><th scope="row">OpenSSL CLI</th><td><div class="keyFile"><span></span><b></b></div><div class="keyTrack" aria-hidden="true"><i></i></div></td><td></td></tr>
+              <tr><th scope="row">Node.js</th><td><div class="keyFile"><span></span><b></b></div><div class="keyTrack" aria-hidden="true"><i></i></div></td><td></td></tr>
+              <tr><th scope="row">OpenSSL seed only</th><td><div class="keyFile"><span></span><b></b></div><div class="keyTrack" aria-hidden="true"><i></i></div></td><td></td></tr>
+            </tbody>
+          </table>
+          <output id="keyNote" aria-live="polite"></output>
+        </div>
+        <p>A match means the entire public key encoding was byte-identical. With four distinct seed files, BoringSSL and three peers passed <strong>240 signature checks and 240 shared-secret comparisons</strong>.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/pq-key-interop">Reproduce the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/pq-key-interop/roundtrips.csv">40 measured paths</a><a href="https://github.com/apple/swift-crypto/pull/511#issuecomment-8113631360">Swift Crypto discussion</a></div>
       </section>
       <section id="jws" aria-labelledby="jwsTitle">
         <div class="statusline"><h3 id="jwsTitle">Apple · What does a passing test verify?</h3><span>PR 229</span></div>
@@ -839,6 +896,52 @@ details .actions{margin-top:10px}
       choose(start);
       byId(id).hidden=false;
     }
+
+    const keyCases = {"mlkem768":{"Seed":[["Seed",86,"match","match","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",2498,"seed required","decode error","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Expanded":[["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["no output",null,"","",""]]},"mlkem1024":{"Seed":[["Seed",86,"match","match","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",3266,"seed required","decode error","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]]},"mldsa65":{"Seed":[["Seed",54,"match","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4098,"seed required","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Expanded":[["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["no output",null,"","",""]]},"mldsa87":{"Seed":[["Seed",54,"match","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4962,"seed required","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]]}};
+    const keyAlgorithm = byId("keyAlgorithm"), keyForm = byId("keyForm");
+    const keyLabels = {Seed:"Seed only", Both:"Seed + expanded", Expanded:"Expanded only", "no output":"No output"};
+    const keyStatus = {match:"Match", "seed required":"Seed required", "decode error":"Decode error",
+                       "SPKI export unavailable":"No SPKI", "":"No file"};
+    const keyRows = byId("keyLab").querySelectorAll("tbody tr");
+    let reader = 0;
+    function showKeys() {
+      const cases = keyCases[keyAlgorithm.value][keyForm.value];
+      const max = Math.max(...cases.map(row => row[1]));
+      const states = cases.map(row => row[reader+2]);
+      cases.forEach(([output, bytes], i) => {
+        const row = keyRows[i], cell = row.cells[2];
+        row.querySelector("span").textContent = keyLabels[output];
+        row.querySelector("b").textContent = bytes ? bytes.toLocaleString("en-US")+" B" : "";
+        row.querySelector(".keyTrack").hidden = !bytes;
+        row.querySelector("i").style.width = (100*bytes/max)+"%";
+        cell.dataset.state = states[i];
+        cell.textContent = keyStatus[states[i]];
+      });
+      let note;
+      if (keyForm.value === "Expanded") {
+        note = "This example contains no seed. OpenSSL wrote no file when asked for seed-only output.";
+        if (states.includes("SPKI export unavailable"))
+          note += " AWS-LC imported the expanded key but could not export its public key.";
+      } else if (states.includes("seed required")) {
+        note = "This BoringSSL build accepts seed-only private keys. Node.js and the explicit OpenSSL option both wrote that format.";
+      } else if (states.includes("decode error")) {
+        note = "AWS-LC 5.15.0 could read the seed on its own. It rejected the combined ML-KEM encoding.";
+      } else {
+        note = "All four files yielded the same public key here, even though the exported bytes differ.";
+      }
+      byId("keyNote").textContent = note;
+    }
+    function keyInputs() {
+      const forms = Object.keys(keyCases[keyAlgorithm.value]);
+      const previous = keyForm.value;
+      keyForm.replaceChildren(...forms.map(form => new Option(keyLabels[form],form)));
+      if (forms.includes(previous)) keyForm.value = previous;
+      showKeys();
+    }
+    keyAlgorithm.onchange = keyInputs;
+    keyForm.onchange = showKeys;
+    keyInputs();
+    switches("keyLab", 0, index => { reader = index; showKeys(); });
 
     const jwsResults = [[[0,0,0],[0,0,0]],[[0,0,2],[3,1,3]],[[1,1,3],[3,1,3]]];
     const jwsRows = [...byId("jwsLab").querySelectorAll("tbody tr")];
@@ -1072,7 +1175,7 @@ details .actions{margin-top:10px}
         document.title = "NVIDIA connector and histogram tests — Andrés Bohórquez";
       } else if (location.hash==="#jws") {
         document.title = "Apple JWS tests — Andrés Bohórquez";
-      } else if (["#tls","#interop"].includes(location.hash)) {
+      } else if (["#ssm","#keys","#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
       } else if (["#contributions","#navigation"].includes(location.hash)) {
         document.title = "Open source — Andrés Bohórquez";
