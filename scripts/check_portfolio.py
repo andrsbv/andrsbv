@@ -42,7 +42,7 @@ def check_ssm(page):
         path = STUDIES.parent / "ssm-hybrid-tls" / f"go{version}.csv"
         with path.open(encoding="ascii") as stream:
             rows = list(csv.DictReader(stream))
-        assert len(rows) == 12 and all(r["go"] == "go" + version and r["trials"] == "5" for r in rows)
+        assert len(rows) == 20 and all(r["go"] == "go" + version and r["trials"] == "5" for r in rows)
         page.locator(f'input[name=go][value="{version}"]').check()
         for client, binary in (("plugin", "sessionmanagerplugin"), ("ssmcli", "ssmcli")):
             page.locator(f'input[name=client][value={client}]').check()

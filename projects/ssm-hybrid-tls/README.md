@@ -1,47 +1,73 @@
 # Does the Session Manager plugin negotiate hybrid TLS?
 
-[Compare the 12 scenarios](https://andrsbv.github.io/andrsbv/demos/ssm-tls.html?v=66d46aacb4) · [Go test harness](probe.go) · [Build change](hybrid.patch)
+[Compare the handshakes](https://andrsbv.github.io/andrsbv/demos/ssm-tls.html?v=66d46aacb4) · [Go harness](probe.go) · [OpenSSL and BoringSSL servers](native/peer.cc) · [Build change](hybrid.patch)
 
-A recent Go toolchain alone didn't answer this question. In [AWS Session Manager #168](https://github.com/aws/session-manager-plugin/issues/168), [ataraxia937](https://github.com/ataraxia937) traced the plugin's build settings to GOPATH mode and suggested a directive in each main package. I tested the proposal by running both AWS clients against local TLS servers and measuring what they actually negotiated.
+In [AWS Session Manager #168](https://github.com/aws/session-manager-plugin/issues/168), ataraxia937 traced the plugin's TLS defaults to its GOPATH build and suggested a directive in each main package. I built both AWS clients and ran them against three local TLS 1.3 servers to check which group each server selected.
 
-**In 20 connections to a server supporting both X25519 and X25519MLKEM768, the original builds negotiated X25519 every time. The patched builds negotiated the hybrid group in all 20.** Each initial client flight grew by 1,222 bytes. This cost was the same even when the peer supported only a classical group.
+**With hybrid key exchange available, the original clients negotiated X25519MLKEM768 in 0 of 180 connections. The patched clients negotiated it in 180 of 180, all without a retry.** The first client flight grew by 1,222 bytes even on servers that only accepted a classical group. All 240 connections to those servers completed.
 
-## What changed
+## What changing the order revealed
 
-I built the [plugin and ssmcli at 51c5a46](https://github.com/aws/session-manager-plugin/tree/51c5a46755fc4c41e13e7fe30e0cc94008973c24) with the repository's [GOPATH layout and Linux build flags](https://github.com/aws/session-manager-plugin/blob/51c5a46755fc4c41e13e7fe30e0cc94008973c24/makefile). The second build adds `//go:debug tlsmlkem=1` to each entry point. Comparing `go version -m` across each pair showed that only `tlsmlkem` changed in `DefaultGODEBUG`. The clients ran without a runtime `GODEBUG` override. [Go documents the build-time settings here](https://go.dev/doc/godebug).
+I kept X25519MLKEM768 first, then swapped X25519 and P-384 in the server configuration. The table shows the outcome for the original binaries. Each cell covers ten connections, five from the plugin and five from ssmcli. A retry means the server requested a second ClientHello.
 
-| Toolchain | Client | Original bytes | Patched bytes | Increase |
-| --- | --- | ---: | ---: | ---: |
-| [Go 1.26.6](go1.26.6.csv) | Plugin | 273 | 1,495 | 1,222 |
-| Go 1.26.6 | ssmcli | 291 | 1,513 | 1,222 |
-| [Go 1.27.5](go1.27.5.csv) | Plugin | 332 | 1,554 | 1,222 |
-| Go 1.27.5 | ssmcli | 350 | 1,572 | 1,222 |
+| Client toolchain | Classical group order | Google BoringSSL | OpenSSL | Go |
+| --- | --- | --- | --- | --- |
+| Go 1.26.6 | X25519, P-384 | X25519 | X25519 | X25519 |
+| Go 1.26.6 | P-384, X25519 | P-384 with retry | X25519 | X25519 |
+| Go 1.27.5 | X25519, P-384 | X25519 with retry | P-384 | P-384 |
+| Go 1.27.5 | P-384, X25519 | P-384 | P-384 | P-384 |
 
-The byte counts include TLS record headers through the initial ClientHello. They exclude any later ClientHello and the IP and TCP headers. Each client sent the same initial byte count to all three server configurations.
+Only BoringSSL changed its selection when I swapped the two classical groups. In these builds, changing the order removed the extra round trip for one Go version and introduced it for the other. Every TLS handshake still completed. The [BoringSSL selection loop](https://github.com/google/boringssl/blob/f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3/ssl/extensions.cc#L209-L257) walks the configured groups in order. The native test uses plain colon-separated lists, without equal-preference flags. This result is specific to these configurations.
 
-## When the server asks twice
+## What changed in the client
 
-A HelloRetryRequest asks the client for another key share. The handshake can still succeed. I recorded this separately from the negotiated group. Each cell below counts retries in ten completed connections, five per binary.
+Both builds use the [same AWS source](https://github.com/aws/session-manager-plugin/tree/51c5a46755fc4c41e13e7fe30e0cc94008973c24), the [repository's GOPATH layout](https://github.com/aws/session-manager-plugin/blob/51c5a46755fc4c41e13e7fe30e0cc94008973c24/makefile) and the same Linux linker flags. The patch adds `//go:debug tlsmlkem=1` to each entry point. Only `tlsmlkem` changed in the embedded `DefaultGODEBUG` settings within each pair. The clients ran without a runtime `GODEBUG` override. [Go documents these settings here](https://go.dev/doc/godebug).
 
-| Server groups | Go 1.26.6 original | Go 1.26.6 patched | Go 1.27.5 original | Go 1.27.5 patched |
-| --- | ---: | ---: | ---: | ---: |
-| X25519MLKEM768 and X25519 | 0 | 0 | 10 | 0 |
-| X25519 only | 0 | 0 | 10 | 10 |
-| P-384 only | 10 | 10 | 0 | 0 |
+| Toolchain | Client | First flight, original | First flight, patched |
+| --- | --- | ---: | ---: |
+| Go 1.26.6 | Plugin | 273 B | 1,495 B |
+| Go 1.26.6 | ssmcli | 291 B | 1,513 B |
+| Go 1.27.5 | Plugin | 332 B | 1,554 B |
+| Go 1.27.5 | ssmcli | 350 B | 1,572 B |
 
-All 80 connections to the two classical servers selected the server's sole group. The patch left the retry counts on those servers unchanged. The Go 1.27.5 runs against the hybrid-capable server show why it helps to record both the initial message size and the number of round trips. The larger first message avoided a second ClientHello in that configuration.
+Go counts bytes consumed at the first ClientHello. The C++ servers count the first ClientHello and its TLS record headers via the library message callback. The measurements agreed on every paired configuration. They exclude later messages and TCP/IP headers.
+
+## Recorded results
+
+| Client toolchain | Go server | OpenSSL 3.5.10 | BoringSSL f24cd3c |
+| --- | --- | --- | --- |
+| Go 1.26.6 | [CSV](go1.26.6.csv) | [CSV](native/openssl-go1.26.6.csv) | [CSV](native/boringssl-go1.26.6.csv) |
+| Go 1.27.5 | [CSV](go1.27.5.csv) | [CSV](native/openssl-go1.27.5.csv) | [CSV](native/boringssl-go1.27.5.csv) |
+
+Each CSV contains 2 clients × 2 builds × 5 server configurations × 5 fresh processes, or 100 handshakes. The Go server uses the same toolchain as the client. Only Go records the client's advertised hybrid group directly, so the native CSVs leave `offered_hybrid` blank. All three implementations record the selected group, first flight size and retry independently.
+
+| CSV label | Configured group list in order |
+| --- | --- |
+| `hybrid-capable` | X25519MLKEM768, X25519 |
+| `hybrid+P384` | X25519MLKEM768, X25519, P-384 |
+| `hybrid+P384-first` | X25519MLKEM768, P-384, X25519 |
+| `X25519-only` | X25519 |
+| `P384-only` | P-384 |
 
 ## Reproduce on Linux
 
-Use Git, Bash, Make, tar and Go 1.26.6 or 1.27.5. Run the commands from this directory with the desired Go version on PATH. The checkout must contain the pinned commit.
+For the Go server alone, use Git, Bash, Make, tar and Go 1.26.6 or 1.27.5. Run from this directory.
 
 ```sh
 git clone https://github.com/aws/session-manager-plugin.git
 bash replay.sh ./session-manager-plugin
 ```
 
-After cloning, [replay.sh](replay.sh) runs offline using the vendored dependencies. It extracts the pinned source to a temporary directory, builds the two original binaries, applies the patch there and rebuilds. It prints the results and compares them with the CSV for that toolchain. A second clean run reproduced both files byte for byte on Linux x86-64.
+For all three servers, also install CMake, Ninja, a C++17 compiler and OpenSSL 3.5 headers and libraries. Build BoringSSL once, then run the last command with each Go toolchain on PATH.
 
-Each run covers 2 binaries × 2 builds × 3 server configurations × 5 processes = 60 connections per Go version. Each client trusts a temporary certificate for 127.0.0.1. The server reads the plugin's WebSocket upgrade or the CLI's StartSession request over TLS 1.3, then stops the client before any session starts. The server has its own explicit hybrid setting so its build environment cannot silently remove the test group from the Go 1.26 defaults.
+```sh
+git clone https://github.com/google/boringssl.git
+git -C boringssl checkout --detach f24cd3cd5e22fcfda0080cfe2da127db5b26e8d3
+peers=$(mktemp -d)
+bash native/build.sh ./boringssl "$peers"
+bash replay.sh ./session-manager-plugin "$peers"
+```
 
-The browser replays these measurements. It sends no requests to AWS. These local builds do not establish how a particular AWS endpoint, published binary or network middlebox will behave.
+[replay.sh](replay.sh) extracts the pinned AWS source to a temporary directory, builds the original clients with vendored dependencies, applies the patch there and rebuilds. It prints the Go results and compares each available CSV with its recorded reference. A clean rebuild reproduced all six files byte for byte on Linux x86-64.
+
+The clients trust a temporary certificate for 127.0.0.1. Each native server receives a single accepted loopback connection and an ephemeral test key through local process handles. The harness checks the plugin's WebSocket upgrade or the CLI's StartSession request, then stops the client before any session starts. No AWS account is needed. These tests measure locally built clients and local servers. Production endpoints, published binaries, network middleboxes and application latency are outside the experiment.
