@@ -1,0 +1,5 @@
+1fad6e6be7557781e4d33729d49ae1cdc8fdda6fe477bb0cc68ce351eafdfbab  https://repo.maven.apache.org/maven2/org/jspecify/jspecify/1.0.0/jspecify-1.0.0.jar
+f282a6488838986b8033bd51888928cff6a59c1050426476553ed2622b89e510  https://repo.maven.apache.org/maven2/com/google/errorprone/error_prone_annotations/2.42.0/error_prone_annotations-2.42.0.jar
+5504d8b3da066b3268c815630d0caea5c409759b4790cb313c98f873e69d39e5  https://raw.githubusercontent.com/Netflix/zuul/18868457026b6a42074c66d9cfd558530bacaaa9/zuul-core/src/main/java/com/netflix/zuul/netty/ssl/BaseSslContextFactory.java
+1c3c00955a6c2387c1b38c20eb147a8c018b4c4bdf011b804beb77fefec427a9  https://raw.githubusercontent.com/Harini410/zuul/356e8abf38aa5c407830f24f3e5dd906726e3ee9/zuul-core/src/main/java/com/netflix/zuul/netty/ssl/BaseSslContextFactory.java
+79f2ef57ae988e18efe8a203c6ab366d674d0d7f58262d8306fa78d3deb863e0  https://raw.githubusercontent.com/andrsbv/zuul/74376f153c1287634b57b454ba74b88bac42d2b9/zuul-core/src/main/java/com/netflix/zuul/netty/server/ssl/SslHandshakeInfoHandler.java

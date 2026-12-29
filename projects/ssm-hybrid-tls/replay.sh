@@ -2,12 +2,12 @@
 # Build both clients from a pinned local checkout. The checkout stays untouched.
 set -euo pipefail
 if [ "$#" -lt 1 ] || [ "$#" -gt 2 ]; then
-    echo "Usage: bash replay.sh /path/to/session-manager-plugin [NATIVE_PEERS]" >&2
+    echo "Usage: bash replay.sh /path/to/session-manager-plugin [NATIVE_PEERS | --zuul]" >&2
     exit 2
 fi
 here=$(cd "$(dirname "$0")" && pwd)
 src=$(cd "$1" && pwd)
-if [ "$#" = 2 ]; then
+if [ "$#" = 2 ] && [ "$2" != "--zuul" ]; then
     peers=$(cd "$2" && pwd)
 fi
 revision=51c5a46755fc4c41e13e7fe30e0cc94008973c24
@@ -30,6 +30,10 @@ for build in base patched; do
         go build -ldflags "-s -w" -o "$build/$binary" "src/$binary-main/main.go"
     done
 done
+if [ "${2:-}" = "--zuul" ]; then
+    python3 "$here/zuul/compare.py" "$version"
+    exit
+fi
 go build -o probe "$here/probe.go"
 check_results() {
     local recorded=$1
