@@ -1,5 +1,7 @@
 # What did Zuul negotiate, and what did it count?
 
+[Explore the eight configurations](https://andrsbv.github.io/andrsbv/#tls-groups) · [Netflix Zuul #2252](https://github.com/Netflix/zuul/pull/2252)
+
 I ran the AWS Session Manager plugin and ssmcli against a **local Netty server** built with Netflix Zuul's TLS factory and handshake handler. Netty reported the negotiated group for all 640 TLS 1.3 connections. Each client sent its first HTTP request. No AWS or Netflix service was contacted.
 
 ## Which group did the server select?
@@ -18,7 +20,7 @@ I left Zuul's optional named-group channel attribute unset. The server either di
 | Zuul handler | No certificate requested, 80 connections | Optional certificate absent, 80 connections |
 | --- | --- | --- |
 | Original | 80 events tagged `unknown` | 0 events |
-| [Read the native session](https://github.com/andrsbv/zuul/commit/74376f153c1287634b57b454ba74b88bac42d2b9) | 80 correct group tags | 0 events |
+| [Read the native session, #2252](https://github.com/Netflix/zuul/pull/2252) | 80 correct group tags | 0 events |
 | [Handle an absent optional certificate, #2250](https://github.com/Netflix/zuul/pull/2250) | 80 events tagged `unknown` | 80 events tagged `unknown` |
 | Both changes | 80 correct group tags | 80 correct group tags |
 
