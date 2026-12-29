@@ -18,6 +18,50 @@ PROFILES = {
 }
 
 
+def zuul_cases():
+    """Validate the full matrix before pooling results across clients and Go versions."""
+    axes = ("build", "factory", "auth", "handler")
+    grouped = {}
+    for version in ("go1.26.6", "go1.27.5"):
+        with (DATA / "zuul" / f"{version}.csv").open(encoding="ascii") as stream:
+            rows = list(csv.DictReader(stream))
+        assert len(rows) == 64
+        for r in rows:
+            assert r["go"] == version and r["trials"] == "5"
+            case = tuple(r[k] for k in axes)
+            pair = (version, r["binary"])
+            samples = grouped.setdefault(case, {})
+            assert pair not in samples
+            samples[pair] = r
+
+    results = {}
+    for build in ("base", "patched"):
+        for factory in ("zuul", "netty"):
+            for auth in ("NONE", "OPTIONAL"):
+                cells = []
+                groups = set()
+                for handler in ("original", "group", "optional", "both"):
+                    rows = grouped[build, factory, auth, handler]
+                    assert len(rows) == 4
+                    assert {key[1] for key in rows} == {"sessionmanagerplugin", "ssmcli"}
+                    groups.update(r["negotiated"] for r in rows.values())
+                    total = sum(int(r["trials"]) for r in rows.values())
+                    events = sum(int(r["events"]) * int(r["trials"]) for r in rows.values())
+                    assert total == 20
+                    tags = {r["tag"] for r in rows.values()}
+                    assert len(tags) == 1
+                    for r in rows.values():
+                        if r["events"] == "0":
+                            assert r["metadata"] == r["tag"] == ""
+                        else:
+                            assert r["events"] == "1" and r["tag"] == (r["metadata"] or "unknown")
+                            assert r["metadata"] in ("", r["negotiated"])
+                    cells.append([events, total, tags.pop()])
+                assert len(groups) == 1 and groups <= {"X25519", "X25519MLKEM768"}
+                results[f"{build}/{factory}/{auth}"] = [groups.pop(), cells]
+    return results
+
+
 def cases():
     result = {}
     for version in ("1.26.6", "1.27.5"):

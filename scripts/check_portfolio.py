@@ -69,6 +69,46 @@ def check_ssm(page):
     expect(page.locator("tbody td b").first).to_have_text("X25519")
 
 
+def check_tls_groups(page):
+    page.goto(HOME + "#tls-groups")
+    expect(page.locator("#zuulTitle")).to_be_in_viewport()
+    expect(page.locator("#zuulGroup")).to_have_text("X25519MLKEM768")
+    expect(page.locator("#zuulLab tbody td:last-child")).to_have_text(
+        ["No event", "No event", "unknown", "X25519MLKEM768"])
+    for pr in (2238, 2250, 2252):
+        expect(page.locator(f'#tls-groups a[href="https://github.com/Netflix/zuul/pull/{pr}"]')).to_have_count(1)
+
+    rows = []
+    for version in ("1.26.6", "1.27.5"):
+        with (STUDIES.parent / "ssm-hybrid-tls/zuul" / f"go{version}.csv").open(encoding="ascii") as f:
+            rows.extend(csv.DictReader(f))
+    assert len(rows) == 128 and sum(int(r["trials"]) for r in rows) == 640
+    assert sum(int(r["trials"]) for r in rows if r["negotiated"] == "X25519MLKEM768") == 160
+    for client in ("base", "patched"):
+        page.select_option("#zuulClient", client)
+        for factory in ("zuul", "netty"):
+            page.select_option("#zuulFactory", factory)
+            for auth in ("NONE", "OPTIONAL"):
+                page.select_option("#zuulCert", auth)
+                case = [r for r in rows if (r["build"], r["factory"], r["auth"]) == (client, factory, auth)]
+                group = "X25519MLKEM768" if (client, factory) == ("patched", "netty") else "X25519"
+                assert len(case) == 16 and {r["negotiated"] for r in case} == {group}
+                expect(page.locator("#zuulTotal")).to_have_text("All 80 connections negotiated")
+                expect(page.locator("#zuulGroup")).to_have_text(group)
+                cells = []
+                for handler in ("original", "group", "optional", "both"):
+                    part = [r for r in case if r["handler"] == handler]
+                    count = sum(int(r["events"]) * int(r["trials"]) for r in part)
+                    tag = group if handler in ("group", "both") else "unknown"
+                    if auth == "OPTIONAL" and handler in ("original", "group"):
+                        tag = ""
+                    assert len(part) == 4 and {r["tag"] for r in part} == {tag}
+                    assert count == (20 if tag else 0)
+                    cells.extend([f"{count}/20", tag or "No event"])
+                expect(page.locator("#zuulLab tbody td")).to_have_text(cells)
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def check_keys(page):
     """Compare every reader and file in the explorer with the measured rows."""
     root = STUDIES.parent / "pq-key-interop"
@@ -336,6 +376,8 @@ def exercise(browser, width):
     check_ssm(page)
     fits()
     check_keys(page)
+    fits()
+    check_tls_groups(page)
     fits()
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()

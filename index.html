@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-H1gM86LK0QcuxsIi8aoZimyERBvNSUywc8qW19UJpUA='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-sRsAtFlsLuyrnvFZJh95+7/wYGHEUr9TjjFZwyORvUw='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -481,6 +481,34 @@ details .actions{margin-top:10px}
  :is(#nvLab,#edgeLab) td{font-size:13px}
  :is(#nvLab,#edgeLab) th{font-size:12px}
 }
+#zuulLab{padding:clamp(15px,2.2vw,27px)}
+#zuulLab .keyPick{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+#zuulLab select{font-size:15px}
+#zuulLab output{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 18px;color:#d4e4e9;margin-top:23px;font-size:15px}
+#zuulGroup{font:700 clamp(20px,3.2vw,28px) var(--mono);color:#b6f0e0;letter-spacing:-.02em}
+#zuulLab table{width:100%;border-collapse:collapse;text-align:left;margin-top:15px;font-size:15px}
+#zuulLab thead th{color:#c5dce8;font-weight:500;font-size:14px}
+#zuulLab th,#zuulLab td{padding:10px 0}
+#zuulLab :is(th,td):nth-child(2){text-align:center}
+#zuulLab :is(th,td):last-child{text-align:right}
+#zuulLab tbody tr{border-top:1px solid #4d6977}
+#zuulLab td{font:700 15px var(--mono);color:#b6f0e0}
+#zuulLab [data-result=missing] td{color:#ffb0bf}
+#zuulLab [data-result=unknown] td:last-child{color:#ffdfab}
+#zuulLab .tlsNote{font-size:15px;margin-top:16px}
+@media(max-width:650px){
+ #zuulLab .keyPick{grid-template-columns:1fr}
+ #zuulLab label{display:grid;grid-template-columns:40% 60%;align-items:center}
+ #zuulLab select{margin:0;padding-inline:6px;font-size:14px}
+ #zuulLab output{margin-top:16px}
+ #zuulLab th,#zuulLab td,#zuulLab thead th{font-size:13px}
+ #zuulLab .tlsNote{font-size:14px}
+}
+@media(max-width:385px){
+ #zuulLab{padding:14px 10px}
+ #zuulLab label,#zuulLab select{font-size:13px}
+ #zuulLab th,#zuulLab td,#zuulLab thead th{font-size:12px}
+}
 #keyLab{padding:clamp(15px,2.2vw,27px)}
 .keyPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .keyPick label,.keyCaption{font-size:14px;color:#cee0e9}
@@ -653,13 +681,37 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
         <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>PR 173</span></div>
         <p>I ran <strong>600 local TLS handshakes</strong> with the plugin and ssmcli. Swapping X25519 and P-384 changed how Google BoringSSL responded to the original clients. OpenSSL and Go kept their selections. With the patch, all three chose hybrid key exchange whenever available, without a retry.</p>
         <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/pull/173">Read the AWS PR</a></div>
+      </section>
+      <section id="tls-groups" aria-labelledby="zuulTitle">
+        <div class="statusline"><h3 id="zuulTitle">AWS and Zuul · What did the server record?</h3><span>640 local connections</span></div>
+        <p>Both AWS clients reached the local server over TLS 1.3. Netty reported the group it negotiated. See when Zuul’s success counter kept that information.</p>
+        <div class="study" id="zuulLab" hidden>
+          <div class="keyPick">
+            <label>AWS build<select id="zuulClient"><option value="base">Original</option><option value="patched" selected>PR #173</option></select></label>
+            <label>Server groups<select id="zuulFactory"><option value="zuul">Zuul list</option><option value="netty" selected>Netty defaults</option></select></label>
+            <label>Client certificate<select id="zuulCert"><option value="NONE">Not requested</option><option value="OPTIONAL" selected>Optional, absent</option></select></label>
+          </div>
+          <output aria-live="polite" aria-atomic="true"><span id="zuulTotal"></span><b id="zuulGroup"></b></output>
+          <table aria-label="Zuul success counters and their namedgroup tags">
+            <thead><tr><th scope="col">Handler</th><th scope="col">Events</th><th scope="col">Group tag</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Original</th><td></td><td></td></tr>
+              <tr><th scope="row">Group #2252</th><td></td><td></td></tr>
+              <tr><th scope="row">Cert #2250</th><td></td><td></td></tr>
+              <tr><th scope="row">Both changes</th><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <div class="tlsNote" id="zuulNote" role="status"></div>
+        </div>
+        <p>The clients needed <a href="https://github.com/aws/session-manager-plugin/pull/173">AWS #173</a> and the server needed <a href="https://github.com/Netflix/zuul/pull/2238">Harini410’s proposed defaults</a> to negotiate the hybrid group here. Each row covers 20 connections across two clients and two Go versions.</p>
+        <div class="actions"><a href="https://github.com/Netflix/zuul/pull/2252">Read the group fix</a><a href="https://github.com/Netflix/zuul/pull/2250">Read the certificate fix</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls/zuul">Reproduce all 640</a></div>
       </section>
       <section id="keys" aria-labelledby="keysTitle">
         <div class="statusline"><h3 id="keysTitle">Can the same key survive a file export?</h3><span>Independent study</span></div>
@@ -896,6 +948,29 @@ details .actions{margin-top:10px}
       choose(start);
       byId(id).hidden=false;
     }
+
+    const zuulCases = {"base/zuul/NONE":["X25519",[[20,20,"unknown"],[20,20,"X25519"],[20,20,"unknown"],[20,20,"X25519"]]],"base/zuul/OPTIONAL":["X25519",[[0,20,""],[0,20,""],[20,20,"unknown"],[20,20,"X25519"]]],"base/netty/NONE":["X25519",[[20,20,"unknown"],[20,20,"X25519"],[20,20,"unknown"],[20,20,"X25519"]]],"base/netty/OPTIONAL":["X25519",[[0,20,""],[0,20,""],[20,20,"unknown"],[20,20,"X25519"]]],"patched/zuul/NONE":["X25519",[[20,20,"unknown"],[20,20,"X25519"],[20,20,"unknown"],[20,20,"X25519"]]],"patched/zuul/OPTIONAL":["X25519",[[0,20,""],[0,20,""],[20,20,"unknown"],[20,20,"X25519"]]],"patched/netty/NONE":["X25519MLKEM768",[[20,20,"unknown"],[20,20,"X25519MLKEM768"],[20,20,"unknown"],[20,20,"X25519MLKEM768"]]],"patched/netty/OPTIONAL":["X25519MLKEM768",[[0,20,""],[0,20,""],[20,20,"unknown"],[20,20,"X25519MLKEM768"]]]};
+    const zuulInputs = ["zuulClient","zuulFactory","zuulCert"].map(byId);
+    const zuulRows = byId("zuulLab").querySelectorAll("tbody tr");
+    function showZuul() {
+      const key = zuulInputs.map(el => el.value).join("/");
+      const [group, rows] = zuulCases[key];
+      const connections = rows.reduce((sum, row) => sum + row[1], 0);
+      byId("zuulTotal").textContent = "All " + connections + " connections negotiated";
+      byId("zuulGroup").textContent = group;
+      rows.forEach(([count, trials, tag], i) => {
+        const row = zuulRows[i];
+        row.cells[1].textContent = count + "/" + trials;
+        row.cells[2].textContent = tag || "No event";
+        row.dataset.result = !count ? "missing" : tag === group ? "match" : "unknown";
+      });
+      byId("zuulNote").textContent = rows[0][0] === 0
+        ? "The missing certificate stopped Zuul from recording the event. #2250 restores the count. #2252 supplies the negotiated group."
+        : "All four handlers counted every success. Without #2252 the group tag stayed unknown because no channel attribute was set.";
+    }
+    zuulInputs.forEach(el => el.onchange = showZuul);
+    showZuul();
+    byId("zuulLab").hidden = false;
 
     const keyCases = {"mlkem768":{"Seed":[["Seed",86,"match","match","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",2498,"seed required","decode error","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Expanded":[["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["no output",null,"","",""]]},"mlkem1024":{"Seed":[["Seed",86,"match","match","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",3266,"seed required","decode error","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]]},"mldsa65":{"Seed":[["Seed",54,"match","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4098,"seed required","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Expanded":[["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["no output",null,"","",""]]},"mldsa87":{"Seed":[["Seed",54,"match","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4962,"seed required","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]]}};
     const keyAlgorithm = byId("keyAlgorithm"), keyForm = byId("keyForm");
@@ -1175,7 +1250,7 @@ details .actions{margin-top:10px}
         document.title = "NVIDIA connector and histogram tests — Andrés Bohórquez";
       } else if (location.hash==="#jws") {
         document.title = "Apple JWS tests — Andrés Bohórquez";
-      } else if (["#ssm","#keys","#tls","#interop"].includes(location.hash)) {
+      } else if (["#ssm","#keys","#tls-groups","#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
       } else if (["#contributions","#navigation"].includes(location.hash)) {
         document.title = "Open source — Andrés Bohórquez";
