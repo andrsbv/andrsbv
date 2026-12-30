@@ -22,7 +22,7 @@ The Vite app in [aws-jwt-verify PR #300](https://github.com/awslabs/aws-jwt-veri
 
 I repeated the comparison with fresh keys and got the same CSV. The counts apply to these two Linux headless builds with their default algorithm settings. They cannot establish support in a different browser or a released AWS package. The live check in the portfolio separately exercises the viewer's Web Crypto API with a short message and a fresh in-memory key pair per algorithm.
 
-All 257 unit tests passed with the project's CI timing thresholds on Node 24. With the stricter local thresholds, eight of 16 timing tests exceeded their budgets. Five exceeded theirs in a separate timing run on unmodified PR #300. These timings are too variable to draw a performance conclusion.
+All 241 functional tests passed in a clean checkout. I kept the 16 timing checks separate from the replay. With the project's CI thresholds, one full run passed 257/257 tests. A repeat passed 256/257, with cached ES512 above its time budget. With the stricter local thresholds, eight timing tests exceeded their budgets on the patch and five on unmodified PR #300. These runs do not establish a performance difference.
 
 ## Reproduce
 
@@ -41,7 +41,7 @@ git -C "$work/aws" apply "$study/browser.patch"
   cd "$work/aws"
   npm ci --ignore-scripts --no-audit --no-fund
   npm run pack-for-tests
-  CI=true ./node_modules/.bin/jest --runInBand tests/unit
+  ./node_modules/.bin/jest --runInBand tests/unit --testNamePattern='^(?!speed tests jwt)'
   cd tests/vite-app
   npm ci --ignore-scripts --no-audit --no-fund
   npm install --ignore-scripts --no-save --no-package-lock --no-audit ../../aws-jwt-verify.tgz
@@ -49,6 +49,8 @@ git -C "$work/aws" apply "$study/browser.patch"
   ./node_modules/.bin/tsc --noEmit -p cypress
 )
 ```
+
+To include all timing checks separately, run `(cd "$work/aws" && CI=true ./node_modules/.bin/jest --runInBand tests/unit)`.
 
 I used the two Linux headless executables from [@sparticuz/chromium](https://github.com/Sparticuz/chromium). To extract the same builds on a system with the Chromium runtime libraries installed, run the following in the same shell.
 
