@@ -109,6 +109,55 @@ def check_tls_groups(page):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 
+def check_certificates(page):
+    """Compare each matrix cell and every selected pair against the recorded trials."""
+    page.goto(HOME + "#certificates")
+    expect(page.locator("#certTitle")).to_be_in_viewport()
+    expect(page.locator('#certificates a[href="https://github.com/cloudflare/cfssl/pull/1492"]')).to_have_count(1)
+    with (STUDIES.parent / "issuer-matrix/results.csv").open(encoding="ascii") as f:
+        rows = list(csv.DictReader(f))
+    records = {(r["issuer"], r["subject"], r["reader"]): r for r in rows}
+    assert len(rows) == len(records) == 64 and sum(int(r["trials"]) for r in rows) == 320
+    labels = {"ecdsa": "P-256", "mldsa44": "ML-DSA-44", "mldsa65": "ML-DSA-65", "mldsa87": "ML-DSA-87"}
+    readers = ["ct-go", "go1.26.6", "go1.27.5", "openssl3.5.10"]
+    checks = ("path_ok", "key_ok", "both_ok")
+    buttons = page.locator("#certGrid button")
+    expect(buttons).to_have_count(16)
+    expect(page.locator("#certPair")).to_have_text("P-256 → ML-DSA-65")
+    expect(page.locator("#certNote")).to_contain_text("returned no public key")
+    page.click("#swapCert")
+    expect(page.locator("#certPair")).to_have_text("ML-DSA-65 → P-256")
+    expect(page.locator("#certNote")).to_contain_text("reproduced all five leaf keys")
+    expect(page.locator("#readerCounts tr[data-picked] td")).to_have_text(["0/5", "5/5", "0/5"])
+    for reader in readers:
+        page.select_option("#certReader", reader)
+        expected = []
+        for ca in labels:
+            for leaf in labels:
+                item = records[ca, leaf, reader]
+                passing = [item[field] == item["trials"] for field in checks]
+                expected.append("Both" if passing[2] else "Path" if passing[0] else "Key" if passing[1] else "Neither")
+        expect(buttons).to_have_text(expected)
+        expect(page.locator("#readerCounts tr[data-picked] th")).to_have_text(
+            page.locator("#certReader option:checked").inner_text())
+    page.select_option("#certReader", "ct-go")
+    for i, ca in enumerate(labels):
+        for j, leaf in enumerate(labels):
+            button = buttons.nth(4 * i + j)
+            button.click()
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(page.locator('#certGrid [aria-pressed="true"]')).to_have_count(1)
+            expect(page.locator("#certPair")).to_have_text(f"{labels[ca]} → {labels[leaf]}")
+            assert page.locator("#swapCert").is_disabled() == (ca == leaf)
+            cells = []
+            for name in readers:
+                row = records[ca, leaf, name]
+                cells.extend(f"{row[field]}/{row['trials']}" for field in checks)
+            expect(page.locator("#readerCounts td")).to_have_text(cells)
+    assert page.locator("#issuerLab").evaluate(
+        "el => [...el.querySelectorAll('th,td,button')].every(x => x.scrollWidth <= x.clientWidth + 1)")
+
+
 def check_keys(page):
     """Compare every reader and file in the explorer with the measured rows."""
     root = STUDIES.parent / "pq-key-interop"
@@ -378,6 +427,8 @@ def exercise(browser, width):
     check_keys(page)
     fits()
     check_tls_groups(page)
+    fits()
+    check_certificates(page)
     fits()
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()

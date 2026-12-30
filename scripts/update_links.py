@@ -59,6 +59,25 @@ def key_cases():
     return cases
 
 
+def certificate_cases():
+    """Keep all 16 issuer/subject pairs in sync with the four X.509 readers."""
+    names = ("ecdsa", "mldsa44", "mldsa65", "mldsa87")
+    readers = ("ct-go", "go1.26.6", "go1.27.5", "openssl3.5.10")
+    with (ROOT / "projects/issuer-matrix/results.csv").open(encoding="ascii") as f:
+        rows = list(csv.DictReader(f))
+    counts = {}
+    for row in rows:
+        key = (row["issuer"], row["subject"], row["reader"])
+        assert key not in counts
+        n, path, public, both = (int(row[k]) for k in ("trials", "path_ok", "key_ok", "both_ok"))
+        # This view labels a cell by which checks passed every trial.
+        assert n == 5 and path in (0, n) and public in (0, n) and both == min(path, public)
+        counts[key] = [path, public, both, n]
+    assert len(counts) == len(names) ** 2 * len(readers)
+    return {f"{ca}/{leaf}": {reader: counts[ca, leaf, reader] for reader in readers}
+            for ca in names for leaf in names}
+
+
 def security_previews(page):
     """Embed measured counts and sizes in the offline page, in display order."""
     root = ROOT / "projects/security-interop"
@@ -112,7 +131,8 @@ def security_previews(page):
                  for prefix in families] for version in versions] for condition in conditions]
     for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results),
                        ("nvCases", connector_cases()), ("edgePair", histogram_pair()),
-                       ("keyCases", key_cases()), ("zuulCases", zuul_cases())):
+                       ("keyCases", key_cases()), ("zuulCases", zuul_cases()),
+                       ("certificateCases", certificate_cases())):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1
