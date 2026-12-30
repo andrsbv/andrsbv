@@ -17,11 +17,11 @@ All four readers received the same 80 certificates. Each column counts certifica
 
 For the last two readers, the five ECDSA-to-ECDSA certificates passed both checks. Each reader verified the path alone in 15 cases and reproduced the key alone in 15 others. The remaining 45 cases paired two ML-DSA algorithms and passed neither check.
 
-[All 64 cells](results.csv) · [Issuer setup](issue_test.go) · [Go and CT reader](verify.go) · [Replay and OpenSSL checks](replay.py)
+[Swap the issuer and leaf](https://andrsbv.github.io/andrsbv/#certificates) · [All 64 cells](results.csv) · [Issuer setup](issue_test.go) · [Go and CT reader](verify.go) · [Replay and OpenSSL checks](replay.py)
 
 ## What changed in CFSSL
 
-[Cloudflare CFSSL #1476](https://github.com/cloudflare/cfssl/issues/1476) asks about ML-DSA roots in `multirootca`. At [e67926c](https://github.com/cloudflare/cfssl/tree/e67926cc38c87f38a7c11a2d77d6d46b72163b3b), the configuration loader can read those keys, but the command rejects them when registering a signer. [The proposed change](https://github.com/andrsbv/cfssl/commit/3707cb7fa97cfe973047c9b9250ae995a04bc586) passes them to the existing local signer and keeps the error for unsupported key types. These results use that specific commit.
+[Cloudflare CFSSL #1476](https://github.com/cloudflare/cfssl/issues/1476) asks about ML-DSA roots in `multirootca`. At [e67926c](https://github.com/cloudflare/cfssl/tree/e67926cc38c87f38a7c11a2d77d6d46b72163b3b), the configuration loader can read those keys, but the command rejects them when registering a signer. [The proposed change](https://github.com/andrsbv/cfssl/commit/3707cb7fa97cfe973047c9b9250ae995a04bc586) passes them to the existing local signer and keeps the error for unsupported key types. [CFSSL PR #1492](https://github.com/cloudflare/cfssl/pull/1492) proposes that change. The study pins the exact commit so it can be replayed independently of the review.
 
 ## How the comparison works
 
@@ -45,5 +45,7 @@ git clone -q --depth 1 --branch multirootca-mldsa-roots https://github.com/andrs
 git clone -q --depth 1 --branch v1.5.0 https://github.com/google/certificate-transparency-go.git "$work/ct"
 python3 replay.py "$work/cfssl" "$work/ct"
 ```
+
+I repeated the run with fresh keys on clean checkouts. The CSV also matched when running `GOFIPS140=latest GODEBUG=fips140=on python3 replay.py "$work/cfssl" "$work/ct"`. These settings apply to the Go builds. OpenSSL used its ordinary configuration.
 
 The script checks both Git revisions and compares the complete output with [results.csv](results.csv). If the CFSSL branch advances, fetch and check out the pinned commit `3707cb7fa97cfe973047c9b9250ae995a04bc586` in that clone. Use `--write` only to record a new complete run.

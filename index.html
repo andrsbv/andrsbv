@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-sRsAtFlsLuyrnvFZJh95+7/wYGHEUr9TjjFZwyORvUw='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-vMBhOxIrb4m30T6F7letRktwN0L0z3///8QblAZNMEo='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -509,6 +509,53 @@ details .actions{margin-top:10px}
  #zuulLab label,#zuulLab select{font-size:13px}
  #zuulLab th,#zuulLab td,#zuulLab thead th{font-size:12px}
 }
+#issuerLab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(21px,2.3vw,35px);padding:clamp(15px,1.8vw,25px);font-size:15px}
+#issuerLab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#issuerLab .matrixHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
+#issuerLab select{color:var(--ink);background:var(--white);font:700 15px "DM Sans",sans-serif;flex:1;min-width:0;border:0;border-radius:0;padding:9px 6px;cursor:pointer}
+#issuerLab .matrixLabel{display:block;color:#c6dce6;font-size:14px;margin-top:14px}
+#certGrid{table-layout:fixed;margin-top:6px}
+#certGrid th{text-align:left;font-size:13px;font-weight:500;padding:0}
+#certGrid th:first-child{width:27%}
+#certGrid thead th{text-align:center;line-height:1.18;font-size:12px;height:39px}
+#certGrid thead th:first-child{text-align:left}
+#certGrid td{padding:2px}
+#certGrid button{display:block;width:100%;min-height:42px;font-size:13px;background:#294855;color:#cfdee5}
+#certGrid [data-pass="Both"]{background:#acecda;color:var(--ink)}
+#certGrid [data-pass="Path"]{background:#c7dcff;color:var(--ink)}
+#certGrid [data-pass="Key"]{background:#ffe2b3;color:var(--ink)}
+#certGrid button[aria-pressed=true]{outline:2px solid var(--white);outline-offset:0;box-shadow:inset 0 0 0 2px var(--ink)}
+#certGrid button:is(:hover,:focus-visible){outline:3px solid #ff9eb4;position:relative;outline-offset:0;z-index:1}
+#certPair{font-weight:700;font-size:17px;letter-spacing:-.02em}
+#swapCert{font-size:14px;color:#b9dde9;text-decoration:underline;text-underline-offset:4px;padding:8px 3px;min-height:42px}
+#swapCert:disabled{opacity:.48;cursor:default}
+#readerCounts{font-size:14px;margin-top:13px}
+#readerCounts :is(th,td){padding:10px 2px;text-align:right}
+#readerCounts th:first-child{padding-left:0;text-align:left}
+#readerCounts thead th{font-weight:500;color:#c6dce6}
+#readerCounts tbody tr{border-top:1px solid #4d6977}
+#readerCounts tbody th{font-weight:500}
+#readerCounts tr[data-picked] th{color:#ffb5c6;font-weight:700}
+#readerCounts td{color:#b6f0e0;font:700 14px var(--mono)}
+#readerCounts td[data-zero]{color:#ffb5c6}
+#certNote{display:block;color:#e3eff4;font-size:14px;line-height:1.5;margin-top:15px}
+@media(max-width:1020px) and (min-width:881px),(max-width:720px){
+ #issuerLab{grid-template-columns:minmax(0,1fr);gap:16px}
+ #issuerLab .certDetail{border-top:1px solid #527283;padding-top:8px}
+ #readerCounts{margin-top:0}
+}
+@media(max-width:430px){
+ #issuerLab{padding:14px 10px;font-size:14px}
+ #certGrid th,#certGrid button{font-size:12px}
+ #certGrid thead th{font-size:11px}
+ #certPair{font-size:15px}
+ #readerCounts,#readerCounts td{font-size:13px}
+}
+@media(max-width:355px){
+ #certGrid button{font-size:11px;letter-spacing:-.035em}
+ #certGrid th,#certGrid thead th{font-size:11px;letter-spacing:-.03em}
+ #readerCounts,#readerCounts td{font-size:12px}
+}
 #keyLab{padding:clamp(15px,2.2vw,27px)}
 .keyPick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .keyPick label,.keyCaption{font-size:14px;color:#cee0e9}
@@ -681,7 +728,7 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
@@ -712,6 +759,30 @@ details .actions{margin-top:10px}
         </div>
         <p>The clients needed <a href="https://github.com/aws/session-manager-plugin/pull/173">AWS #173</a> and the server needed <a href="https://github.com/Netflix/zuul/pull/2238">Harini410’s proposed defaults</a> to negotiate the hybrid group here. Each row covers 20 connections across two clients and two Go versions.</p>
         <div class="actions"><a href="https://github.com/Netflix/zuul/pull/2252">Read the group fix</a><a href="https://github.com/Netflix/zuul/pull/2250">Read the certificate fix</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls/zuul">Reproduce all 640</a></div>
+      </section>
+      <section id="certificates" aria-labelledby="certTitle">
+        <div class="statusline"><h3 id="certTitle">Cloudflare CFSSL · What does a valid chain tell you?</h3><span>PR 1492</span></div>
+        <p>I issued 80 certificates with my CFSSL patch. In each of five rounds, four authorities signed the same four requests. Pick a pair, then swap the issuer and leaf keys.</p>
+        <div class="study" id="issuerLab" hidden>
+          <div>
+            <label class="matrixHeader">Reader<select id="certReader"><option value="ct-go">Google CT Go 1.5.0</option><option value="go1.26.6">Go 1.26.6</option><option value="go1.27.5">Go 1.27.5</option><option value="openssl3.5.10">OpenSSL 3.5.10</option></select></label>
+            <span class="matrixLabel" id="certLegend">Checks that passed in all five trials</span>
+            <table id="certGrid" aria-label="Issuer down the rows, leaf key across the columns" aria-describedby="certLegend">
+              <thead><tr><th scope="col">Issuer ↓<br>Leaf key →</th><th scope="col">P-256</th><th scope="col">ML-DSA<br>44</th><th scope="col">ML-DSA<br>65</th><th scope="col">ML-DSA<br>87</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div class="certDetail">
+            <div class="matrixHeader"><b id="certPair"></b><button id="swapCert" aria-label="Swap issuer and leaf key">Swap</button></div>
+            <table id="readerCounts" aria-label="Successes per five certificates for the selected pair" aria-describedby="certPair">
+              <thead><tr><th scope="col">Reader</th><th scope="col">Path</th><th scope="col">Key</th><th scope="col">Both</th></tr></thead>
+              <tbody></tbody>
+            </table>
+            <output id="certNote" aria-live="polite" aria-atomic="true"></output>
+          </div>
+        </div>
+        <p><strong>Path</strong> checks the chain against the issuer for a test hostname. <strong>Key</strong> checks whether the reader can export the leaf public key exactly as it appeared in the request. All tests ran locally.</p>
+        <div class="actions"><a href="https://github.com/cloudflare/cfssl/pull/1492">Read the Cloudflare PR</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/issuer-matrix">Reproduce the study</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/issuer-matrix/results.csv">See all 64 results</a></div>
       </section>
       <section id="keys" aria-labelledby="keysTitle">
         <div class="statusline"><h3 id="keysTitle">Can the same key survive a file export?</h3><span>Independent study</span></div>
@@ -971,6 +1042,76 @@ details .actions{margin-top:10px}
     zuulInputs.forEach(el => el.onchange = showZuul);
     showZuul();
     byId("zuulLab").hidden = false;
+
+    const certificateCases = {"ecdsa/ecdsa":{"ct-go":[5,5,5,5],"go1.26.6":[5,5,5,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"ecdsa/mldsa44":{"ct-go":[5,0,0,5],"go1.26.6":[5,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"ecdsa/mldsa65":{"ct-go":[5,0,0,5],"go1.26.6":[5,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"ecdsa/mldsa87":{"ct-go":[5,0,0,5],"go1.26.6":[5,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa44/ecdsa":{"ct-go":[0,5,0,5],"go1.26.6":[0,5,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa44/mldsa44":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa44/mldsa65":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa44/mldsa87":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa65/ecdsa":{"ct-go":[0,5,0,5],"go1.26.6":[0,5,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa65/mldsa44":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa65/mldsa65":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa65/mldsa87":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa87/ecdsa":{"ct-go":[0,5,0,5],"go1.26.6":[0,5,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa87/mldsa44":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa87/mldsa65":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]},"mldsa87/mldsa87":{"ct-go":[0,0,0,5],"go1.26.6":[0,0,0,5],"go1.27.5":[5,5,5,5],"openssl3.5.10":[5,5,5,5]}};
+    const certLabels = {ecdsa:"P-256", mldsa44:"ML-DSA-44", mldsa65:"ML-DSA-65", mldsa87:"ML-DSA-87"};
+    const certReader = byId("certReader");
+    let issuer = "ecdsa", subject = "mldsa65";
+    const certButtons = new Map(), certRows = new Map();
+    function addRow(table, label) {
+      const row = byId(table).tBodies[0].insertRow();
+      const heading = document.createElement("th");
+      heading.scope = "row";
+      heading.textContent = label;
+      row.append(heading);
+      return row;
+    }
+    for (const ca of Object.keys(certLabels)) {
+      const row = addRow("certGrid", certLabels[ca]);
+      for (const leaf of Object.keys(certLabels)) {
+        const button = document.createElement("button");
+        button.onclick = () => {
+          issuer = ca;
+          subject = leaf;
+          renderCertificates();
+        };
+        row.insertCell().append(button);
+        certButtons.set(ca + "/" + leaf, button);
+      }
+    }
+    for (const option of certReader.options) {
+      const row = addRow("readerCounts", option.text);
+      for (let index = 0; index < 3; index++) row.insertCell();
+      certRows.set(option.value, row);
+    }
+    function renderCertificates() {
+      const reader = certReader.value;
+      const pair = issuer + "/" + subject;
+      for (const [id, button] of certButtons) {
+        const [ca, leaf] = id.split("/");
+        const [path, key, both, trials] = certificateCases[id][reader];
+        const pass = both === trials ? "Both" : path === trials ? "Path" : key === trials ? "Key" : "Neither";
+        button.setAttribute("aria-pressed", String(id === pair));
+        button.setAttribute("aria-label", certLabels[ca] + " issuer, " + certLabels[leaf] + " leaf, " + pass);
+        button.dataset.pass = pass;
+        button.textContent = pass;
+      }
+      byId("certPair").textContent = certLabels[issuer] + " → " + certLabels[subject];
+      byId("swapCert").disabled = issuer === subject;
+      for (const [name, row] of certRows) {
+        const [path, key, both, trials] = certificateCases[pair][name];
+        row.toggleAttribute("data-picked", reader === name);
+        [path, key, both].forEach((count, index) => {
+          const cell = row.cells[index + 1];
+          cell.textContent = count + "/" + trials;
+          cell.toggleAttribute("data-zero", count === 0);
+        });
+      }
+      const findings = {
+        Both: "verified all five paths and reproduced every leaf key.",
+        Path: "verified all five paths but returned no public key for any leaf.",
+        Key: "reproduced all five leaf keys but could not verify any of the five paths.",
+        Neither: "parsed each certificate but returned no leaf keys and verified none of the five paths."
+      };
+      byId("certNote").textContent = certReader.selectedOptions[0].text + " " + findings[certButtons.get(pair).dataset.pass];
+    }
+    byId("swapCert").onclick = () => {
+      [issuer, subject] = [subject, issuer];
+      renderCertificates();
+    };
+    certReader.onchange = renderCertificates;
+    renderCertificates();
+    byId("issuerLab").hidden = false;
 
     const keyCases = {"mlkem768":{"Seed":[["Seed",86,"match","match","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",2498,"seed required","decode error","match"],["Both",2498,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Expanded":[["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["Expanded",2428,"seed required","SPKI export unavailable","match"],["no output",null,"","",""]]},"mlkem1024":{"Seed":[["Seed",86,"match","match","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]],"Both":[["Both",3266,"seed required","decode error","match"],["Both",3266,"seed required","decode error","match"],["Seed",86,"match","match","match"],["Seed",86,"match","match","match"]]},"mldsa65":{"Seed":[["Seed",54,"match","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4098,"seed required","match","match"],["Both",4098,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Expanded":[["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["Expanded",4060,"seed required","match","match"],["no output",null,"","",""]]},"mldsa87":{"Seed":[["Seed",54,"match","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]],"Both":[["Both",4962,"seed required","match","match"],["Both",4962,"seed required","match","match"],["Seed",54,"match","match","match"],["Seed",54,"match","match","match"]]}};
     const keyAlgorithm = byId("keyAlgorithm"), keyForm = byId("keyForm");
@@ -1250,6 +1391,8 @@ details .actions{margin-top:10px}
         document.title = "NVIDIA connector and histogram tests — Andrés Bohórquez";
       } else if (location.hash==="#jws") {
         document.title = "Apple JWS tests — Andrés Bohórquez";
+      } else if (location.hash==="#certificates") {
+        document.title = "Cloudflare CFSSL and ML-DSA certificates — Andrés Bohórquez";
       } else if (["#ssm","#keys","#tls-groups","#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
       } else if (["#contributions","#navigation"].includes(location.hash)) {
