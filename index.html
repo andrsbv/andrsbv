@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-vMBhOxIrb4m30T6F7letRktwN0L0z3///8QblAZNMEo='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-V8CvPECmnk8OrVHyHdQyE4+PqVOTkAfwsg6PsHfjMio='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -465,6 +465,29 @@ details .actions{margin-top:10px}
 :is(#jwsLab,#nvLab,#edgeLab) td{background:#274957;color:#b6f0e0;text-align:center;font:700 17px/1.3 var(--mono)}
 :is(#jwsLab,#nvLab,#edgeLab) td[data-result=missed]{color:#ffb0c1;background:#593342}
 #jwsNote{margin-top:5px}
+#jwtLab table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.35}
+#jwtLab :is(th,td){padding:11px 2px;text-align:center;font-weight:500}
+#jwtLab thead th{color:#c6dce6;font-size:14px}
+#jwtLab th:first-child{padding-left:0;text-align:left;width:28%}
+#jwtLab tr+tr,#jwtLab tbody{border-top:1px solid #4d6977}
+#jwtLab td{color:#cedfe6;font-variant-numeric:tabular-nums}
+#jwtLab td[data-ok]{color:#a9f0dc;font-weight:700}
+#jwtLab td[data-error]{color:#ffb5c6}
+#jwtLab :is(th,td):last-child{background:#254755}
+#jwtLab .tlsBar{margin-top:19px}
+#jwtLab button{min-height:43px;background:#b3f4df;color:var(--ink);font-weight:700;padding:8px 16px}
+#jwtLab button:hover{background:#ffd4df}
+#jwtLab output{flex:1 1 195px;font-size:14px}
+@media(max-width:560px){
+ #jwtLab{padding:15px 10px}
+ #jwtLab th:first-child{width:30%}
+ #jwtLab table,#jwtLab thead th{font-size:13px}
+ #jwtLab thead th span{display:block}
+ #jwtLab .tlsBar button{width:100%}
+}
+@media(max-width:380px){
+ #jwtLab table,#jwtLab thead th{font-size:12px}
+}
 @media(max-width:580px){
  :is(#jwsLab,#nvLab,#edgeLab){padding:14px 10px}
  :is(#jwsLab,#nvLab,#edgeLab) table{font-size:13px;border-spacing:2px}
@@ -728,7 +751,7 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#jwt-browser">AWS JWTs</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
@@ -782,7 +805,25 @@ details .actions{margin-top:10px}
           </div>
         </div>
         <p><strong>Path</strong> checks the chain against the issuer for a test hostname. <strong>Key</strong> checks whether the reader can export the leaf public key exactly as it appeared in the request. All tests ran locally.</p>
+        <p>Printing a certificate with an ML-DSA-87 issuer and leaf produced a 9,278-character line. My <a href="https://github.com/google/der-ascii/pull/33">DER ASCII patch</a> brought the longest line down to 74 characters. The original assembler recovered every byte in <a href="https://github.com/andrsbv/andrsbv/tree/main/projects/issuer-matrix#der-ascii">270 round trips</a>.</p>
         <div class="actions"><a href="https://github.com/cloudflare/cfssl/pull/1492">Read the Cloudflare PR</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/issuer-matrix">Reproduce the study</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/issuer-matrix/results.csv">See all 64 results</a></div>
+      </section>
+      <section id="jwt-browser" aria-labelledby="jwtTitle">
+        <div class="statusline"><h3 id="jwtTitle">AWS · Can a browser verify an ML-DSA token?</h3><span>Issue 304</span></div>
+        <p>I ran the Vite app from <a href="https://github.com/awslabs/aws-jwt-verify/pull/300">AWS JWT Verify PR #300</a> in two Chromium builds. I used five fresh sets of tokens, each in development and preview. Chromium 143 stopped at public key import for ML-DSA. Chromium 158 verified all 30.</p>
+        <div class="study" id="jwtLab" hidden>
+          <table id="jwtLabTable" aria-label="Recorded JWT verification counts and a separate live Web Crypto check" aria-describedby="jwtLegend">
+            <thead><tr><th scope="col">Signature</th><th scope="col"><span>Build</span> 143</th><th scope="col"><span>Build</span> 158</th><th scope="col"><span>Your</span> browser</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="tlsNote" id="jwtLegend">Counts show verified tokens out of ten attempts. “N/A” means the browser reported no support. Those cases never reached verification.</div>
+          <div class="tlsBar">
+            <button id="jwtTry" type="button">Test this browser</button>
+            <output id="jwtReport" aria-live="polite" aria-atomic="true">The live check signs a short message and verifies it with Web Crypto. It uses temporary keys and runs entirely on your device.</output>
+          </div>
+        </div>
+        <p>The recorded tests use the proposed AWS verifier with locally signed JWTs. The live column tests the browser API alone, including a public key export and import.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/jwt-browser">Repeat the experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/jwt-browser/browser.patch">Read the test patch</a><a href="https://github.com/awslabs/aws-jwt-verify/issues/304">AWS issue #304</a></div>
       </section>
       <section id="keys" aria-labelledby="keysTitle">
         <div class="statusline"><h3 id="keysTitle">Can the same key survive a file export?</h3><span>Independent study</span></div>
@@ -1056,6 +1097,54 @@ details .actions{margin-top:10px}
       row.append(heading);
       return row;
     }
+    const jwtCases = {"Ed25519":[[10,10],[10,10]],"ML-DSA-44":[[null,10],[10,10]],"ML-DSA-65":[[null,10],[10,10]],"ML-DSA-87":[[null,10],[10,10]]};
+    const liveCells = new Map();
+    for (const [algorithm, builds] of Object.entries(jwtCases)) {
+      const row = addRow("jwtLabTable", algorithm);
+      for (const [verified, trials] of builds) {
+        const cell = row.insertCell();
+        cell.textContent = verified === null ? "N/A" : verified + "/" + trials;
+        cell.toggleAttribute("data-ok", verified === trials);
+      }
+      const cell = row.insertCell();
+      cell.textContent = "—";
+      liveCells.set(algorithm, cell);
+    }
+    async function trySignature(name) {
+      const api = window.crypto?.subtle;
+      if (!api) return "No API";
+      try {
+        const pair = await api.generateKey({name}, false, ["sign","verify"]);
+        const jwk = await api.exportKey("jwk", pair.publicKey);
+        const key = await api.importKey("jwk", jwk, {name}, false, ["verify"]);
+        const data = new TextEncoder().encode("Local signature test");
+        const signature = await api.sign({name}, pair.privateKey, data);
+        return await api.verify({name}, key, signature, data) ? "Verified" : "Failed";
+      } catch (error) {
+        return error instanceof DOMException && error.name === "NotSupportedError" ? "N/A" : "Error";
+      }
+    }
+    const testButton = byId("jwtTry");
+    testButton.onclick = async () => {
+      testButton.disabled = true;
+      const report = byId("jwtReport");
+      report.textContent = "Checking four signatures locally…";
+      let verified = 0, unsupported = 0;
+      for (const [name, cell] of liveCells) {
+        const result = await trySignature(name);
+        cell.textContent = result;
+        cell.toggleAttribute("data-ok", result === "Verified");
+        cell.toggleAttribute("data-error", ["Error","Failed"].includes(result));
+        if (result === "Verified") verified++;
+        if (result === "N/A") unsupported++;
+      }
+      report.textContent = verified + " of 4 signatures verified locally. " +
+        (unsupported ? unsupported + " unsupported. " : "") +
+        (verified + unsupported < 4 ? "Some checks could not complete successfully." : "");
+      testButton.disabled = false;
+    };
+    byId("jwtLab").hidden = false;
+
     for (const ca of Object.keys(certLabels)) {
       const row = addRow("certGrid", certLabels[ca]);
       for (const leaf of Object.keys(certLabels)) {
