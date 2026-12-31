@@ -109,6 +109,34 @@ def check_tls_groups(page):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 
+def check_browser_signatures(page):
+    page.goto(HOME + "#jwt-browser")
+    expect(page.locator('#jwt-browser a[href$="/issues/304"]')).to_be_visible()
+    expect(page.locator('#certificates a[href$="/pull/33"]')).to_have_count(1)
+    with (STUDIES.parent / "jwt-browser/results.csv").open(encoding="ascii") as f:
+        rows = list(csv.DictReader(f))
+    expected = []
+    for alg in ("Ed25519", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"):
+        for version in ("143", "158"):
+            pair = [r for r in rows if r["algorithm"] == alg and r["chromium"].split(".")[0] == version]
+            assert sorted(r["mode"] for r in pair) == ["dev", "preview"]
+            passed = sum(int(r["verified"]) for r in pair)
+            pending = sum(int(r["unsupported"]) for r in pair)
+            assert passed + pending == 10 and pending in (0, 10)
+            expected.append("N/A" if pending else f"{passed}/10")
+    recorded = page.locator("#jwtLab tbody td:not(:last-child)")
+    live = page.locator("#jwtLab tbody td:last-child")
+    expect(recorded).to_have_text(expected)
+    expect(live).to_have_text(["—"] * 4)
+    page.locator("#jwtTry").press("Enter")
+    expect(page.locator("#jwtReport")).to_contain_text("of 4 signatures verified locally")
+    results = live.all_text_contents()
+    assert results[0] == "Verified" and set(results) <= {"Verified", "N/A"}, results
+    expect(recorded).to_have_text(expected)
+    assert page.locator("#jwtLab").evaluate(
+        "node => [...node.querySelectorAll('th,td')].every(el => el.scrollWidth <= el.clientWidth + 1)")
+
+
 def check_certificates(page):
     """Compare each matrix cell and every selected pair against the recorded trials."""
     page.goto(HOME + "#certificates")
@@ -429,6 +457,8 @@ def exercise(browser, width):
     check_tls_groups(page)
     fits()
     check_certificates(page)
+    fits()
+    check_browser_signatures(page)
     fits()
     page.goto(HOME)
     expect(page.locator("#probe")).to_be_visible()

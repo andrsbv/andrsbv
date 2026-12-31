@@ -59,6 +59,27 @@ def key_cases():
     return cases
 
 
+def jwt_cases():
+    """Group the two Vite modes and preserve unsupported imports as missing."""
+    with (ROOT / "projects/jwt-browser/results.csv").open(encoding="ascii") as f:
+        rows = list(csv.DictReader(f))
+    versions = ("143.0.7499.0", "158.0.8127.0")
+    cases = {}
+    for algorithm in ("Ed25519", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87"):
+        cases[algorithm] = []
+        for version in versions:
+            pair = [r for r in rows if r["chromium"] == version and r["algorithm"] == algorithm]
+            assert sorted(r["mode"] for r in pair) == ["dev", "preview"]
+            for r in pair:
+                n, yes, pending = (int(r[k]) for k in ("trials", "verified", "unsupported"))
+                assert n == 5 and yes + pending == n and min(yes, pending) >= 0
+            available = sum(int(r["verified"]) for r in pair)
+            assert available in (0, 10) and (algorithm != "Ed25519" or available == 10)
+            cases[algorithm].append([available or None, 10])
+    assert len(rows) == 16
+    return cases
+
+
 def certificate_cases():
     """Keep all 16 issuer/subject pairs in sync with the four X.509 readers."""
     names = ("ecdsa", "mldsa44", "mldsa65", "mldsa87")
@@ -132,7 +153,7 @@ def security_previews(page):
     for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results),
                        ("nvCases", connector_cases()), ("edgePair", histogram_pair()),
                        ("keyCases", key_cases()), ("zuulCases", zuul_cases()),
-                       ("certificateCases", certificate_cases())):
+                       ("jwtCases", jwt_cases()), ("certificateCases", certificate_cases())):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1

@@ -1,0 +1,164 @@
+diff --git a/tests/util/util.ts b/tests/util/util.ts
+index 9fd8842..3f5f35f 100644
+--- a/tests/util/util.ts
++++ b/tests/util/util.ts
+@@ -3,7 +3,7 @@
+  */
+
+ import { createSign, generateKeyPairSync, KeyObject, sign } from "crypto";
+-import { Jwk } from "../../src/jwk";
++import { Jwk, MlDsaAlgorithm } from "../../src/jwk";
+
+ /** RSA keypair with its various manifestations as properties, for use in automated tests */
+ export interface KeyPair {
+@@ -109,7 +109,7 @@ enum JwtSignatureAlgorithmHashNames {
+ }
+
+ type JwtSignatureAlgorithm =
+-  keyof typeof JwtSignatureAlgorithmHashNames | "EdDSA";
++  keyof typeof JwtSignatureAlgorithmHashNames | "EdDSA" | MlDsaAlgorithm;
+
+ /**
+  * Create a signed JWT with the given header and payload.
+@@ -141,7 +141,12 @@ export function signJwt(
+   ].join(".");
+   let signature: Buffer;
+   const alg = (header.alg as JwtSignatureAlgorithm) ?? "RS256";
+-  if (alg === "EdDSA") {
++  if (
++    alg === "EdDSA" ||
++    alg === "ML-DSA-44" ||
++    alg === "ML-DSA-65" ||
++    alg === "ML-DSA-87"
++  ) {
+     signature = sign(null, Buffer.from(toSign), privateKey);
+   } else {
+     // eslint-disable-next-line security/detect-object-injection
+diff --git a/tests/vite-app/cypress/e2e/unittests.cy.ts b/tests/vite-app/cypress/e2e/unittests.cy.ts
+index f844012..3f4829a 100644
+--- a/tests/vite-app/cypress/e2e/unittests.cy.ts
++++ b/tests/vite-app/cypress/e2e/unittests.cy.ts
+@@ -1,5 +1,9 @@
+ /// <reference types="cypress" />
+ import { JwtVerifier } from "aws-jwt-verify";
++import { mlDsaAlgorithms } from "aws-jwt-verify/jwk";
++import exampleJwks from "../fixtures/example-JWKS.json";
++import exampleTokens from "../fixtures/example-token-data.json";
++import msTokens from "../fixtures/ms-token-data.json";
+ import {
+   JwtExpiredError,
+   JwtNotBeforeError,
+@@ -7,7 +11,8 @@ import {
+   JwtInvalidAudienceError,
+   JwtInvalidSignatureError,
+ } from "aws-jwt-verify/error";
+-import {
++
++const {
+   ISSUER,
+   AUDIENCE,
+   JWKSURI,
+@@ -17,16 +22,12 @@ import {
+   VALID_TOKEN_ES256_PADDED,
+   VALID_TOKEN_ES512,
+   VALID_TOKEN_Ed25519,
++  VALID_TOKENS_ML_DSA,
+   // VALID_TOKEN_Ed448,
+   EXPIRED_TOKEN,
+   NOT_YET_VALID_TOKEN,
+-} from "../fixtures/example-token-data.json";
+-import {
+-  MS_ISSUER,
+-  MS_AUDIENCE,
+-  MS_JWKSURI,
+-  MS_INVALID_KID_TOKEN,
+-} from "../fixtures/ms-token-data.json";
++} = exampleTokens;
++const { MS_ISSUER, MS_AUDIENCE, MS_JWKSURI, MS_INVALID_KID_TOKEN } = msTokens;
+
+ describe("unit tests", () => {
+   const INVALID_ISSUER = "https://example.org";
+@@ -93,6 +94,41 @@ describe("unit tests", () => {
+     expect(payload).to.exist;
+   });
+
++  for (const alg of mlDsaAlgorithms) {
++    it(`valid token - ${alg}`, async function () {
++      const jwk = exampleJwks.keys.find((key) => key.alg === alg);
++      const fixture = VALID_TOKENS_ML_DSA.find((entry) => entry.alg === alg);
++      if (!jwk || !fixture) throw new Error(`Missing ${alg} fixture`);
++
++      expect(jwk.kty).to.equal("AKP");
++
++      // Only skip when the browser lacks the algorithm. A bad fixture
++      // or a failure in the verifier should still fail the test.
++      try {
++        await crypto.subtle.importKey("jwk", jwk, { name: alg }, false, [
++          "verify",
++        ]);
++      } catch (err) {
++        if (err instanceof DOMException && err.name === "NotSupportedError") {
++          this.skip();
++        }
++        throw err;
++      }
++
++      const verifier = JwtVerifier.create({
++        issuer: ISSUER,
++        audience: AUDIENCE,
++        jwksUri: JWKSURI,
++      });
++      const payload = await verifier.verify(fixture.token);
++      expect(payload).to.include({
++        iss: ISSUER,
++        aud: AUDIENCE,
++        sub: "TEST DATA",
++      });
++    });
++  }
++
+   // Note: Ed448 is not yet supported in chrome nor firefox
+   // it("valid token - Ed448", async () => {
+   //   const verifier = JwtVerifier.create({
+diff --git a/tests/vite-app/util/generateExampleTokens.ts b/tests/vite-app/util/generateExampleTokens.ts
+index 3dfdb2a..a6e1460 100644
+--- a/tests/vite-app/util/generateExampleTokens.ts
++++ b/tests/vite-app/util/generateExampleTokens.ts
+@@ -1,6 +1,7 @@
+ /* eslint-disable security/detect-non-literal-fs-filename */
+ import { generateKeyPair, signJwt } from "../../util/util";
+-import { randomUUID } from "crypto";
++import { generateKeyPairSync, randomUUID } from "crypto";
++import { mlDsaAlgorithms, Jwk, MlDsaAlgorithm } from "aws-jwt-verify/jwk";
+ import { writeFileSync, existsSync, mkdirSync } from "fs";
+ import { join } from "path";
+
+@@ -73,6 +74,7 @@ const tokendata = {
+   VALID_TOKEN_ES512: "",
+   VALID_TOKEN_Ed25519: "",
+   VALID_TOKEN_Ed448: "",
++  VALID_TOKENS_ML_DSA: [] as { alg: MlDsaAlgorithm; token: string }[],
+ };
+
+ const main = async () => {
+@@ -110,6 +112,20 @@ const main = async () => {
+     keys: [jwk, jwkWithoutAlg, jwkEs256, jwkEs512, jwkEd25519, jwkEd448],
+   };
+
++  for (const alg of mlDsaAlgorithms) {
++    // The browser test job runs on Node 24. The Node 20 types lack ML-DSA.
++    const { privateKey, publicKey } = generateKeyPairSync(
++      alg.toLowerCase() as never
++    );
++    const kid = randomUUID();
++    const jwk = publicKey.export({ format: "jwk" }) as Jwk;
++    jwks.keys.push({ ...jwk, kid, alg, use: "sig" });
++    tokendata.VALID_TOKENS_ML_DSA.push({
++      alg,
++      token: signJwt({ alg, kid }, validTokenPayload, privateKey),
++    });
++  }
++
+   const jwtHeader = { kid: jwk.kid, alg: "RS256" };
+   const jwtHeaderForJwkWithoutAlg = { kid: jwkWithoutAlg.kid, alg: "RS256" };
+   const jwtHeaderEs256 = { kid: jwkEs256.kid, alg: "ES256" };

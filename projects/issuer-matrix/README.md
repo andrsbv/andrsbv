@@ -49,3 +49,30 @@ python3 replay.py "$work/cfssl" "$work/ct"
 I repeated the run with fresh keys on clean checkouts. The CSV also matched when running `GOFIPS140=latest GODEBUG=fips140=on python3 replay.py "$work/cfssl" "$work/ct"`. These settings apply to the Go builds. OpenSSL used its ordinary configuration.
 
 The script checks both Git revisions and compares the complete output with [results.csv](results.csv). If the CFSSL branch advances, fetch and check out the pinned commit `3707cb7fa97cfe973047c9b9250ae995a04bc586` in that clone. Use `--write` only to record a new complete run.
+
+## DER ASCII
+
+An ML-DSA-87 signature can put more than 9,000 characters on one line of a certificate dump. [My patch for google/der-ascii #33](https://github.com/google/der-ascii/pull/33) adds `der2ascii -wrap-hex`. Each line holds a complete hex literal of up to 32 bytes. The existing assembler already joins adjacent literals.
+
+I reused the issuer matrix to produce 80 leaf certificates, 20 root certificates and 20 public keys. OpenSSL generated another 15 ML-KEM public keys, five per parameter set. For all **135 inputs**, the proposed tool's default text matched the original exactly. The original `ascii2der` recovered every input byte from both layouts in **270/270 round trips**.
+
+| Local example | Longest line by default | With wrapping |
+| --- | ---: | ---: |
+| ML-DSA-44 issuer and leaf | 4,864 | 74 |
+| ML-DSA-65 issuer and leaf | 6,642 | 74 |
+| ML-DSA-87 issuer and leaf | 9,278 | 74 |
+| ML-KEM-768 public key | 2,392 | 70 |
+
+Lengths count ASCII bytes including indentation and excluding line endings. These are observations from five fresh sets. The option limits the payload per hex literal. Nesting, quoted text and other syntax can still produce longer lines.
+
+[Replay code](wrap.py) · [Counts for all 27 groups](wrap.csv) · [Original request](https://github.com/google/der-ascii/issues/26)
+
+The commands below use the CFSSL checkout from the previous section, Go 1.27.5 and OpenSSL 3.5.10. The replay builds both formatters and the original assembler from pinned sources, prints the observed lengths and checks the counts against the CSV.
+
+```sh
+git clone -q https://github.com/google/der-ascii.git "$work/original"
+git -C "$work/original" checkout -q --detach 5d9afa7e1c505e66c7864822cafe581c38088e62
+git clone -q --branch der2ascii-wrap-hex https://github.com/andrsbv/der-ascii.git "$work/proposed"
+git -C "$work/proposed" checkout -q --detach f42de4f60de18ad73f0599c4dd6ecabc71019a53
+python3 wrap.py "$work/cfssl" "$work/original" "$work/proposed"
+```

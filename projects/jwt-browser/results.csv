@@ -1,0 +1,17 @@
+chromium,mode,algorithm,trials,verified,unsupported
+143.0.7499.0,dev,Ed25519,5,5,0
+143.0.7499.0,dev,ML-DSA-44,5,0,5
+143.0.7499.0,dev,ML-DSA-65,5,0,5
+143.0.7499.0,dev,ML-DSA-87,5,0,5
+143.0.7499.0,preview,Ed25519,5,5,0
+143.0.7499.0,preview,ML-DSA-44,5,0,5
+143.0.7499.0,preview,ML-DSA-65,5,0,5
+143.0.7499.0,preview,ML-DSA-87,5,0,5
+158.0.8127.0,dev,Ed25519,5,5,0
+158.0.8127.0,dev,ML-DSA-44,5,5,0
+158.0.8127.0,dev,ML-DSA-65,5,5,0
+158.0.8127.0,dev,ML-DSA-87,5,5,0
+158.0.8127.0,preview,Ed25519,5,5,0
+158.0.8127.0,preview,ML-DSA-44,5,5,0
+158.0.8127.0,preview,ML-DSA-65,5,5,0
+158.0.8127.0,preview,ML-DSA-87,5,5,0
