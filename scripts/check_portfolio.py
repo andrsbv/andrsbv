@@ -4,6 +4,8 @@ from hashlib import sha256
 from urllib.parse import parse_qs, urlsplit
 import json
 from pathlib import Path
+from statistics import median
+from itertools import product
 import shutil
 
 from playwright.sync_api import sync_playwright, expect
@@ -109,9 +111,52 @@ def check_tls_groups(page):
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 
+def check_quic(page, width):
+    page.goto(HOME + "#quic")
+    expect(page.locator('#quic .actions a[href$="/issues/3493#issuecomment-8248248483"]')).to_be_visible()
+    with (STUDIES.parent / "quic-ml-dsa/results.csv").open(encoding="ascii") as stream:
+        trials = list(csv.DictReader(stream))
+    assert len(trials) == 1280
+    table = page.locator("#quicLab td")
+    swap = page.locator("#qSwap")
+    expect(table).to_have_text(["40 ms", "20 ms", "40 ms", "20 ms"])
+    swap.press("Enter")
+    expect(table).to_have_text(["20 ms", "20 ms", "40 ms", "40 ms"])
+    expect(page.locator("#qScore")).to_contain_text("ML-DSA-65 → P-256")
+    swap.click()
+
+    def byte_range(values):
+        lo, hi = min(values), max(values)
+        return (f"{lo:,}" if lo == hi else f"{lo:,}–{hi:,}") + " B"
+
+    algorithms = ("P-256", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87")
+    variants = product(algorithms, algorithms, ("X25519", "X25519MLKEM768"), ("20", "80"))
+    if width != 1366:
+        variants = [("ML-DSA-87", "ML-DSA-87", "X25519MLKEM768", "80"),
+                    ("P-256", "ML-DSA-65", "X25519MLKEM768", "20")]
+    for ca, leaf, group, rtt in variants:
+        for field, value in zip(("qIssuer", "qLeaf", "qGroup", "qRTT"), (ca, leaf, group, rtt)):
+            page.locator("#" + field).select_option(value)
+        assert swap.is_disabled() == (ca == leaf)
+        expected, sizes = [], []
+        for chain in ("direct", "intermediate"):
+            rows = [r for r in trials if (r["issuer"], r["leaf"], r["group"], r["rtt_ms"], r["chain"])
+                    == (ca, leaf, group, rtt, chain)]
+            sizes.append(" + ".join(byte_range([int(r[k]) for r in rows])
+                                   for k in ("der_bytes", "signature_bytes")))
+            for initial in ("1200", "1280"):
+                times = [int(r["dial_us"]) for r in rows if r["initial_size"] == initial]
+                assert len(times) == 5
+                expected.append(f"{median(times) / 1000:g} ms")
+        expect(table).to_have_text(expected)
+        expect(page.locator(".qLabel span")).to_have_text(sizes)
+        assert page.locator("#quicLab").evaluate(
+            "node => [...node.querySelectorAll('th,td,.qTrack')].every(el => el.scrollWidth <= el.clientWidth + 1)")
+
+
 def check_browser_signatures(page):
     page.goto(HOME + "#jwt-browser")
-    expect(page.locator('#jwt-browser a[href$="/issues/304"]')).to_be_visible()
+    expect(page.locator('#jwt-browser a[href$="/issues/304#issuecomment-8248248685"]')).to_be_visible()
     expect(page.locator('#certificates a[href$="/pull/33"]')).to_have_count(1)
     with (STUDIES.parent / "jwt-browser/results.csv").open(encoding="ascii") as f:
         rows = list(csv.DictReader(f))
@@ -457,6 +502,8 @@ def exercise(browser, width):
     check_tls_groups(page)
     fits()
     check_certificates(page)
+    fits()
+    check_quic(page, width)
     fits()
     check_browser_signatures(page)
     fits()

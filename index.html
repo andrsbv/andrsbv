@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-V8CvPECmnk8OrVHyHdQyE4+PqVOTkAfwsg6PsHfjMio='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-MHS3Lk2aLRgAIg3Rg8laoZfOZ5pahefKvfQGRjHVKDE='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -532,6 +532,46 @@ details .actions{margin-top:10px}
  #zuulLab label,#zuulLab select{font-size:13px}
  #zuulLab th,#zuulLab td,#zuulLab thead th{font-size:12px}
 }
+#quicLab{padding:clamp(15px,2.4vw,26px)}
+#quicLab label{display:grid;gap:6px;font-size:14px;color:#cbdee6}
+#quicLab select,#qSwap{color:var(--ink);background:var(--white);border:0;border-radius:0;min-height:43px;min-width:0;width:100%;padding:6px;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+#qSwap{background:#b1efdb;padding-inline:14px}
+#qSwap:disabled{background:#53707c;color:#dcebef;cursor:default}
+#qSwap:enabled:hover{background:#ffd4df}
+.qControls{display:grid;grid-template-columns:1fr auto 1fr 1.35fr .76fr;align-items:end;gap:9px}
+.qData{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,.88fr);gap:clamp(20px,3vw,32px);margin:24px 0 14px}
+.qData h4{font:700 16px "DM Sans",sans-serif;margin:0 0 12px;color:#f4fafb}
+.qLabel{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:3px 8px;margin-top:12px;font-size:14px}
+.qLabel span{color:#b1efdb;font-variant-numeric:tabular-nums}
+.qLabel b{font-weight:500;color:#ffb5c5}
+.qTrack{display:flex;height:12px;background:#2c4b5b;margin:6px 0 0}
+.qTrack i{background:#b1efdb}
+.qTrack i+i{background:#ffb5c5}
+.qData table{border-collapse:collapse;width:100%;line-height:1.3;font-variant-numeric:tabular-nums}
+.qData :is(th,td){padding:9px 2px;text-align:right}
+.qData th{font-size:14px;color:#d2e4eb;font-weight:500}
+.qData th:first-child{text-align:left}
+.qData tbody tr{border-top:1px solid #516d78}
+.qData td{font-weight:700;color:#f6fbfd}
+.qData td[data-one]{color:#b1efdb}
+#qScore{display:block;font-size:16px;border-top:1px solid #516d78;padding-top:14px;color:#f6fbfd}
+#quicLab .tlsNote{margin-top:7px}
+@media(max-width:980px){
+ .qControls{grid-template-columns:1fr 1fr auto 1fr 1fr}
+ .qControls label:first-child{grid-column:1/3}
+ .qControls label:nth-child(3){grid-column:4/6}
+ .qControls label:nth-child(4){grid-column:1/4}
+ .qControls label:last-child{grid-column:4/6}
+ .qData{grid-template-columns:1fr}
+}
+@media(max-width:550px){
+ #quicLab{padding:15px 11px}
+ #quicLab select,#qSwap{font-size:13px;padding-inline:3px}
+ #qSwap{padding-inline:8px}
+ .qControls{gap:7px 5px}
+ #quicLab label,.qData th,.qLabel{font-size:13px}
+ .qData td,#qScore{font-size:14px}
+}
 #issuerLab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(21px,2.3vw,35px);padding:clamp(15px,1.8vw,25px);font-size:15px}
 #issuerLab table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 #issuerLab .matrixHeader{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:42px}
@@ -751,7 +791,7 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#jwt-browser">AWS JWTs</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#quic">QUIC timing</a><a href="#jwt-browser">AWS JWTs</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
@@ -808,6 +848,43 @@ details .actions{margin-top:10px}
         <p>Printing a certificate with an ML-DSA-87 issuer and leaf produced a 9,278-character line. My <a href="https://github.com/google/der-ascii/pull/33">DER ASCII patch</a> brought the longest line down to 74 characters. The original assembler recovered every byte in <a href="https://github.com/andrsbv/andrsbv/tree/main/projects/issuer-matrix#der-ascii">270 round trips</a>.</p>
         <div class="actions"><a href="https://github.com/cloudflare/cfssl/pull/1492">Read the Cloudflare PR</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/issuer-matrix">Reproduce the study</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/issuer-matrix/results.csv">See all 64 results</a></div>
       </section>
+      <section id="quic" aria-labelledby="quicTitle">
+        <div class="statusline"><h3 id="quicTitle">QUIC · Can a smaller certificate take longer?</h3><span>1,280 handshakes</span></div>
+        <p>An <a href="https://github.com/aws/s2n-quic/issues/3493#issuecomment-8248248483">AWS s2n-quic discussion</a> prompted me to test quic-go on a simulated link. The issuer signs the certificate. The leaf key signs the TLS handshake. Swap them and watch what happens to the time in the 1,200-byte column.</p>
+        <div class="study" id="quicLab" hidden>
+          <div class="qControls">
+            <label>Issuer<select id="qIssuer"></select></label>
+            <button id="qSwap" type="button" aria-label="Swap QUIC issuer and leaf">Swap</button>
+            <label>Leaf<select id="qLeaf"></select></label>
+            <label>Key exchange<select id="qGroup"><option>X25519MLKEM768</option><option>X25519</option></select></label>
+            <label>Link RTT<select id="qRTT"><option value="20">20 ms</option><option value="80">80 ms</option></select></label>
+          </div>
+          <div class="qData">
+            <div>
+              <h4>Certificate and signature sizes</h4>
+              <div class="qLabel">Leaf only<span></span></div>
+              <div class="qTrack" aria-hidden="true"><i></i><i></i></div>
+              <div class="qLabel">With intermediate<span></span></div>
+              <div class="qTrack" aria-hidden="true"><i></i><i></i></div>
+              <div class="tlsNote">Certificate DER in green, handshake signature in pink. Both bars keep the same scale when you swap keys.</div>
+            </div>
+            <div>
+              <h4>Median client connection time</h4>
+              <table aria-label="Median client dial time by initial packet size">
+                <thead><tr><th scope="col">Chain</th><th scope="col">1,200 B</th><th scope="col">1,280 B</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Leaf only</th><td></td><td></td></tr>
+                  <tr><th scope="row">With intermediate</th><td></td><td></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <output id="qScore" aria-live="polite" aria-atomic="true"></output>
+          <div class="tlsNote">Each time covers five trials at the indicated initial packet size. Both endpoints use the same setting. RTT is one round trip on the simulated link.</div>
+        </div>
+        <p>All 1,280 connections verified the expected chain. The simulation measures time on a lossless virtual link and excludes CPU cost. The two byte counts cover only the certificates and the handshake signature.</p>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/quic-ml-dsa">Reproduce in Go</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/quic-ml-dsa/results.csv">Inspect all 1,280 trials</a><a href="https://github.com/aws/s2n-quic/issues/3493#issuecomment-8248248483">AWS discussion</a></div>
+      </section>
       <section id="jwt-browser" aria-labelledby="jwtTitle">
         <div class="statusline"><h3 id="jwtTitle">AWS · Can a browser verify an ML-DSA token?</h3><span>Issue 304</span></div>
         <p>I ran the Vite app from <a href="https://github.com/awslabs/aws-jwt-verify/pull/300">AWS JWT Verify PR #300</a> in two Chromium builds. I used five fresh sets of tokens, each in development and preview. Chromium 143 stopped at public key import for ML-DSA. Chromium 158 verified all 30.</p>
@@ -823,7 +900,7 @@ details .actions{margin-top:10px}
           </div>
         </div>
         <p>The recorded tests use the proposed AWS verifier with locally signed JWTs. The live column tests the browser API alone, including a public key export and import.</p>
-        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/jwt-browser">Repeat the experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/jwt-browser/browser.patch">Read the test patch</a><a href="https://github.com/awslabs/aws-jwt-verify/issues/304">AWS issue #304</a></div>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/jwt-browser">Repeat the experiment</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/jwt-browser/browser.patch">Read the test patch</a><a href="https://github.com/awslabs/aws-jwt-verify/issues/304#issuecomment-8248248685">AWS browser results</a></div>
       </section>
       <section id="keys" aria-labelledby="keysTitle">
         <div class="statusline"><h3 id="keysTitle">Can the same key survive a file export?</h3><span>Independent study</span></div>
@@ -1098,6 +1175,51 @@ details .actions{margin-top:10px}
       return row;
     }
     const jwtCases = {"Ed25519":[[10,10],[10,10]],"ML-DSA-44":[[null,10],[10,10]],"ML-DSA-65":[[null,10],[10,10]],"ML-DSA-87":[[null,10],[10,10]]};
+    const quicCases = {"P-256/P-256/X25519/20":[[402,403,70,72,20000,20000],[773,775,70,72,20000,20000]],"P-256/P-256/X25519/80":[[402,403,70,72,80000,80000],[773,775,70,72,80000,80000]],"P-256/P-256/X25519MLKEM768/20":[[402,403,70,72,20000,20000],[773,775,70,72,20000,20000]],"P-256/P-256/X25519MLKEM768/80":[[402,403,70,72,80000,80000],[773,775,71,72,80000,80000]],"P-256/ML-DSA-44/X25519/20":[[1644,1645,2420,2420,40000,40000],[2017,2018,2420,2420,40000,40000]],"P-256/ML-DSA-44/X25519/80":[[1644,1645,2420,2420,160000,160000],[2017,2018,2420,2420,160000,160000]],"P-256/ML-DSA-44/X25519MLKEM768/20":[[1644,1645,2420,2420,20000,20000],[2017,2018,2420,2420,20000,20000]],"P-256/ML-DSA-44/X25519MLKEM768/80":[[1644,1645,2420,2420,80000,80000],[2017,2018,2420,2420,80000,80000]],"P-256/ML-DSA-65/X25519/20":[[2284,2286,3309,3309,40000,40000],[2657,2658,3309,3309,40000,40000]],"P-256/ML-DSA-65/X25519/80":[[2284,2286,3309,3309,160000,160000],[2657,2658,3309,3309,160000,160000]],"P-256/ML-DSA-65/X25519MLKEM768/20":[[2284,2286,3309,3309,40000,20000],[2657,2658,3309,3309,40000,20000]],"P-256/ML-DSA-65/X25519MLKEM768/80":[[2284,2286,3309,3309,160000,80000],[2657,2658,3309,3309,160000,80000]],"P-256/ML-DSA-87/X25519/20":[[2924,2925,4627,4627,40000,40000],[3297,3299,4627,4627,40000,40000]],"P-256/ML-DSA-87/X25519/80":[[2924,2925,4627,4627,160000,160000],[3297,3299,4627,4627,160000,160000]],"P-256/ML-DSA-87/X25519MLKEM768/20":[[2924,2925,4627,4627,40000,40000],[3297,3299,4627,4627,40000,40000]],"P-256/ML-DSA-87/X25519MLKEM768/80":[[2924,2925,4627,4627,160000,160000],[3297,3299,4627,4627,160000,160000]],"ML-DSA-44/P-256/X25519/20":[[2755,2755,70,72,20000,20000],[6723,6723,70,72,40000,40000]],"ML-DSA-44/P-256/X25519/80":[[2755,2755,70,72,80000,80000],[6723,6723,70,72,160000,160000]],"ML-DSA-44/P-256/X25519MLKEM768/20":[[2755,2755,70,72,20000,20000],[6723,6723,69,72,40000,40000]],"ML-DSA-44/P-256/X25519MLKEM768/80":[[2755,2755,70,72,80000,80000],[6723,6723,70,72,160000,160000]],"ML-DSA-44/ML-DSA-44/X25519/20":[[3998,3998,2420,2420,40000,40000],[7966,7966,2420,2420,40000,40000]],"ML-DSA-44/ML-DSA-44/X25519/80":[[3998,3998,2420,2420,160000,160000],[7966,7966,2420,2420,160000,160000]],"ML-DSA-44/ML-DSA-44/X25519MLKEM768/20":[[3998,3998,2420,2420,40000,40000],[7966,7966,2420,2420,40000,40000]],"ML-DSA-44/ML-DSA-44/X25519MLKEM768/80":[[3998,3998,2420,2420,160000,160000],[7966,7966,2420,2420,160000,160000]],"ML-DSA-44/ML-DSA-65/X25519/20":[[4638,4638,3309,3309,40000,40000],[8606,8606,3309,3309,40000,40000]],"ML-DSA-44/ML-DSA-65/X25519/80":[[4638,4638,3309,3309,160000,160000],[8606,8606,3309,3309,160000,160000]],"ML-DSA-44/ML-DSA-65/X25519MLKEM768/20":[[4638,4638,3309,3309,40000,40000],[8606,8606,3309,3309,40000,40000]],"ML-DSA-44/ML-DSA-65/X25519MLKEM768/80":[[4638,4638,3309,3309,160000,160000],[8606,8606,3309,3309,160000,160000]],"ML-DSA-44/ML-DSA-87/X25519/20":[[5278,5278,4627,4627,40000,40000],[9246,9246,4627,4627,40000,40000]],"ML-DSA-44/ML-DSA-87/X25519/80":[[5278,5278,4627,4627,160000,160000],[9246,9246,4627,4627,160000,160000]],"ML-DSA-44/ML-DSA-87/X25519MLKEM768/20":[[5278,5278,4627,4627,40000,40000],[9246,9246,4627,4627,40000,40000]],"ML-DSA-44/ML-DSA-87/X25519MLKEM768/80":[[5278,5278,4627,4627,160000,160000],[9246,9246,4627,4627,160000,160000]],"ML-DSA-65/P-256/X25519/20":[[3644,3644,70,72,40000,40000],[9141,9141,70,72,40000,40000]],"ML-DSA-65/P-256/X25519/80":[[3644,3644,70,72,160000,160000],[9141,9141,70,72,160000,160000]],"ML-DSA-65/P-256/X25519MLKEM768/20":[[3644,3644,70,72,20000,20000],[9141,9141,70,72,40000,40000]],"ML-DSA-65/P-256/X25519MLKEM768/80":[[3644,3644,70,72,80000,80000],[9141,9141,70,72,160000,160000]],"ML-DSA-65/ML-DSA-44/X25519/20":[[4887,4887,2420,2420,40000,40000],[10384,10384,2420,2420,40000,40000]],"ML-DSA-65/ML-DSA-44/X25519/80":[[4887,4887,2420,2420,160000,160000],[10384,10384,2420,2420,160000,160000]],"ML-DSA-65/ML-DSA-44/X25519MLKEM768/20":[[4887,4887,2420,2420,40000,40000],[10384,10384,2420,2420,40000,40000]],"ML-DSA-65/ML-DSA-44/X25519MLKEM768/80":[[4887,4887,2420,2420,160000,160000],[10384,10384,2420,2420,160000,160000]],"ML-DSA-65/ML-DSA-65/X25519/20":[[5527,5527,3309,3309,40000,40000],[11024,11024,3309,3309,40000,40000]],"ML-DSA-65/ML-DSA-65/X25519/80":[[5527,5527,3309,3309,160000,160000],[11024,11024,3309,3309,160000,160000]],"ML-DSA-65/ML-DSA-65/X25519MLKEM768/20":[[5527,5527,3309,3309,40000,40000],[11024,11024,3309,3309,40000,40000]],"ML-DSA-65/ML-DSA-65/X25519MLKEM768/80":[[5527,5527,3309,3309,160000,160000],[11024,11024,3309,3309,160000,160000]],"ML-DSA-65/ML-DSA-87/X25519/20":[[6167,6167,4627,4627,40000,40000],[11664,11664,4627,4627,41000,41000]],"ML-DSA-65/ML-DSA-87/X25519/80":[[6167,6167,4627,4627,160000,160000],[11664,11664,4627,4627,162500,161250]],"ML-DSA-65/ML-DSA-87/X25519MLKEM768/20":[[6167,6167,4627,4627,40000,40000],[11664,11664,4627,4627,40000,40000]],"ML-DSA-65/ML-DSA-87/X25519MLKEM768/80":[[6167,6167,4627,4627,160000,160000],[11664,11664,4627,4627,160000,160000]],"ML-DSA-87/P-256/X25519/20":[[4962,4962,71,72,40000,40000],[12417,12417,71,72,40000,40000]],"ML-DSA-87/P-256/X25519/80":[[4962,4962,70,72,160000,160000],[12417,12417,70,72,160000,160000]],"ML-DSA-87/P-256/X25519MLKEM768/20":[[4962,4962,70,72,20000,20000],[12417,12417,70,72,40000,40000]],"ML-DSA-87/P-256/X25519MLKEM768/80":[[4962,4962,70,72,80000,80000],[12417,12417,70,72,160000,160000]],"ML-DSA-87/ML-DSA-44/X25519/20":[[6205,6205,2420,2420,40000,40000],[13660,13660,2420,2420,41000,41000]],"ML-DSA-87/ML-DSA-44/X25519/80":[[6205,6205,2420,2420,160000,160000],[13660,13660,2420,2420,162500,161250]],"ML-DSA-87/ML-DSA-44/X25519MLKEM768/20":[[6205,6205,2420,2420,40000,40000],[13660,13660,2420,2420,40000,40000]],"ML-DSA-87/ML-DSA-44/X25519MLKEM768/80":[[6205,6205,2420,2420,160000,160000],[13660,13660,2420,2420,160000,160000]],"ML-DSA-87/ML-DSA-65/X25519/20":[[6845,6845,3309,3309,40000,40000],[14300,14300,3309,3309,41000,41000]],"ML-DSA-87/ML-DSA-65/X25519/80":[[6845,6845,3309,3309,160000,160000],[14300,14300,3309,3309,163750,162500]],"ML-DSA-87/ML-DSA-65/X25519MLKEM768/20":[[6845,6845,3309,3309,40000,40000],[14300,14300,3309,3309,41000,40000]],"ML-DSA-87/ML-DSA-65/X25519MLKEM768/80":[[6845,6845,3309,3309,160000,160000],[14300,14300,3309,3309,161250,160000]],"ML-DSA-87/ML-DSA-87/X25519/20":[[7485,7485,4627,4627,40000,40000],[14940,14940,4627,4627,42000,41000]],"ML-DSA-87/ML-DSA-87/X25519/80":[[7485,7485,4627,4627,160000,160000],[14940,14940,4627,4627,166250,163750]],"ML-DSA-87/ML-DSA-87/X25519MLKEM768/20":[[7485,7485,4627,4627,40000,40000],[14940,14940,4627,4627,41000,41000]],"ML-DSA-87/ML-DSA-87/X25519MLKEM768/80":[[7485,7485,4627,4627,160000,160000],[14940,14940,4627,4627,163750,161250]]};
+    const qInputs = ["qIssuer","qLeaf","qGroup","qRTT"].map(byId);
+    const [qIssuer,qLeaf] = qInputs;
+    for (const label of Object.values(certLabels)) {
+      qIssuer.add(new Option(label));
+      qLeaf.add(new Option(label));
+    }
+    qIssuer.value = "P-256";
+    qLeaf.value = "ML-DSA-65";
+    const qLabels = byId("quicLab").querySelectorAll(".qLabel span");
+    const qBars = byId("quicLab").querySelectorAll(".qTrack");
+    const qRows = byId("quicLab").querySelectorAll("tbody tr");
+    const qBytes = (lo, hi) => lo.toLocaleString("en-US") + (hi === lo ? "" : "–" + hi.toLocaleString("en-US"));
+    function drawQuic() {
+      const selected = qInputs.map(s => s.value);
+      const paths = quicCases[selected.join("/")];
+      const rtt = Number(selected[3]);
+      const [ca,leaf,group,delay] = selected;
+      const reverse = quicCases[[leaf,ca,group,delay].join("/")];
+      const scale = Math.max(...paths.concat(reverse).map(row => row[1] + row[3]));
+      byId("qSwap").disabled = qIssuer.value === qLeaf.value;
+      paths.forEach(([d0,d1,s0,s1,...times], i) => {
+        const signature = document.createElement("b");
+        signature.textContent = qBytes(s0,s1) + " B";
+        qLabels[i].replaceChildren(qBytes(d0,d1) + " B + ",signature);
+        qBars[i].children[0].style.width = (d1/scale*100) + "%";
+        qBars[i].children[1].style.width = (s1/scale*100) + "%";
+        times.forEach((us,j) => {
+          const cell = qRows[i].cells[j+1];
+          cell.textContent = us/1000 + " ms";
+          cell.toggleAttribute("data-one", us === rtt*1000);
+        });
+      });
+      const [a,b] = paths[0].slice(4).map(us => us/1000);
+      byId("qScore").textContent = selected[0] + " → " + selected[1] + " with the leaf alone took " +
+        (a === b ? a + " ms at both sizes." : a + " ms at 1,200 bytes and " + b + " ms at 1,280 bytes.");
+    }
+    for (const input of qInputs) input.onchange = drawQuic;
+    byId("qSwap").onclick = () => {
+      [qIssuer.value,qLeaf.value] = [qLeaf.value,qIssuer.value];
+      drawQuic();
+    };
+    drawQuic();
+    byId("quicLab").hidden = false;
+
     const liveCells = new Map();
     for (const [algorithm, builds] of Object.entries(jwtCases)) {
       const row = addRow("jwtLabTable", algorithm);
