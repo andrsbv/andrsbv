@@ -11,6 +11,7 @@ import re
 
 from nvidia_previews import connector_cases, histogram_pair
 from profile_figure import draw
+from quic_preview import cases as quic_cases
 from ssm_preview import sync as sync_ssm, zuul_cases
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -153,7 +154,8 @@ def security_previews(page):
     for name, data in (("tlsCounts", counts), ("pqCases", sizes), ("jwsResults", results),
                        ("nvCases", connector_cases()), ("edgePair", histogram_pair()),
                        ("keyCases", key_cases()), ("zuulCases", zuul_cases()),
-                       ("jwtCases", jwt_cases()), ("certificateCases", certificate_cases())):
+                       ("quicCases", quic_cases()), ("jwtCases", jwt_cases()),
+                       ("certificateCases", certificate_cases())):
         line = f"    const {name} = " + json.dumps(data, separators=(",", ":")) + ";"
         page, number = re.subn(r"^    const " + name + r" = .+;$", line, page, flags=re.M)
         assert number == 1
