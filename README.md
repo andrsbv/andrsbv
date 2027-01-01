@@ -8,6 +8,7 @@ I study computer science at **ESPOL**. I test post-quantum TLS, signature verifi
 
 | Project | Proposed change | Reproduce it |
 | --- | --- | --- |
+| [Google Cloud · AlloyDB #808](https://github.com/GoogleCloudPlatform/alloydb-java-connector/pull/808) | Skip Conscrypt for Java 25 updates starting at 25.0.5. Across **48 local TLS handshakes**, only one provider choice changed. Zulu 26.0.2.1 still needed Conscrypt. | [Compare eight runtimes](https://andrsbv.github.io/andrsbv/demos/alloydb-tls.html?v=3b0a2b66ff) · [Repeat the test](projects/alloydb-tls) |
 | [AWS · Session Manager #173](https://github.com/aws/session-manager-plugin/pull/173) | Enable hybrid TLS in the plugin and ssmcli. Across local BoringSSL, OpenSSL and Go servers with hybrid support, selection rose from **0/180 to 180/180**. | [Compare handshakes](https://andrsbv.github.io/andrsbv/demos/ssm-tls.html?v=2af32f5ebc) · [Go + C++](projects/ssm-hybrid-tls) |
 | [Cloudflare · CFSSL #1492](https://github.com/cloudflare/cfssl/pull/1492) | Add ML-DSA signing keys to `multirootca`. I issued **80 certificates** and compared path verification with public key decoding in OpenSSL, two Go versions and Google CT Go. | [Swap issuer and leaf](https://andrsbv.github.io/andrsbv/#certificates) · [Go + Python](projects/issuer-matrix) |
 | [google/der-ascii #33](https://github.com/google/der-ascii/pull/33) | Wrap long hex literals on request. For an ML-DSA-87 certificate, the longest line fell from **9,278 characters to 74**. The original assembler reproduced every byte in 270 round trips. | [Replay with 135 DER inputs](projects/issuer-matrix#der-ascii) |
@@ -21,7 +22,9 @@ I study computer science at **ESPOL**. I test post-quantum TLS, signature verifi
 
 **Post-quantum keys** · After [checking 14 Swift Crypto examples](https://github.com/apple/swift-crypto/pull/511#issuecomment-8113631360), I compared how OpenSSL and Node.js export the same ML-KEM-768 seed. The OpenSSL CLI wrote **2,498 bytes** by default. Node.js wrote **86**. The BoringSSL build I tested read only the shorter encoding. [Compare 40 export paths](https://andrsbv.github.io/andrsbv/#keys) · [Reproduce the results](projects/pq-key-interop)
 
-**NVIDIA** · I [reproduced a label that changed with site order](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500) and [tested both signs of infinity](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8060180596). The label changed in 32 of 64 comparisons on the base and in zero with [Eruditi’s proposed fix](https://github.com/NVIDIA/NVFlare/pull/6135). [Reproduce the comparison](projects/nvidia-checks#nvflare-pr-6135) · [Replay the site swap](https://andrsbv.github.io/andrsbv/#nvflare) · [TLS parser tests](https://andrsbv.github.io/andrsbv/#nvidia)
+**NVIDIA cuQuantum** · The CUDA-Q benchmark computed [8,192 measurements](projects/nvidia-checks#cuda-q-benchmark-results) on two simulated qubits. All 24 calls returned empty results across sampling, expectation and amplitude modes. [Issue #233](https://github.com/NVIDIA/cuQuantum/issues/233)
+
+**NVIDIA NVFlare** · I [reproduced a label that changed with site order](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500) and [tested both signs of infinity](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8060180596). The label changed in 32 of 64 comparisons on the base and in zero with [Eruditi’s proposed fix](https://github.com/NVIDIA/NVFlare/pull/6135). [Reproduce the comparison](projects/nvidia-checks#nvflare-pr-6135) · [Replay the site swap](https://andrsbv.github.io/andrsbv/#nvflare) · [TLS parser tests](https://andrsbv.github.io/andrsbv/#nvidia)
 
 ## Selected work
 

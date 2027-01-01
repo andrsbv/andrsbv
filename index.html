@@ -797,7 +797,7 @@ details .actions{margin-top:10px}
       <section id="ssm" aria-labelledby="ssmTitle">
         <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>PR 173</span></div>
         <p>I ran <strong>600 local TLS handshakes</strong> with the plugin and ssmcli. Swapping X25519 and P-384 changed how Google BoringSSL responded to the original clients. OpenSSL and Go kept their selections. With the patch, all three chose hybrid key exchange whenever available, without a retry.</p>
-        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/pull/173">Read the AWS PR</a></div>
+        <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/pull/173">Read the AWS PR</a><a href="demos/alloydb-tls.html?v=3b0a2b66ff">Compare Java providers in AlloyDB</a></div>
       </section>
       <section id="tls-groups" aria-labelledby="zuulTitle">
         <div class="statusline"><h3 id="zuulTitle">AWS and Zuul · What did the server record?</h3><span>640 local connections</span></div>
@@ -989,7 +989,7 @@ details .actions{margin-top:10px}
           <div class="tlsNote" id="nvGuide">The quotes mark string boundaries. A dot (·) stands for one space. “Unset” leaves the choice to the driver.</div>
         </div>
         <p>I compared the shared base with ksaiharshavinay’s <a href="https://github.com/NVIDIA/auto-ontology/pull/1207">ClickHouse</a> and <a href="https://github.com/NVIDIA/auto-ontology/pull/1213">HeavyDB</a> proposals. The base matched <strong>71 of 94</strong> expectations. The proposals matched <strong>all 94</strong>. I tested configuration parsing offline, without connecting to a database.</p>
-        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/nvidia-checks#tls-options">Repeat the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/nvidia-checks/tls.csv">94 results (CSV)</a></div>
+        <div class="actions"><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/nvidia-checks#tls-options">Repeat the comparison</a><a href="https://github.com/andrsbv/andrsbv/blob/main/projects/nvidia-checks/tls.csv">94 results (CSV)</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/nvidia-checks#cuda-q-benchmark-results">CUDA-Q measurements</a></div>
         <details id="nvflare">
           <summary>NVFlare · Can site order change a histogram?</summary>
           <p>Sites A and B each report 0.25 and 0.75. Site B also reports −∞. Swap the sites to see how NVFlare labels the first bin while keeping all five samples.</p>
