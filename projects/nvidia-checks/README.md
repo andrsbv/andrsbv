@@ -1,6 +1,6 @@
-# Two independent checks on NVIDIA open source projects
+# Independent checks on NVIDIA open source projects
 
-[Try the TLS inputs](https://andrsbv.github.io/andrsbv/#nvidia) · [Swap the sites](https://andrsbv.github.io/andrsbv/#nvflare) · [Reproduction on NVFlare #6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500)
+[CUDA-Q measurements](#cuda-q-benchmark-results) · [Try the TLS inputs](https://andrsbv.github.io/andrsbv/#nvidia) · [Swap the sites](https://andrsbv.github.io/andrsbv/#nvflare) · [Reproduction on NVFlare #6081](https://github.com/NVIDIA/NVFlare/issues/6081#issuecomment-8059488500)
 
 ## TLS options
 
@@ -115,3 +115,36 @@ tests="$work/pr/tests/unit_test/app_opt/statistics/visualization/statistics_visu
 PYTHONPATH="$work/base" python -m pytest -q "$tests"
 PYTHONPATH="$work/pr" python -m pytest -q "$tests"
 ```
+
+## CUDA-Q benchmark results
+
+[Issue #233](https://github.com/NVIDIA/cuQuantum/issues/233) reports missing samples from a distributed run. Can the same behavior be seen without a GPU? I ran the [unmodified CUDA-Q backend](https://github.com/NVIDIA/cuQuantum/blob/5caba3a80881b64a03976e6cd7d379044ec9f446/benchmarks/nv_quantum_benchmarks/backends/backend_cudaq.py#L88-L107) on two simulated qubits with `qpp-cpu`.
+
+All 24 calls returned `{"results": null, "post_results": null, "run_data": {}}`. Immediately before each return, the local variable for the selected mode held a value. Here are the [observations](cudaq_results.json), rounded for display. Each circuit ran twice in each of three modes. Each sampling call requested 1,024 shots.
+
+| Circuit starting at 00 | Counts, first run | Counts, second run | ⟨ZZ⟩ | Amplitude at 00 |
+| --- | --- | --- | ---: | ---: |
+| X on q0 | 10 × 1,024 | 10 × 1,024 | −1 | 0 |
+| X on q1 | 01 × 1,024 | 01 × 1,024 | −1 | 0 |
+| H on q0, then CX from q0 to q1 | 00 × 510, 11 × 514 | 00 × 514, 11 × 510 | 1 | 1/√2 |
+| H, S, H on q0 | 00 × 497, 10 × 527 | 00 × 506, 10 × 518 | 0 | (1+i)/2 |
+
+The first two circuits make a bit-order reversal visible. The Bell state alone would miss it. The last circuit checks whether both components of a complex amplitude survive serialization. The two Bell histograms also show why it matters which repetition gets saved. The [runner](https://github.com/NVIDIA/cuQuantum/blob/5caba3a80881b64a03976e6cd7d379044ec9f446/benchmarks/nv_quantum_benchmarks/run_interface.py#L217-L249) calls the backend once per timed repeat and forwards `post_results` to post-processing. Combining the two histograms would double the apparent shot count for a single repeat.
+
+### Reproduce the CPU check
+
+I used Linux x86-64, Python 3.12, CUDA-Q 0.15.1 and NumPy 2.3.5. From this directory, in a fresh virtual environment, run
+
+```sh
+python -m pip install numpy==2.3.5
+python -m pip install --only-binary=:all: --no-deps cuda-quantum-cu12==0.15.1
+work=$(mktemp -d)
+git -C "$work" init -q
+git -C "$work" fetch -q --depth=1 https://github.com/NVIDIA/cuQuantum.git 5caba3a80881b64a03976e6cd7d379044ec9f446
+git -C "$work" checkout -q FETCH_HEAD -- benchmarks/nv_quantum_benchmarks
+python cudaq_results.py "$work" > measured.json
+```
+
+The [script](cudaq_results.py) checks the three source file hashes and imports only the CPU backend and its dependencies. A Python return hook records `samples`, `exp` or `amp` in the specific `Cudaq.run` frame. The script checks the observed outcomes, total shots and analytic values. Exact random counts can vary. It leaves the backend's seed at 123 and restores the previous hook after each call.
+
+This isolates the return value on CPU. I didn't exercise the CLI, MPI, GPU execution or file saving. The hook affects timings, so these observations support no performance claim.

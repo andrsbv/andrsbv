@@ -71,6 +71,28 @@ def check_ssm(page):
     expect(page.locator("tbody td b").first).to_have_text("X25519")
 
 
+def check_alloydb(page):
+    with (STUDIES.parent / "alloydb-tls/providers.csv").open(encoding="ascii") as f:
+        cases = list(csv.DictReader(f))
+    assert len(cases) == len({(r["java"], r["mode"]) for r in cases}) == 24
+    page.goto(HOME + "#ssm")
+    page.locator('#ssm a[href^="demos/alloydb-tls.html"]').click()
+    for mode in ("AUTO", "JDK", "CONSCRYPT"):
+        page.locator(f'label:has(input[value="{mode}"])').click()
+        rows = [r for r in cases if r["mode"] == mode]
+        assert len(rows) == 8
+        expected = []
+        for r in rows:
+            assert r["before_handshake"] == r["after_handshake"]
+            outcome = "Pass" if r["before_handshake"] == "TLSv1.3" else "Fail"
+            expected.append([r["java"], r["before_provider"], r["after_provider"], outcome])
+        assert page.locator("#results tr").evaluate_all(
+            "(rows) => rows.map(r => Array.from(r.cells, c => c.textContent))") == expected
+        expect(page.locator("#summary")).to_have_text(
+            f"{sum(row[-1] == 'Pass' for row in expected)} / 8 on each revision")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def check_tls_groups(page):
     page.goto(HOME + "#tls-groups")
     expect(page.locator("#zuulTitle")).to_be_in_viewport()
@@ -496,6 +518,8 @@ def exercise(browser, width):
         page.wait_for_load_state()
 
     check_ssm(page)
+    fits()
+    check_alloydb(page)
     fits()
     check_keys(page)
     fits()
