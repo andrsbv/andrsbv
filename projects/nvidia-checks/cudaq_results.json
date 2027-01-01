@@ -1,0 +1,113 @@
+{
+  "computed": [
+    {
+      "amplitude_00": [
+        0.0,
+        0.0
+      ],
+      "circuit": "x0",
+      "counts": {
+        "10": 1024
+      },
+      "expectation_ZZ": -1.0,
+      "repeat": 1
+    },
+    {
+      "amplitude_00": [
+        0.0,
+        0.0
+      ],
+      "circuit": "x0",
+      "counts": {
+        "10": 1024
+      },
+      "expectation_ZZ": -1.0,
+      "repeat": 2
+    },
+    {
+      "amplitude_00": [
+        0.0,
+        0.0
+      ],
+      "circuit": "x1",
+      "counts": {
+        "01": 1024
+      },
+      "expectation_ZZ": -1.0,
+      "repeat": 1
+    },
+    {
+      "amplitude_00": [
+        0.0,
+        0.0
+      ],
+      "circuit": "x1",
+      "counts": {
+        "01": 1024
+      },
+      "expectation_ZZ": -1.0,
+      "repeat": 2
+    },
+    {
+      "amplitude_00": [
+        0.7071067811865475,
+        0.0
+      ],
+      "circuit": "bell",
+      "counts": {
+        "00": 510,
+        "11": 514
+      },
+      "expectation_ZZ": 0.9999999999999998,
+      "repeat": 1
+    },
+    {
+      "amplitude_00": [
+        0.7071067811865475,
+        0.0
+      ],
+      "circuit": "bell",
+      "counts": {
+        "00": 514,
+        "11": 510
+      },
+      "expectation_ZZ": 0.9999999999999998,
+      "repeat": 2
+    },
+    {
+      "amplitude_00": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "circuit": "hsh0",
+      "counts": {
+        "00": 497,
+        "10": 527
+      },
+      "expectation_ZZ": 0.0,
+      "repeat": 1
+    },
+    {
+      "amplitude_00": [
+        0.4999999999999999,
+        0.4999999999999999
+      ],
+      "circuit": "hsh0",
+      "counts": {
+        "00": 506,
+        "10": 518
+      },
+      "expectation_ZZ": 0.0,
+      "repeat": 2
+    }
+  ],
+  "cudaq": "CUDA-Q Version 0.15.1 (https://github.com/NVIDIA/cuda-quantum aca5853a76d499ecc3d5f97c2e06163ae99d9c75)",
+  "cuquantum": "5caba3a80881b64a03976e6cd7d379044ec9f446",
+  "returned_by_each_call": {
+    "post_results": null,
+    "results": null,
+    "run_data": {}
+  },
+  "shots_per_sample": 1024,
+  "target": "qpp-cpu"
+}
