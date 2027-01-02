@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-TBvI0uT661DBzfHhPotREpDV8XIJfaItUGoPGvzhcL0='; base-uri 'none'; form-action 'none'">
+<title>ML-KEM across five libraries · Andrés Bohórquez</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102f3c;--dim:#45616e;--rule:#afc6cb;--teal:#00685b;--alt:#ae2847;--mono:ui-monospace,'DejaVu Sans Mono',monospace}
+body{margin:auto;padding:0 4%;max-width:1290px;color:var(--ink);background:#f5f9f9;font:17px/1.5 system-ui,sans-serif}
+header,footer,.intro,.pair,.line,.tools,nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+header{padding:1.25rem 0;border-bottom:1px solid var(--rule)}
+header span,.tag{font:600 12px/1.5 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+a{color:#075b6b;font-weight:600;text-underline-offset:4px}
+a:hover{color:var(--alt)}
+:focus-visible{outline:3px solid var(--alt);outline-offset:2px}
+.intro{margin:clamp(26px,3.4vw,48px) 0 28px;align-items:end}
+h1{margin:0 0 10px;letter-spacing:-.05em;font-size:clamp(35px,4.4vw,59px);line-height:1.06}
+h2{margin:0;font-size:1.15em;letter-spacing:-.02em}
+p{margin:0}
+.intro p{max-width:64ch;color:var(--dim)}
+fieldset{display:flex;margin:0;padding:3px;gap:3px;min-width:0;border:1px solid var(--rule)}
+label{position:relative;cursor:pointer}
+label input,.sr{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+label span,button{font:600 14px/1.4 var(--mono)}
+label span{display:block;padding:10px 14px}
+input:checked+span{color:white;background:var(--ink)}
+input:focus-visible+span{outline:3px solid var(--alt);outline-offset:2px}
+label:hover span{box-shadow:inset 0 -3px var(--teal)}
+.work{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:5%}
+section{min-width:0;border-top:2px solid var(--ink);padding-top:16px}
+.tools{min-height:37px;gap:.45em}
+table{border-spacing:4px;width:100%;table-layout:fixed;margin:10px -4px}
+th{font:600 13px/1.25 system-ui,sans-serif;overflow-wrap:anywhere}
+th:first-child{width:19%;text-align:left}
+thead th{padding:6px 0;color:var(--dim)}
+td{padding:0}
+button{border:0;cursor:pointer;color:inherit}
+td button{display:block;width:100%;min-height:48px;font-size:16px;background:#d5ebe6;color:#065649;font-variant-numeric:tabular-nums}
+td button.control{background:transparent;border:1px dashed #759497;color:var(--dim)}
+td button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+td button[aria-pressed=true]{background:var(--teal);color:white;border:0;box-shadow:inset 0 -4px #003e37}
+th.chosen{color:var(--teal);text-decoration:underline;text-underline-offset:3px}
+.note,footer{font-size:15px;color:var(--dim)}
+#swap{background:transparent;padding:6px 10px;border:1px solid var(--rule);color:var(--teal);white-space:nowrap;font-size:13px}
+#swap:hover{border-color:var(--teal)}
+#swap:disabled{opacity:.55;cursor:default}
+.pair{margin:18px 0 22px;gap:6px}
+.pair strong{display:block;font-size:clamp(20px,2.35vw,32px);letter-spacing:-.04em;line-height:1.1}
+.pair div:last-child{text-align:right}
+.pair small{color:var(--dim);font-size:14px}
+.line{font-size:15px;gap:5px}
+b,.total strong{font:600 15px/1.45 var(--mono)}
+.track{position:relative;height:9px;background:#dbe6e9;margin:9px 0 18px}
+.track i{position:absolute;left:0;top:-4px;background:var(--teal);height:17px;clip-path:polygon(0 4px,calc(100% - 11px) 4px,calc(100% - 11px) 0,100% 50%,calc(100% - 11px) 100%,calc(100% - 11px) 13px,0 13px)}
+.track.back{transform:rotate(180deg)}
+.track.back i{color:#32618c;background:currentColor}
+.total{padding-top:12px;border-top:1px solid var(--rule);margin-bottom:16px;font-weight:600}
+.total strong{font-size:18px}
+.result{border-left:3px solid var(--teal);padding-left:14px}
+.result strong{display:block;margin-bottom:3px}
+footer{border-top:1px solid var(--rule);margin:32px 0 24px;padding-top:18px;align-items:start}
+footer p{max-width:62ch}
+nav{justify-content:start;gap:8px 20px}
+.short,#selection{display:none}
+@media(max-width:1100px){.work{gap:3%}.short{display:inline}.long{display:none}}
+@media(max-width:880px){body{max-width:730px}.work{display:flex;flex-direction:column;gap:28px}fieldset{margin-top:5px}#selection{display:block;color:var(--teal);margin-bottom:4px}.short{display:none}.long{display:inline}.pair strong{font-size:28px}}
+@media(max-width:610px){body{font-size:16px}.short{display:inline}.long{display:none}header{gap:6px;padding:15px 0}.intro{margin-bottom:22px}header span{font-size:11px}th{font-size:12px}td button{min-height:44px}.pair strong{font-size:24px}table{border-spacing:3px;margin-left:-3px}.tools strong{font-size:11px}}
+@media(max-width:405px){th{font-size:10.5px}th:first-child{width:22%}table{border-spacing:2px;margin-left:-2px}td button{font-size:14px}label span{font-size:13px;padding:9px 10px}.tools h2{font-size:17px}.pair small{font-size:12px}#swap{font-size:12px}.line,.note,footer{font-size:14px}.tools{gap:4px}.tag{font-size:11px}}
+</style>
+</head>
+<body>
+<header><a href="../index.html#mlkem">← Andrés Bohórquez</a><span>Post-quantum cryptography</span></header>
+<main>
+<div class="intro">
+  <div>
+    <h1>ML-KEM across five libraries</h1>
+    <p>Can one library use another’s public key? Choose a pair to follow the two messages and see whether both sides derived the same secret.</p>
+  </div>
+  <fieldset>
+    <legend class="sr">Parameter set</legend>
+    <label><input name="level" type="radio" value="768" checked><span>ML-KEM-768</span></label>
+    <label><input name="level" type="radio" value="1024"><span>ML-KEM-1024</span></label>
+  </fieldset>
+</div>
+<noscript>Enable JavaScript to explore the results, or open the CSV below.</noscript>
+<div class="work">
+  <section aria-labelledby="tableTitle">
+    <div class="tools"><h2 id="tableTitle">Shared key matches</h2><strong class="tag" id="summary"></strong></div>
+    <table aria-describedby="legend">
+      <caption class="sr">Rows own the private key. Columns use the public key to encapsulate.</caption>
+      <thead><tr id="columns"><th scope="col">Owner ↓<br>Sender →</th></tr></thead>
+      <tbody id="matrix"></tbody>
+    </table>
+    <p class="note" id="legend"><strong id="selection"></strong>Each cell counts matches in 32 trials. Dashed cells use the same library on both sides. These controls are separate from the cross-library total.</p>
+  </section>
+  <section aria-labelledby="flowTitle">
+    <div class="tools"><h2 id="flowTitle">One exchange</h2><button id="swap">⇄ Swap roles</button></div>
+    <div aria-live="polite" aria-atomic="true">
+      <div class="pair">
+        <div><strong id="owner"></strong><small>Key owner</small></div>
+        <div><strong id="sender"></strong><small>Sender</small></div>
+      </div>
+      <div class="line"><span>Public key →</span><b id="pk"></b></div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <div class="line"><span>← Ciphertext</span><b id="ct"></b></div>
+      <div class="track back" aria-hidden="true"><i></i></div>
+      <div class="line total"><span>Two messages</span><strong id="bytes"></strong></div>
+      <div class="result"><strong id="result"></strong><p class="note" id="detail"></p></div>
+    </div>
+  </section>
+</div>
+</main>
+<footer>
+  <p>Recorded on Linux x86-64. Each side hashed its 32-byte secret locally. The test compared those digests. Sizes exclude framing and TLS.</p>
+  <nav><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/mlkem-interop">Method &amp; code</a>
+  <a href="../projects/mlkem-interop/results.csv" download>CSV ↓</a>
+  <a href="https://github.com/cloudflare/circl/pull/778">CIRCL #778</a></nav>
+</footer>
+<script id="record" type="text/plain">level,owner,sender,public_bytes,ciphertext_bytes,trials,matches
+768,Go,Go,1184,1088,32,32
+768,Go,CIRCL,1184,1088,32,32
+768,Go,BoringSSL,1184,1088,32,32
+768,Go,AWS-LC,1184,1088,32,32
+768,Go,OpenSSL,1184,1088,32,32
+768,CIRCL,Go,1184,1088,32,32
+768,CIRCL,CIRCL,1184,1088,32,32
+768,CIRCL,BoringSSL,1184,1088,32,32
+768,CIRCL,AWS-LC,1184,1088,32,32
+768,CIRCL,OpenSSL,1184,1088,32,32
+768,BoringSSL,Go,1184,1088,32,32
+768,BoringSSL,CIRCL,1184,1088,32,32
+768,BoringSSL,BoringSSL,1184,1088,32,32
+768,BoringSSL,AWS-LC,1184,1088,32,32
+768,BoringSSL,OpenSSL,1184,1088,32,32
+768,AWS-LC,Go,1184,1088,32,32
+768,AWS-LC,CIRCL,1184,1088,32,32
+768,AWS-LC,BoringSSL,1184,1088,32,32
+768,AWS-LC,AWS-LC,1184,1088,32,32
+768,AWS-LC,OpenSSL,1184,1088,32,32
+768,OpenSSL,Go,1184,1088,32,32
+768,OpenSSL,CIRCL,1184,1088,32,32
+768,OpenSSL,BoringSSL,1184,1088,32,32
+768,OpenSSL,AWS-LC,1184,1088,32,32
+768,OpenSSL,OpenSSL,1184,1088,32,32
+1024,Go,Go,1568,1568,32,32
+1024,Go,CIRCL,1568,1568,32,32
+1024,Go,BoringSSL,1568,1568,32,32
+1024,Go,AWS-LC,1568,1568,32,32
+1024,Go,OpenSSL,1568,1568,32,32
+1024,CIRCL,Go,1568,1568,32,32
+1024,CIRCL,CIRCL,1568,1568,32,32
+1024,CIRCL,BoringSSL,1568,1568,32,32
+1024,CIRCL,AWS-LC,1568,1568,32,32
+1024,CIRCL,OpenSSL,1568,1568,32,32
+1024,BoringSSL,Go,1568,1568,32,32
+1024,BoringSSL,CIRCL,1568,1568,32,32
+1024,BoringSSL,BoringSSL,1568,1568,32,32
+1024,BoringSSL,AWS-LC,1568,1568,32,32
+1024,BoringSSL,OpenSSL,1568,1568,32,32
+1024,AWS-LC,Go,1568,1568,32,32
+1024,AWS-LC,CIRCL,1568,1568,32,32
+1024,AWS-LC,BoringSSL,1568,1568,32,32
+1024,AWS-LC,AWS-LC,1568,1568,32,32
+1024,AWS-LC,OpenSSL,1568,1568,32,32
+1024,OpenSSL,Go,1568,1568,32,32
+1024,OpenSSL,CIRCL,1568,1568,32,32
+1024,OpenSSL,BoringSSL,1568,1568,32,32
+1024,OpenSSL,AWS-LC,1568,1568,32,32
+1024,OpenSSL,OpenSSL,1568,1568,32,32</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const rows = el("record").textContent.trim().split("\n").slice(1).map(line => {
+  const [level, owner, sender, pk, ct, trials, matches] = line.split(",");
+  return {level, owner, sender, pk:+pk, ct:+ct, trials:+trials, matches:+matches};
+});
+const names = [...new Set(rows.map(r => r.owner))];
+const compact = {Go:"Go", CIRCL:"CIRCL", BoringSSL:"BSSL", "AWS-LC":"AWS", OpenSSL:"OSSL"};
+const bytes = n => n.toLocaleString("en-US") + " B";
+const max = Math.max(...rows.flatMap(r => [r.pk, r.ct]));
+let owner = "CIRCL", sender = "Go";
+function heading(tr, name, scope) {
+  const th = document.createElement("th");
+  th.scope = scope;
+  th.title = name;
+  th.setAttribute("aria-label", name);
+  for (const [type, text] of [["long", name], ["short", compact[name]]]) {
+    const span = document.createElement("span");
+    span.className = type;
+    span.textContent = text;
+    th.append(span);
+  }
+  tr.append(th);
+  return th;
+}
+const columns = names.map(name => heading(el("columns"), name, "col"));
+const grid = names.map(a => {
+  const tr = el("matrix").insertRow();
+  const label = heading(tr, a, "row");
+  const buttons = names.map(b => {
+    const button = document.createElement("button");
+    if (a === b) button.className = "control";
+    button.onclick = () => { owner = a; sender = b; render(); };
+    tr.insertCell().append(button);
+    return button;
+  });
+  return {label, buttons};
+});
+function render() {
+  const level = document.querySelector("input:checked").value;
+  const cases = rows.filter(r => r.level === level);
+  const cross = cases.filter(r => r.owner !== r.sender);
+  const sum = key => cross.reduce((n,r) => n + r[key], 0);
+  el("summary").textContent = sum("matches") + " / " + sum("trials") + " across libraries";
+  columns.forEach((th,j) => th.classList.toggle("chosen", names[j] === sender));
+  grid.forEach(({label, buttons},i) => {
+    label.classList.toggle("chosen", names[i] === owner);
+    buttons.forEach((button,j) => {
+      const r = cases.find(r => r.owner === names[i] && r.sender === names[j]);
+      button.textContent = r.matches;
+      button.setAttribute("aria-pressed", r.owner === owner && r.sender === sender);
+      button.setAttribute("aria-label", r.owner + " owner, " + r.sender + " sender, " +
+        r.matches + " of " + r.trials + " matches");
+    });
+  });
+  const r = cases.find(r => r.owner === owner && r.sender === sender);
+  el("selection").textContent = owner + " owns the key. " + sender + " encapsulates.";
+  el("owner").textContent = owner;
+  el("sender").textContent = sender;
+  el("swap").disabled = owner === sender;
+  el("pk").textContent = bytes(r.pk);
+  el("ct").textContent = bytes(r.ct);
+  el("bytes").textContent = bytes(r.pk + r.ct);
+  document.querySelectorAll(".track i").forEach((bar,i) => {
+    bar.style.width = 100 * [r.pk,r.ct][i] / max + "%";
+  });
+  const kind = owner === sender ? "control matches" : "cross-library matches";
+  el("result").textContent = r.matches + " / " + r.trials + " " + kind;
+  const other = rows.find(x => x.owner === owner && x.sender === sender && x.level !== level);
+  const delta = r.pk + r.ct - other.pk - other.ct;
+  el("detail").textContent = "ML-KEM-" + level + " uses " + bytes(Math.abs(delta)) +
+    (delta > 0 ? " more" : " less") + " than ML-KEM-" + other.level +
+    " across the public key and ciphertext.";
+}
+document.querySelector("fieldset").onchange = render;
+el("swap").onclick = () => { [owner, sender] = [sender, owner]; render(); };
+render();
+</script>
+</body>
+</html>

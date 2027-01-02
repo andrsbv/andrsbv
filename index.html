@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Andrés Bohórquez builds Python tools for GitHub Actions security, C++ servers and scientific software. Explore security reviews and numerical experiments.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-MHS3Lk2aLRgAIg3Rg8laoZfOZ5pahefKvfQGRjHVKDE='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; script-src 'sha256-30VNxcF+eBrNm71G8E0RqoLt3qAA84dZkjBJkjGlMeM='; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Andrés Bohórquez — Selected work</title>
 <style>
 /* Offline Latin subsets of Jost, DM Sans.
@@ -791,13 +791,18 @@ details .actions{margin-top:10px}
     <div class="sectionCaption">
       <h2 id="studies">Open source</h2>
       <p>Compare signature tests, TLS metrics and post-quantum implementations. Each study includes the data and code.</p>
-      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#quic">QUIC timing</a><a href="#jwt-browser">AWS JWTs</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
+      <nav aria-label="Open source"><a href="#ssm">AWS Session Manager</a><a href="#mlkem">Cloudflare CIRCL</a><a href="#tls-groups">AWS and Zuul</a><a href="#certificates">Cloudflare CFSSL</a><a href="#quic">QUIC timing</a><a href="#jwt-browser">AWS JWTs</a><a href="#keys">Post-quantum keys</a><a href="#jws">Apple JWS</a><a href="#tls">Netflix Zuul</a><a href="#nvidia">NVIDIA</a><a href="#interop">PQCrypto</a><a href="#navigation">Metasploit menu</a><a href="#histogram">D3 histogram</a><a href="#ratios">SciPy statistics</a></nav>
     </div>
     <div class="contribList">
       <section id="ssm" aria-labelledby="ssmTitle">
         <div class="statusline"><h3 id="ssmTitle">AWS Session Manager · When does TLS need a second round trip?</h3><span>PR 173</span></div>
         <p>I ran <strong>600 local TLS handshakes</strong> with the plugin and ssmcli. Swapping X25519 and P-384 changed how Google BoringSSL responded to the original clients. OpenSSL and Go kept their selections. With the patch, all three chose hybrid key exchange whenever available, without a retry.</p>
         <div class="actions"><a class="primary" href="demos/ssm-tls.html?v=2af32f5ebc">Compare handshakes</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/ssm-hybrid-tls">Run the experiment</a><a href="https://github.com/aws/session-manager-plugin/pull/173">Read the AWS PR</a><a href="demos/alloydb-tls.html?v=3b0a2b66ff">Compare Java providers in AlloyDB</a></div>
+      </section>
+      <section id="mlkem" aria-labelledby="mlkemTitle">
+        <div class="statusline"><h3 id="mlkemTitle">Cloudflare CIRCL · Can two libraries agree on a shared key?</h3><span>PR 778</span></div>
+        <p>My proposed tests exchange public keys and ciphertexts between CIRCL and Go. In a separate experiment with Google BoringSSL, AWS-LC and OpenSSL, <strong>all 1,280 cross-library exchanges</strong> produced matching digests. Another 320 trials checked each library against itself.</p>
+        <div class="actions"><a class="primary" href="demos/mlkem-interop.html?v=c92c2fd013">Swap ML-KEM roles</a><a href="https://github.com/andrsbv/andrsbv/tree/main/projects/mlkem-interop">Repeat the experiment</a><a href="https://github.com/cloudflare/circl/pull/778">Read the CIRCL PR</a></div>
       </section>
       <section id="tls-groups" aria-labelledby="zuulTitle">
         <div class="statusline"><h3 id="zuulTitle">AWS and Zuul · What did the server record?</h3><span>640 local connections</span></div>
@@ -1604,7 +1609,7 @@ details .actions{margin-top:10px}
         document.title = "Apple JWS tests — Andrés Bohórquez";
       } else if (location.hash==="#certificates") {
         document.title = "Cloudflare CFSSL and ML-DSA certificates — Andrés Bohórquez";
-      } else if (["#ssm","#keys","#tls-groups","#tls","#interop"].includes(location.hash)) {
+      } else if (["#ssm","#mlkem","#keys","#tls-groups","#tls","#interop"].includes(location.hash)) {
         document.title = "TLS and post-quantum tests — Andrés Bohórquez";
       } else if (["#contributions","#navigation"].includes(location.hash)) {
         document.title = "Open source — Andrés Bohórquez";
