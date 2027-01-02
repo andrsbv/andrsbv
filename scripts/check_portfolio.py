@@ -93,6 +93,45 @@ def check_alloydb(page):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
 
 
+def check_mlkem(page):
+    """Exercise every ordered pair and compare the two messages with the CSV."""
+    path = STUDIES.parent / "mlkem-interop/results.csv"
+    with path.open(encoding="ascii") as stream:
+        cases = list(csv.DictReader(stream))
+    names = ["Go", "CIRCL", "BoringSSL", "AWS-LC", "OpenSSL"]
+    expected = set(product(("768", "1024"), names, names))
+    assert len(cases) == len(expected)
+    assert {(r["level"], r["owner"], r["sender"]) for r in cases} == expected
+    page.goto(HOME + "#mlkem")
+    page.locator('#mlkem a[href^="demos/mlkem-interop.html"]').click()
+    assert page.locator("#record").text_content().strip() == path.read_text(encoding="ascii").strip()
+    assert page.locator('a[download]').get_attribute('href') == "../projects/mlkem-interop/results.csv"
+    for level, sizes in (("768", (1184, 1088)), ("1024", (1568, 1568))):
+        page.locator(f'label:has(input[value="{level}"])').click()
+        expect(page.locator("#summary")).to_have_text("640 / 640 across libraries")
+        for case in (r for r in cases if r["level"] == level):
+            a, b = case["owner"], case["sender"]
+            assert case["trials"] == case["matches"] == "32"
+            assert (int(case["public_bytes"]), int(case["ciphertext_bytes"])) == sizes
+            button = page.locator("#matrix tr").nth(names.index(a)).locator("button").nth(names.index(b))
+            button.click()
+            expect(button).to_have_attribute("aria-pressed", "true")
+            expect(page.locator("#owner")).to_have_text(a)
+            expect(page.locator("#sender")).to_have_text(b)
+            expect(page.locator("#pk")).to_have_text(f"{sizes[0]:,} B")
+            expect(page.locator("#ct")).to_have_text(f"{sizes[1]:,} B")
+            expect(page.locator("#bytes")).to_have_text(f"{sum(sizes):,} B")
+            kind = "control" if a == b else "cross-library"
+            expect(page.locator("#result")).to_have_text(f"32 / 32 {kind} matches")
+            assert page.locator("#swap").is_disabled() == (a == b)
+        page.locator("#matrix tr").nth(2).locator("button").nth(3).click()
+        page.locator("#swap").click()
+        expect(page.locator("#owner")).to_have_text("AWS-LC")
+        expect(page.locator("#sender")).to_have_text("BoringSSL")
+        expect(page.locator("#detail")).to_contain_text("864 B less" if level == "768" else "864 B more")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+
+
 def check_tls_groups(page):
     page.goto(HOME + "#tls-groups")
     expect(page.locator("#zuulTitle")).to_be_in_viewport()
@@ -520,6 +559,8 @@ def exercise(browser, width):
     check_ssm(page)
     fits()
     check_alloydb(page)
+    fits()
+    check_mlkem(page)
     fits()
     check_keys(page)
     fits()
